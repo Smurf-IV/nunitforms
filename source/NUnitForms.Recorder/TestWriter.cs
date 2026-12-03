@@ -35,6 +35,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Windows.Forms;
+
 using NUnit.WinForms.Exceptions;
 using NUnit.WinForms.Finders;
 
@@ -145,7 +146,22 @@ public class TestWriter
 
     private void EventHappened(Type testerType, object sender, Action action)
     {
-        action.Definition = FindOrCreateVariableNameForDefinition(sender, testerType);
+        Definition definition;
+        try
+        {
+            definition = FindOrCreateVariableNameForDefinition(sender, testerType);
+        }
+        catch (System.Collections.Generic.KeyNotFoundException)
+        {
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(definition.Name))
+        {
+            return;
+        }
+
+        action.Definition = definition;
         actions.Add(action);
 
         UpdateTest();

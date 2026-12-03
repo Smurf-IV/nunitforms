@@ -32,7 +32,9 @@
 #endregion
 
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using System.Windows.Forms;
 
@@ -46,7 +48,9 @@ namespace NUnitForms.Recorder;
 /// </summary>
 public partial class AppForm : Form
 {
+    private readonly HashSet<Assembly> loadedAssemblies = [];
     private EventHandler? handler;
+    private Form? form;
     private TestWriter? writer;
 
     ///<summary>
@@ -59,77 +63,143 @@ public partial class AppForm : Form
 
     private void Load_Click(object sender, EventArgs e)
     {
-        AppDomain currentDomain = AppDomain.CurrentDomain;
-        var ofd = new OpenFileDialog();
-        ofd.InitialDirectory = @"D:\opensource\nunit2.0\bin";
-        ofd.Filter = "Dll files (*.dll)|*.dll|Exe files (*.exe)|*.exe|All files (*.*)|*.*";
-        ofd.FilterIndex = 1;
-        ofd.Multiselect = true;
-        ofd.ReadOnlyChecked = true;
-        ofd.RestoreDirectory = true;
-
-        if (ofd.ShowDialog() == DialogResult.OK)
+        using var ofd = new OpenFileDialog
         {
-            foreach (string fileName in ofd.FileNames)
+            InitialDirectory = Environment.CurrentDirectory,
+            Filter = "Dll files (*.dll)|*.dll|Exe files (*.exe)|*.exe|All files (*.*)|*.*",
+            FilterIndex = 1,
+            Multiselect = true,
+            ReadOnlyChecked = true,
+            RestoreDirectory = true
+        };
+
+        if (ofd.ShowDialog(this) == DialogResult.OK)
+        {
+            try
             {
-                Assembly.LoadFrom(new FileInfo(fileName).ToString());
-
-                combo.SelectedIndexChanged -= combo_SelectedIndexChanged;
-
-                combo.Items.Clear();
-                foreach (Assembly a in AppDomain.CurrentDomain.GetAssemblies())
-                {
-                    foreach (Type t in a.GetTypes())
-                    {
-                        if (t.IsSubclassOf(typeof(Form)) && !t.FullName.StartsWith("System."))
-                        {
-                            combo.Items.Add(t.FullName);
-                        }
-                    }
-                }
-                combo.SelectedIndex = 0;
-                combo.SelectedIndexChanged += combo_SelectedIndexChanged;
+                LoadAssemblies(ofd.FileNames);
+            }
+            catch (Exception exception) when (exception is IOException or BadImageFormatException)
+            {
+                MessageBox.Show(this, exception.Message, "Unable to load assembly", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
     }
 
-    public void UpdateTests(object sender, EventArgs args)
+    internal void LoadAssemblies(IEnumerable<string> fileNames)
     {
+        if (fileNames == null)
+        {
+            throw new ArgumentNullException(nameof(fileNames));
+        }
+
+        foreach (string fileName in fileNames)
+        {
+            loadedAssemblies.Add(Assembly.LoadFrom(fileName));
+        }
+
+        Type[] formTypes = loadedAssemblies
+            .SelectMany(GetLoadableTypes)
+            .Where(type => type.IsClass
+                && !type.IsAbstract
+                && type != typeof(Form)
+                && typeof(Form).IsAssignableFrom(type)
+                && type.FullName != null
+                && !type.FullName.StartsWith("System.", StringComparison.Ordinal))
+            .Distinct()
+            .OrderBy(type => type.FullName, StringComparer.OrdinalIgnoreCase)
+            .ToArray();
+
+        combo.SelectedIndexChanged -= combo_SelectedIndexChanged;
+        combo.BeginUpdate();
+        try
+        {
+            combo.Items.Clear();
+            combo.Items.AddRange(formTypes);
+        }
+        finally
+        {
+            combo.EndUpdate();
+            combo.SelectedIndexChanged += combo_SelectedIndexChanged;
+        }
+
+        if (combo.Items.Count == 0)
+        {
+            CloseSelectedForm();
+            textBox.Clear();
+            return;
+        }
+
+        combo.SelectedIndex = 0;
+    }
+
+    private static IEnumerable<Type> GetLoadableTypes(Assembly assembly)
+    {
+        try
+        {
+            return assembly.GetTypes();
+        }
+        catch (ReflectionTypeLoadException exception)
+        {
+            return exception.Types.OfType<Type>();
+        }
+    }
+
+    public void UpdateTests(object? sender, EventArgs args)
+    {
+        if (writer == null)
+        {
+            return;
+        }
+
         textBox.Text = writer.Test;
         textBox.Select(textBox.TextLength, 0);
         textBox.ScrollToCaret();
     }
 
-    private void combo_SelectedIndexChanged(object sender, EventArgs e)
+    private void combo_SelectedIndexChanged(object? sender, EventArgs e)
     {
-        if (handler == null)
+        if (combo.SelectedItem is not Type selectedType)
         {
-            handler = UpdateTests;
+            CloseSelectedForm();
+            textBox.Clear();
+            return;
         }
-        if (writer != null)
+
+        Form selectedForm = new FormFactory().New(selectedType);
+        CloseSelectedForm();
+        form = selectedForm;
+        textBox.Clear();
+        button1.Enabled = true;
+        form.Show(this);
+
+        writer = new TestWriter(form);
+        handler ??= UpdateTests;
+        writer.TestChanged += handler;
+    }
+
+    private void CloseSelectedForm()
+    {
+        if (writer != null && handler != null)
         {
             writer.TestChanged -= handler;
         }
 
-        var type = Type.GetType(combo.SelectedItem.ToString());
-        if (type == null)
+        if (form != null)
         {
-            foreach (Assembly assembly in AppDomain.CurrentDomain.GetAssemblies())
+            if (!form.IsDisposed)
             {
-                type = assembly.GetType(combo.SelectedItem.ToString());
-                if (type != null)
-                {
-                    break;
-                }
+                form.Close();
             }
+
+            form.Dispose();
+            form = null;
         }
 
-        form = new FormFactory().New(type);
-
-        writer = new TestWriter(form);
-        writer.TestChanged += handler;
-
-        form.Show();
+        writer = null;
+        button1.Enabled = false;
+        pictureBox1.Image?.Dispose();
+        pictureBox1.Image = null;
     }
 
     private void New_Click(object sender, EventArgs e)
@@ -137,30 +207,34 @@ public partial class AppForm : Form
         textBox.Text = "";
     }
 
-    private void AppForm_Load(object sender, EventArgs e)
+    private void button1_Click(object? sender, EventArgs e)
     {
-        //New_Click(null, null);
-        //Load_Click(null, null);
-    }
-
-    private void button1_Click(object sender, EventArgs e)
-    {
-        if (form != null)
+        if (form == null || writer == null)
         {
-            try
+            return;
+        }
+
+        try
+        {
+            var capture = new ScreenCapture(new ImageFormatHandler());
+            string captureDirectory = Path.Combine(Environment.CurrentDirectory, "NUnitFormsCapture") + Path.DirectorySeparatorChar;
+            var image = capture.Capture(form, captureDirectory);
+            if (image == null)
             {
-                var handlers = new ImageFormatHandler();
-                var capture = new ScreenCapture(handlers);
-                pictureBox1.SizeMode = PictureBoxSizeMode.AutoSize;
-                pictureBox1.Image = capture.Capture(form, @"NUnitFormsCapture\");
-                var action = new CompareControlCaptureAction(capture.LastCapture, null);
-                writer.AddAction(action);
-                textBox.Text = writer.Test;
+                throw new InvalidOperationException("The screenshot could not be captured.");
             }
-            catch (ObjectDisposedException)
-            {
-                MessageBox.Show("Please re-open your form.");
-            }
+
+            string capturePath = capture.LastCapture
+                ?? throw new InvalidOperationException("The screenshot path was not recorded.");
+
+            pictureBox1.Image?.Dispose();
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox1.Image = image;
+            writer.AddAction(new CompareControlCaptureAction(capturePath, null));
+        }
+        catch (ObjectDisposedException)
+        {
+            MessageBox.Show(this, "Please re-open your form.", "Capture unavailable", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
     }
 }

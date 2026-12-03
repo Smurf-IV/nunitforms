@@ -120,7 +120,8 @@
 - ✅ Go through the `obsolete`s and fix (i.e. `OpenFileDialogTester.OpenFileDialogTester(string)`)
     - Legacy modal handlers now match a form’s caption when its name does not match, without changing existing name-based behavior. 
 - [-] Non supported winform controls will be guarded (For backward compatibility)
-    - [ ] Fix the recorder project to use the new `ToolStripTester` instead of `ToolBarTester` etc.
+- ✅ [NUnitForms Recorder Application](./docs/Recorder.Application.md)
+    - ✅ The recorder is a Windows Forms utility for turning interactions with a sample form into NUnit test code.
 - ✅ Add missing tests for
 - ✅ Create class and add tests to cover deprecated/removed controls:
     - `ContainerControlTester`

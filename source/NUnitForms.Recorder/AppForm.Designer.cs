@@ -42,16 +42,11 @@ namespace NUnitForms.Recorder;
 /// </summary>
 public partial class AppForm 
 {
-    private Form form;
-
+    private MenuStrip mainMenu1;
+    private ToolStripMenuItem fileMenuItem;
+    private ToolStripMenuItem NewMenuItem;
+    private ToolStripMenuItem LoadMenuItem;
     private TextBox textBox;
-
-#if NETFRAMEWORK  // https://github.com/dotnet/designs/blob/main/accepted/2020/net5/net5.md#preprocessor-symbols
-    private MainMenu mainMenu1;
-    private MenuItem menuItem1;
-    private MenuItem NewMenuItem;
-    private MenuItem LoadMenuItem;
-#endif
     private ComboBox combo;
     private GroupBox groupBox1;
     private Button button1;
@@ -66,10 +61,8 @@ public partial class AppForm
     {
         if (disposing)
         {
-            if (components != null)
-            {
-                components.Dispose();
-            }
+            CloseSelectedForm();
+            components?.Dispose();
         }
         base.Dispose(disposing);
     }
@@ -83,13 +76,11 @@ public partial class AppForm
     private void InitializeComponent()
     {
         this.components = new System.ComponentModel.Container();
+        this.mainMenu1 = new System.Windows.Forms.MenuStrip();
+        this.fileMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+        this.NewMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+        this.LoadMenuItem = new System.Windows.Forms.ToolStripMenuItem();
         this.textBox = new System.Windows.Forms.TextBox();
-#if NETFRAMEWORK  // https://github.com/dotnet/designs/blob/main/accepted/2020/net5/net5.md#preprocessor-symbols
-        this.mainMenu1 = new System.Windows.Forms.MainMenu(this.components);
-        this.menuItem1 = new System.Windows.Forms.MenuItem();
-        this.NewMenuItem = new System.Windows.Forms.MenuItem();
-        this.LoadMenuItem = new System.Windows.Forms.MenuItem();
-#endif
         this.combo = new System.Windows.Forms.ComboBox();
         this.groupBox1 = new System.Windows.Forms.GroupBox();
         this.button1 = new System.Windows.Forms.Button();
@@ -104,45 +95,45 @@ public partial class AppForm
                                                                      | System.Windows.Forms.AnchorStyles.Left)
                                                                     | System.Windows.Forms.AnchorStyles.Right)));
         this.textBox.Font = new System.Drawing.Font("Courier New", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-        this.textBox.Location = new System.Drawing.Point(0, 24);
+        this.textBox.Location = new System.Drawing.Point(0, 48);
         this.textBox.Multiline = true;
         this.textBox.Name = "textBox";
         this.textBox.ScrollBars = System.Windows.Forms.ScrollBars.Both;
-        this.textBox.Size = new System.Drawing.Size(701, 550);
+        this.textBox.Size = new System.Drawing.Size(701, 526);
         this.textBox.TabIndex = 0;
         // 
-#if NETFRAMEWORK  // https://github.com/dotnet/designs/blob/main/accepted/2020/net5/net5.md#preprocessor-symbols
         // mainMenu1
         // 
-        this.mainMenu1.MenuItems.AddRange(new System.Windows.Forms.MenuItem[] {
-            this.menuItem1});
+        this.mainMenu1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.fileMenuItem});
+        this.mainMenu1.Location = new System.Drawing.Point(0, 0);
+        this.mainMenu1.Name = "mainMenu1";
+        this.mainMenu1.Size = new System.Drawing.Size(1088, 24);
+        this.mainMenu1.TabIndex = 3;
         // 
-        // menuItem1
+        // fileMenuItem
         // 
-        this.menuItem1.Index = 0;
-        this.menuItem1.MenuItems.AddRange(new System.Windows.Forms.MenuItem[] {
+        this.fileMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.NewMenuItem,
             this.LoadMenuItem});
-        this.menuItem1.Text = "File";
+        this.fileMenuItem.Text = "File";
         // 
         // NewMenuItem
         // 
-        this.NewMenuItem.Index = 0;
         this.NewMenuItem.Text = "New";
         this.NewMenuItem.Click += new System.EventHandler(this.New_Click);
         // 
         // LoadMenuItem
         // 
-        this.LoadMenuItem.Index = 1;
         this.LoadMenuItem.Text = "Load";
         this.LoadMenuItem.Click += new System.EventHandler(this.Load_Click);
         // 
-#endif
         // combo
         // 
         this.combo.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
                                                                   | System.Windows.Forms.AnchorStyles.Right)));
-        this.combo.Location = new System.Drawing.Point(0, 0);
+        this.combo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+        this.combo.Location = new System.Drawing.Point(0, 24);
         this.combo.Name = "combo";
         this.combo.Size = new System.Drawing.Size(1088, 21);
         this.combo.TabIndex = 1;
@@ -151,7 +142,7 @@ public partial class AppForm
         // groupBox1
         // 
         this.groupBox1.Controls.Add(this.button1);
-        this.groupBox1.Location = new System.Drawing.Point(707, 27);
+        this.groupBox1.Location = new System.Drawing.Point(707, 51);
         this.groupBox1.Name = "groupBox1";
         this.groupBox1.Size = new System.Drawing.Size(129, 137);
         this.groupBox1.TabIndex = 2;
@@ -160,6 +151,7 @@ public partial class AppForm
         // 
         // button1
         // 
+        this.button1.Enabled = false;
         this.button1.Location = new System.Drawing.Point(22, 53);
         this.button1.Name = "button1";
         this.button1.Size = new System.Drawing.Size(75, 23);
@@ -170,9 +162,9 @@ public partial class AppForm
         // 
         // pictureBox1
         // 
-        this.pictureBox1.Location = new System.Drawing.Point(707, 170);
+        this.pictureBox1.Location = new System.Drawing.Point(707, 194);
         this.pictureBox1.Name = "pictureBox1";
-        this.pictureBox1.Size = new System.Drawing.Size(129, 164);
+        this.pictureBox1.Size = new System.Drawing.Size(300, 300);
         this.pictureBox1.TabIndex = 1;
         this.pictureBox1.TabStop = false;
         // 
@@ -184,12 +176,10 @@ public partial class AppForm
         this.Controls.Add(this.groupBox1);
         this.Controls.Add(this.combo);
         this.Controls.Add(this.textBox);
-#if NETFRAMEWORK  // https://github.com/dotnet/designs/blob/main/accepted/2020/net5/net5.md#preprocessor-symbols
-        this.Menu = this.mainMenu1;
-#endif
+        this.Controls.Add(this.mainMenu1);
+        this.MainMenuStrip = this.mainMenu1;
         this.Name = "AppForm";
         this.Text = "NUnitForms Recorder";
-        this.Load += new System.EventHandler(this.AppForm_Load);
         this.groupBox1.ResumeLayout(false);
         ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
         this.ResumeLayout(false);
