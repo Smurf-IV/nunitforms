@@ -43,81 +43,147 @@ namespace NUnit.WinForms;
 [TestFixture]
 public class NUnitFormsAssertionTest : NUnitFormTest
 {
+    /// <summary>
+    /// Asserts that a condition is true. Returns without throwing an exception when inside a multiple assert block.
+    /// </summary>
+    /// <param name="condition">The evaluated condition</param>
+    /// <param name="message">The message to display in case of failure</param>
     public void Assert(bool condition, string message)
     {
         Framework.Assert.IsTrue(condition, message);
     }
 
+    /// <summary>
+    /// Asserts that a condition is true. Returns without throwing an exception when inside a multiple assert block.
+    /// </summary>
+    /// <param name="condition">The evaluated condition</param>
     public void Assert(bool condition)
     {
         Framework.Assert.IsTrue(condition);
     }
 
+    /// <summary>
+    /// Returns a constraint that tests two numbers for equality
+    /// </summary>
     public void AssertEquals(double expected, double actual, double delta)
     {
         Framework.Assert.AreEqual(expected, actual, delta);
     }
 
+    /// <summary>
+    /// Asserts that two floating-point values are equal within a specified tolerance.
+    /// </summary>
+    /// <param name="expected">The expected value</param>
+    /// <param name="actual">The actual value</param>
+    /// <param name="delta">The tolerance for the comparison</param>
     public void AssertEquals(float expected, float actual, float delta)
     {
         Framework.Assert.AreEqual(expected, actual, delta);
     }
 
+    /// <summary>
+    /// Asserts that two objects are equal.
+    /// </summary>
+    /// <param name="expected">The expected value</param>
+    /// <param name="actual">The actual value</param>
     public void AssertEquals(object expected, object actual)
     {
         Framework.Assert.AreEqual(expected, actual);
     }
 
+    /// <summary>
+    /// Returns a constraint that tests two numbers for equality
+    /// </summary>
     public void AssertEquals(int expected, int actual)
     {
         Framework.Assert.AreEqual(expected, actual);
     }
 
+    /// <summary>
+    /// Returns a constraint that tests two numbers for equality
+    /// </summary>
     public void AssertEquals(string message, double expected, double actual, double delta)
     {
         Framework.Assert.AreEqual(expected, actual, delta, message);
     }
 
+    /// <summary>
+    /// Asserts that two floating-point values are equal within a specified tolerance.
+    /// </summary>
+    /// <param name="expected">The expected value</param>
+    /// <param name="actual">The actual value</param>
+    /// <param name="delta">The tolerance for the comparison</param>
     public void AssertEquals(string message, float expected, float actual, float delta)
     {
         Framework.Assert.AreEqual(expected, actual, delta, message);
     }
 
+    /// <summary>
+    /// Asserts that two objects are equal.
+    /// </summary>
+    /// <param name="expected">The expected value</param>
+    /// <param name="actual">The actual value</param>
     public void AssertEquals(string message, object expected, object actual)
     {
         Framework.Assert.AreEqual(expected, actual, message);
     }
 
+    /// <summary>
+    /// Returns a constraint that tests two numbers for equality
+    /// </summary>
     public void AssertEquals(string message, int expected, int actual)
     {
         Framework.Assert.AreEqual(expected, actual, message);
     }
 
+    /// <summary>
+    /// Asserts that the specified object is not null.
+    /// </summary>
     public void AssertNotNull(object anObject)
     {
         Framework.Assert.IsNotNull(anObject);
     }
 
+    /// <summary>
+    /// Asserts that the specified object is not null.
+    /// </summary>
     public void AssertNotNull(string message, object anObject)
     {
         Framework.Assert.IsNotNull(anObject, message);
     }
 
+    /// <summary>
+    /// Asserts that two references point to the same object.
+    /// </summary>
+    /// <param name="expected"></param>
+    /// <param name="actual"></param>
     public void AssertSame(object expected, object actual)
     {
         Framework.Assert.AreSame(expected, actual);
     }
 
+    /// <summary>
+    /// Asserts that two references point to the same object.
+    /// </summary>
+    /// <param name="message"></param>
+    /// <param name="expected"></param>
+    /// <param name="actual"></param>
     public void AssertSame(string message, object expected, object actual)
     {
         Framework.Assert.AreSame(expected, actual, message);
     }
 
+    /// <summary>
+    /// Raises an assertion failure.
+    /// </summary>
     public void Fail()
     {
         Framework.Assert.Fail();
     }
 
+    /// <summary>
+    /// Fails an assertion with the specified message.
+    /// </summary>
     public void Fail(string message)
     {
         Framework.Assert.Fail(message);
