@@ -36,6 +36,8 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
 
+using NUnit.WinForms.Util;
+
 
 namespace NUnit.WinForms.SendKey;
 
@@ -117,7 +119,7 @@ public class SendKeysParser : ISendKeysParser
             && group[1] == '('
             && group[group.Length - 1] != ')')
         {
-            throw new System.ArgumentException("SendKeys group is missing a closing parenthesis.");
+            ThrowHelper.ThrowArgumentException("SendKeys group is missing a closing parenthesis.");
         }
 
         var regex = new Regex(ModifiersPattern, RegexOptions.IgnorePatternWhitespace);

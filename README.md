@@ -120,7 +120,8 @@
 - ✅ Go through the `obsolete`s and fix (i.e. `OpenFileDialogTester.OpenFileDialogTester(string)`)
     - Legacy modal handlers now match a form’s caption when its name does not match, without changing existing name-based behavior. 
 - [-] Non supported winform controls will be guarded (For backward compatibility)
-    - [ ] Fix the recorder project to use the new `ToolStripTester` instead of `ToolBarTester` etc.
+- ✅ [NUnitForms Recorder Application](./docs/Recorder.Application.md)
+    - ✅ The recorder is a Windows Forms utility for turning interactions with a sample form into NUnit test code.
 - ✅ Add missing tests for
 - ✅ Create class and add tests to cover deprecated/removed controls:
     - `ContainerControlTester`
@@ -163,6 +164,19 @@
     - `VScrollBarTester`
     - `WebBrowserTester`
 - [ ] Convert SourceForge Discussions / Help into GitHub Discussions (If possible)
+- ✅ Add Windows touch injection support through `TouchController` for taps, holds, swipes, pinches, and rotations
+
+### Touch and gesture testing
+
+`TouchController` injects real contacts through `InitializeTouchInjection` and `InjectTouchInput`, allowing Windows to deliver pointer, touch, gesture, and legacy mouse input using its normal routing. Points are relative to the tested control:
+
+```csharp
+using var touch = new TouchController(new ControlTester("canvas", CurrentForm));
+touch.Swipe(new Point(20, 40), new Point(180, 40));
+touch.Pinch(new Point(100, 100), startDistance: 80, endDistance: 20);
+```
+
+This requires a visible form on an interactive Windows desktop; injection is not available in headless Session 0. Tests can use the `InteractiveDesktop` category for filtering, and should check `SystemInformation.UserInteractive` and `TouchController.TryInitialize(out int errorCode)` to skip when the desktop or injection API is unavailable. The included interactive smoke test performs these checks and is discovered and run normally; NUnit reports it as skipped when unsupported. Only one controller can have active contacts at a time because each injected frame represents the desktop's complete contact set. The controller sends genuine touch contacts rather than constructing `WM_TOUCH` or `WM_GESTURE` handles.
 
 ### V5.x
 

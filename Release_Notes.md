@@ -10,6 +10,9 @@
 - ✅ Investigate `Explicit` marked tests, and possible fix them (Also check `Ignore`s)
 - ✅ Go through the `obsolete`s and fix (i.e. `OpenFileDialogTester.OpenFileDialogTester(string)`)
     - Legacy modal handlers now match a form’s caption when its name does not match, without changing existing name-based behavior. 
+- ✅ NUnitForms Recorder Application
+    - ✅ The recorder is a Windows Forms utility for turning interactions with a sample form into NUnit test code. The application UI is implemented by `AppForm` in `NUnitForms.Recorder`; `NUnitForms.Recorder.Application` starts that form.
+- ✅ Add Windows touch injection support through `TouchController` for taps, holds, swipes, pinches, and rotations
 - ✅ Add missing tests for:
 - ✅ Create class and add tests to cover deprecated/removed controls:
     - `ContainerControlTester`

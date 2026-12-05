@@ -1,0 +1,659 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Drawing;
+using System.Runtime.InteropServices;
+using System.Threading;
+using System.Windows.Forms;
+using NUnit.WinForms.Testers;
+using NUnit.WinForms.Util;
+
+namespace NUnit.WinForms;
+
+/// <summary>Injects genuine Windows touch contacts against a WinForms control.</summary>
+/// <remarks>
+/// Requires an interactive Windows desktop. Coordinates supplied to this controller are
+/// relative to the tested control; contacts are translated to virtual-screen coordinates.
+/// Only one controller can own active desktop contacts at a time.
+/// </remarks>
+public sealed class TouchController : IDisposable
+{
+    private sealed class Contact
+    {
+        internal readonly int Id;
+        internal Point Location;
+        internal Point ScreenLocation;
+
+        internal Contact(int id, Point location)
+        {
+            Id = id;
+            Location = location;
+        }
+    }
+
+    private readonly Control _control;
+    private readonly Dictionary<int, Contact> _contacts = new();
+    private static readonly object s_initializationLock = new();
+    private static readonly object s_contactOwnershipLock = new();
+    private static TouchController? s_contactOwner;
+    private static bool s_initializationAttempted;
+    private static bool s_initialized;
+    private static int s_initializationError;
+
+    // Injected pointer IDs begin at 1, avoiding the reserved/invalid ID.
+    private static int s_nextPointerId;
+    private bool _disposed;
+
+    /// <summary>Creates a controller for a control obtained through a tester.</summary>
+    public TouchController(ReflectionTester controlTester)
+        : this(GetControl(controlTester))
+    {
+    }
+
+    /// <summary>Creates a controller for a WinForms control.</summary>
+    public TouchController(Control control)
+    {
+        _control = control ?? ThrowHelper.ThrowArgumentNullException<Control>(nameof(control));
+        Initialize();
+        EnsureTargetReady();
+    }
+
+    /// <summary>Attempts to initialize Windows touch injection, returning the Win32 error on failure.</summary>
+    public static bool TryInitialize(out int errorCode)
+    {
+        lock (s_initializationLock)
+        {
+            if (!s_initializationAttempted)
+            {
+                s_initializationAttempted = true;
+                try
+                {
+                    s_initialized = TouchInterop.InitializeTouchInjection(TouchInterop.MaximumTouchCount, TouchInterop.TouchFeedbackNone);
+                }
+                catch (EntryPointNotFoundException)
+                {
+                    s_initializationError = TouchInterop.ErrorCallNotImplemented;
+                }
+
+                if (!s_initialized && s_initializationError == 0)
+                {
+                    s_initializationError = Marshal.GetLastWin32Error();
+                    if (s_initializationError == 0)
+                    {
+                        s_initializationError = TouchInterop.ErrorNotSupported;
+                    }
+                }
+            }
+
+            errorCode = s_initializationError;
+            return s_initialized;
+        }
+    }
+
+    /// <summary>
+    /// Injects a single touch down followed by an up.
+    /// </summary>
+    /// <remarks>
+    /// Set the tap’s contact interval to 50 ms so Windows has time to recognize the press before release.
+    /// </remarks>
+    public void Tap(Point controlPoint, int delayMilliseconds = 50)
+    {
+        int id = Down(controlPoint);
+        Pump(delayMilliseconds);
+        Up(id);
+    }
+
+    /// <summary>Injects two taps with a short interval between them.</summary>
+    public void DoubleTap(Point controlPoint, int delayMilliseconds = 50)
+    {
+        Tap(controlPoint, delayMilliseconds);
+        Pump(100);
+        Tap(controlPoint, delayMilliseconds);
+    }
+
+    /// <summary>Holds a contact in place, periodically updating it until the duration elapses.</summary>
+    public void Hold(Point controlPoint, TimeSpan duration)
+    {
+        if (duration < TimeSpan.Zero)
+        {
+            ThrowHelper.ThrowArgumentOutOfRangeException(nameof(duration), duration, "Duration cannot be negative.");
+        }
+
+        int id = Down(controlPoint);
+        var watch = System.Diagnostics.Stopwatch.StartNew();
+        while (watch.Elapsed < duration)
+        {
+            int remaining = (int)Math.Min(50, Math.Max(1, (duration - watch.Elapsed).TotalMilliseconds));
+            Thread.Sleep(remaining);
+            Move(id, controlPoint);
+        }
+
+        Up(id);
+    }
+
+    /// <summary>Moves one contact from start to end over the requested number of frames.</summary>
+    public void Swipe(Point start, Point end, int steps = 10)
+    {
+        ValidateSteps(steps, nameof(steps));
+        int id = Down(start);
+        for (int step = 1; step <= steps; step++)
+        {
+            Move(id, Interpolate(start, end, step, steps));
+        }
+        Up(id);
+    }
+
+    /// <summary>Moves two contacts symmetrically between the specified separations.</summary>
+    public void Pinch(Point center, int startDistance, int endDistance, int steps = 15)
+    {
+        ValidateSteps(steps, nameof(steps));
+        if (startDistance < 0)
+        {
+            ThrowHelper.ThrowArgumentOutOfRangeException(nameof(startDistance), startDistance, "Start distance cannot be negative.");
+        }
+        if (endDistance < 0)
+        {
+            ThrowHelper.ThrowArgumentOutOfRangeException(nameof(endDistance), endDistance, "End distance cannot be negative.");
+        }
+
+        EnsureNoActiveContacts();
+        Point first = Offset(center, -startDistance / 2.0, 0);
+        Point second = Offset(center, startDistance / 2.0, 0);
+        int[] ids = DownPair(first, second);
+        for (int step = 1; step <= steps; step++)
+        {
+            double distance = startDistance + ((endDistance - startDistance) * (double)step / steps);
+            MovePair(ids, Offset(center, -distance / 2.0, 0), Offset(center, distance / 2.0, 0));
+        }
+        UpPair(ids);
+    }
+
+    /// <summary>Moves two contacts around a center from one angle to another.</summary>
+    public void Rotate(Point center, int radius, double startAngleDeg, double endAngleDeg, int steps = 15)
+    {
+        ValidateSteps(steps, nameof(steps));
+        if (radius < 0)
+        {
+            ThrowHelper.ThrowArgumentOutOfRangeException(nameof(radius), radius, "Radius cannot be negative.");
+        }
+        if (double.IsNaN(startAngleDeg) || double.IsInfinity(startAngleDeg))
+        {
+            ThrowHelper.ThrowArgumentOutOfRangeException(nameof(startAngleDeg), startAngleDeg, "Start angle is not a valid number.");
+        }
+        if (double.IsNaN(endAngleDeg) || double.IsInfinity(endAngleDeg))
+        {
+            ThrowHelper.ThrowArgumentOutOfRangeException(nameof(endAngleDeg), endAngleDeg, "End angle is not a valid number.");
+        }
+
+        EnsureNoActiveContacts();
+        int[] ids = DownPair(RotatePoint(center, radius, startAngleDeg), RotatePoint(center, radius, startAngleDeg + 180));
+        for (int step = 1; step <= steps; step++)
+        {
+            double angle = startAngleDeg + ((endAngleDeg - startAngleDeg) * step / steps);
+            MovePair(ids, RotatePoint(center, radius, angle), RotatePoint(center, radius, angle + 180));
+        }
+        UpPair(ids);
+    }
+
+    /// <summary>Begins a contact and returns its pointer ID.</summary>
+    public int Down(Point controlPoint)
+    {
+        ThrowIfDisposed();
+        EnsureTargetReady();
+        if (_contacts.Count >= TouchInterop.MaximumTouchCount)
+        {
+            ThrowHelper.ThrowInvalidOperationException("Windows touch injection supports at most ten active contacts.");
+        }
+
+        AcquireContactOwnership();
+        int id = AllocatePointerId();
+        var newContact = new Contact(id, controlPoint);
+        bool contactAdded = false;
+        try
+        {
+            var frame = new List<PointerTouchInfo>(_contacts.Count + 1);
+            foreach (Contact contact in _contacts.Values)
+            {
+                frame.Add(CreateInfo(contact, contact.Location, PointerFlags.Update | PointerFlags.InRange | PointerFlags.InContact));
+            }
+            frame.Add(CreateInfo(newContact, controlPoint, PointerFlags.Down | PointerFlags.InRange | PointerFlags.InContact));
+            Inject(frame);
+            _contacts.Add(id, newContact);
+            CommitScreenLocations(frame);
+            contactAdded = true;
+        }
+        finally
+        {
+            if (!contactAdded && _contacts.Count == 0)
+            {
+                ReleaseContactOwnership();
+            }
+        }
+        Pump(10);
+        return id;
+    }
+
+    /// <summary>Moves an active contact to a control-relative point.</summary>
+    public void Move(int pointerId, Point controlPoint)
+    {
+        ThrowIfDisposed();
+        EnsureTargetReady(activateForm: false);
+        Contact moving = GetContact(pointerId);
+        var frame = new List<PointerTouchInfo>(_contacts.Count);
+        foreach (Contact contact in _contacts.Values)
+        {
+            Point location = contact.Id == pointerId ? controlPoint : contact.Location;
+            frame.Add(CreateInfo(contact, location, PointerFlags.Update | PointerFlags.InRange | PointerFlags.InContact));
+        }
+        Inject(frame);
+        CommitScreenLocations(frame);
+        moving.Location = controlPoint;
+        Pump(10);
+    }
+
+    /// <summary>Ends an active contact.</summary>
+    public void Up(int pointerId)
+    {
+        ThrowIfDisposed();
+        GetContact(pointerId);
+        SendUpdateFrame();
+        var frame = new List<PointerTouchInfo>(_contacts.Count);
+        foreach (Contact contact in _contacts.Values)
+        {
+            PointerFlags flags = contact.Id == pointerId
+                ? PointerFlags.Up
+                : PointerFlags.Update | PointerFlags.InRange | PointerFlags.InContact;
+            frame.Add(CreateInfoAtScreen(contact, contact.ScreenLocation, flags));
+        }
+        Inject(frame);
+        CommitScreenLocations(frame);
+        _contacts.Remove(pointerId);
+        if (_contacts.Count == 0)
+        {
+            ReleaseContactOwnership();
+        }
+        Pump(10);
+    }
+
+    /// <summary>Releases all active contacts and prevents further use of the controller.</summary>
+    public void Dispose()
+    {
+        if (_disposed)
+        {
+            return;
+        }
+
+        if (_contacts.Count > 0)
+        {
+            SendUpdateFrame();
+            var frame = new List<PointerTouchInfo>(_contacts.Count);
+            foreach (Contact contact in _contacts.Values)
+            {
+                frame.Add(CreateInfoAtScreen(contact, contact.ScreenLocation, PointerFlags.Up));
+            }
+            Inject(frame);
+            _contacts.Clear();
+            ReleaseContactOwnership();
+            Pump(10);
+        }
+
+        _disposed = true;
+    }
+
+    private static Control GetControl(ReflectionTester controlTester)
+    {
+        if (controlTester == null)
+        {
+            ThrowHelper.ThrowArgumentNullException(nameof(controlTester));
+        }
+        return controlTester.TheObject as Control
+            ?? ThrowHelper.ThrowArgumentException<Control>("Touch injection requires a control-based tester.", nameof(controlTester));
+    }
+
+    private static void Initialize()
+    {
+        if (!TryInitialize(out int errorCode))
+        {
+            ThrowHelper.ThrowWin32Exception(errorCode, "Windows touch injection could not be initialized. An interactive desktop may be required.");
+        }
+    }
+
+    private void EnsureTargetReady(bool activateForm = true)
+    {
+        ThrowIfDisposed();
+        if (_control.IsDisposed || !_control.Visible)
+        {
+            ThrowHelper.ThrowInvalidOperationException("The control must be visible and not disposed before injecting touch input.");
+        }
+
+        if (!_control.IsHandleCreated)
+        {
+            _ = _control.Handle;
+        }
+
+        Form? form = _control.FindForm();
+        if (form != null)
+        {
+            if (!form.Visible)
+            {
+                ThrowHelper.ThrowInvalidOperationException("Show the form on the interactive desktop before injecting touch input.");
+            }
+            if (activateForm)
+            {
+                ActivateForm(form);
+            }
+        }
+        Application.DoEvents();
+    }
+
+    private static void ActivateForm(Form form)
+    {
+        IntPtr formHandle = form.Handle;
+        IntPtr foreground = Win32.GetForegroundWindow();
+        uint foregroundThread = foreground == IntPtr.Zero
+            ? 0
+            : Win32.GetWindowThreadProcessId(foreground, out _);
+        uint formThread = Win32.GetWindowThreadProcessId(formHandle, out _);
+        bool attached = false;
+        try
+        {
+            if (foregroundThread != 0 && foregroundThread != formThread)
+            {
+                attached = Win32.AttachThreadInput(formThread, foregroundThread, true);
+            }
+            Win32.SetForegroundWindow(formHandle);
+            Win32.BringWindowToTop(formHandle);
+            form.Activate();
+        }
+        finally
+        {
+            if (attached)
+            {
+                Win32.AttachThreadInput(formThread, foregroundThread, false);
+            }
+        }
+
+        var watch = System.Diagnostics.Stopwatch.StartNew();
+        while (!form.IsDisposed && Win32.GetForegroundWindow() != formHandle && watch.ElapsedMilliseconds < 1000)
+        {
+            Application.DoEvents();
+            Thread.Sleep(10);
+        }
+
+        if (form.IsDisposed || Win32.GetForegroundWindow() != formHandle)
+        {
+            throw new InvalidOperationException("The test form could not be activated as the foreground window for touch injection.");
+        }
+    }
+
+    private void Inject(List<PointerTouchInfo> frame)
+    {
+        if (frame.Count == 0)
+        {
+            ThrowHelper.ThrowInvalidOperationException("A touch frame must contain at least one contact.");
+        }
+
+        lock (s_contactOwnershipLock)
+        {
+            if (!ReferenceEquals(s_contactOwner, this))
+            {
+                ThrowHelper.ThrowInvalidOperationException("This controller does not own the active desktop touch contacts.");
+            }
+        }
+
+        PointerTouchInfo[] contacts = frame.ToArray();
+        if (!TouchInterop.InjectTouchInput((uint)contacts.Length, contacts))
+        {
+            int errorCode = Marshal.GetLastWin32Error();
+            string details = string.Join("; ", Array.ConvertAll(contacts, contact =>
+                $"id={contact.PointerInfo.PointerId}, type={contact.PointerInfo.PointerType}, flags={contact.PointerInfo.PointerFlags}, " +
+                $"pixel=({contact.PointerInfo.PixelLocation.X},{contact.PointerInfo.PixelLocation.Y}), " +
+                $"himetric=({contact.PointerInfo.HimetricLocation.X},{contact.PointerInfo.HimetricLocation.Y}), " +
+                $"rawPixel=({contact.PointerInfo.PixelLocationRaw.X},{contact.PointerInfo.PixelLocationRaw.Y}), " +
+                $"rawHimetric=({contact.PointerInfo.HimetricLocationRaw.X},{contact.PointerInfo.HimetricLocationRaw.Y}), " +
+                $"contact=({contact.Contact.Left},{contact.Contact.Top},{contact.Contact.Right},{contact.Contact.Bottom}), " +
+                $"contactRaw=({contact.ContactRaw.Left},{contact.ContactRaw.Top},{contact.ContactRaw.Right},{contact.ContactRaw.Bottom}), " +
+                $"touchMask={contact.TouchMask}, touchFlags={contact.TouchFlags}, pressure={contact.Pressure}, " +
+                $"time={contact.PointerInfo.Time}, performanceCount={contact.PointerInfo.PerformanceCount}"));
+            Rectangle bounds = SystemInformation.VirtualScreen;
+            ThrowHelper.ThrowWin32Exception(errorCode,
+                $"Windows rejected touch frame (count={contacts.Length}, PointerInfoSize={Marshal.SizeOf(typeof(PointerInfo))}, " +
+                $"PointerTouchInfoSize={Marshal.SizeOf(typeof(PointerTouchInfo))}, pointerSize={IntPtr.Size}, " +
+                $"virtualScreen=({bounds.Left},{bounds.Top},{bounds.Right},{bounds.Bottom})): {details}");
+        }
+    }
+
+    private PointerTouchInfo CreateInfo(Contact contact, Point controlPoint, PointerFlags flags)
+    {
+        Point screenPoint = _control.PointToScreen(controlPoint);
+        Rectangle bounds = SystemInformation.VirtualScreen;
+        if (!bounds.Contains(screenPoint))
+        {
+            ThrowHelper.ThrowArgumentOutOfRangeException(nameof(controlPoint), controlPoint, "The touch point must be within the virtual screen bounds.");
+        }
+
+        return CreateInfoAtScreen(contact, screenPoint, flags);
+    }
+
+    private PointerTouchInfo CreateInfoAtScreen(Contact contact, Point screenPoint, PointerFlags flags)
+    {
+        Rectangle bounds = SystemInformation.VirtualScreen;
+        if (!bounds.Contains(screenPoint))
+        {
+            ThrowHelper.ThrowArgumentOutOfRangeException(nameof(screenPoint), screenPoint, "The touch point must be within the virtual screen bounds.");
+        }
+
+        var contactRect = new NativeRect
+        {
+            Left = Math.Max(bounds.Left, screenPoint.X - 2),
+            Top = Math.Max(bounds.Top, screenPoint.Y - 2),
+            Right = Math.Min(bounds.Right, screenPoint.X + 2),
+            Bottom = Math.Min(bounds.Bottom, screenPoint.Y + 2)
+        };
+        var pixelPoint = new NativePoint(screenPoint.X, screenPoint.Y);
+        // InjectTouchInput rejects the raw and HIMETRIC coordinate fields when explicitly populated.
+        var pointerInfo = new PointerInfo
+        {
+            PointerType = TouchInterop.PointerTypeTouch,
+            PointerId = (uint)contact.Id,
+            PointerFlags = flags,
+            PixelLocation = pixelPoint
+        };
+
+        return new PointerTouchInfo
+        {
+            PointerInfo = pointerInfo,
+            TouchFlags = TouchInterop.TouchFlagsNone,
+            TouchMask = TouchMask.ContactArea | TouchMask.Orientation | TouchMask.Pressure,
+            Contact = contactRect,
+            Orientation = TouchInterop.TouchOrientation,
+            Pressure = TouchInterop.TouchPressure
+        };
+    }
+
+    private void SendUpdateFrame()
+    {
+        var frame = new List<PointerTouchInfo>(_contacts.Count);
+        foreach (Contact contact in _contacts.Values)
+        {
+            frame.Add(CreateInfoAtScreen(contact, contact.ScreenLocation, PointerFlags.Update | PointerFlags.InRange | PointerFlags.InContact));
+        }
+        Inject(frame);
+        CommitScreenLocations(frame);
+        Pump(10);
+    }
+
+    private void CommitScreenLocations(List<PointerTouchInfo> frame)
+    {
+        foreach (PointerTouchInfo touchInfo in frame)
+        {
+            if ((touchInfo.PointerInfo.PointerFlags & PointerFlags.Up) == 0 &&
+                _contacts.TryGetValue((int)touchInfo.PointerInfo.PointerId, out Contact? contact))
+            {
+                contact.ScreenLocation = new Point(touchInfo.PointerInfo.PixelLocation.X, touchInfo.PointerInfo.PixelLocation.Y);
+            }
+        }
+    }
+
+    private int[] DownPair(Point first, Point second)
+    {
+        AcquireContactOwnership();
+        var firstContact = new Contact(AllocatePointerId(), first);
+        var secondContact = new Contact(AllocatePointerId(), second);
+        bool contactsAdded = false;
+        try
+        {
+            var frame = new List<PointerTouchInfo>
+            {
+                CreateInfo(firstContact, first, PointerFlags.Down | PointerFlags.InRange | PointerFlags.InContact),
+                CreateInfo(secondContact, second, PointerFlags.Down | PointerFlags.InRange | PointerFlags.InContact)
+            };
+            Inject(frame);
+            _contacts.Add(firstContact.Id, firstContact);
+            _contacts.Add(secondContact.Id, secondContact);
+            CommitScreenLocations(frame);
+            contactsAdded = true;
+        }
+        finally
+        {
+            if (!contactsAdded)
+            {
+                ReleaseContactOwnership();
+            }
+        }
+        Pump(10);
+        return new[] { firstContact.Id, secondContact.Id };
+    }
+
+    private void MovePair(int[] ids, Point first, Point second)
+    {
+        Contact firstContact = GetContact(ids[0]);
+        Contact secondContact = GetContact(ids[1]);
+        var frame = new List<PointerTouchInfo>
+        {
+            CreateInfo(firstContact, first, PointerFlags.Update | PointerFlags.InRange | PointerFlags.InContact),
+            CreateInfo(secondContact, second, PointerFlags.Update | PointerFlags.InRange | PointerFlags.InContact)
+        };
+        Inject(frame);
+        CommitScreenLocations(frame);
+        firstContact.Location = first;
+        secondContact.Location = second;
+        Pump(10);
+    }
+
+    private void UpPair(int[] ids)
+    {
+        Contact firstContact = GetContact(ids[0]);
+        Contact secondContact = GetContact(ids[1]);
+        SendUpdateFrame();
+        Inject(new List<PointerTouchInfo>
+        {
+            CreateInfoAtScreen(firstContact, firstContact.ScreenLocation, PointerFlags.Up),
+            CreateInfoAtScreen(secondContact, secondContact.ScreenLocation, PointerFlags.Up)
+        });
+        _contacts.Remove(ids[0]);
+        _contacts.Remove(ids[1]);
+        if (_contacts.Count == 0)
+        {
+            ReleaseContactOwnership();
+        }
+        Pump(10);
+    }
+
+    private void AcquireContactOwnership()
+    {
+        lock (s_contactOwnershipLock)
+        {
+            if (s_contactOwner != null && !ReferenceEquals(s_contactOwner, this))
+            {
+                ThrowHelper.ThrowInvalidOperationException("Another TouchController already has active desktop contacts.");
+            }
+            s_contactOwner = this;
+        }
+    }
+
+    private void ReleaseContactOwnership()
+    {
+        lock (s_contactOwnershipLock)
+        {
+            if (ReferenceEquals(s_contactOwner, this))
+            {
+                s_contactOwner = null;
+            }
+        }
+    }
+
+    private Contact GetContact(int pointerId)
+    {
+        if (!_contacts.TryGetValue(pointerId, out Contact? contact))
+        {
+            ThrowHelper.ThrowArgumentOutOfRangeException(nameof(pointerId), pointerId, "The pointer ID is not active in this controller.");
+        }
+        return contact;
+    }
+
+    private static int AllocatePointerId()
+    {
+        int id = Interlocked.Increment(ref s_nextPointerId);
+        if (id > TouchInterop.PointerIdMaximum)
+        {
+            Interlocked.CompareExchange(ref s_nextPointerId, 1, id);
+            id = 1;
+        }
+        return id;
+    }
+
+    private static Point Interpolate(Point start, Point end, int step, int steps)
+    {
+        return new Point(
+            (int)Math.Round(start.X + ((end.X - start.X) * (double)step / steps)),
+            (int)Math.Round(start.Y + ((end.Y - start.Y) * (double)step / steps)));
+    }
+
+    private static Point Offset(Point center, double x, double y)
+    {
+        return new Point((int)Math.Round(center.X + x), (int)Math.Round(center.Y + y));
+    }
+
+    private static Point RotatePoint(Point center, int radius, double angleDegrees)
+    {
+        double radians = angleDegrees * Math.PI / 180.0;
+        return Offset(center, radius * Math.Cos(radians), radius * Math.Sin(radians));
+    }
+
+    private static void ValidateSteps(int steps, string parameterName)
+    {
+        if (steps < 1)
+        {
+            ThrowHelper.ThrowArgumentOutOfRangeException(parameterName, steps, "At least one movement frame is required.");
+        }
+    }
+
+    private void EnsureNoActiveContacts()
+    {
+        ThrowIfDisposed();
+        if (_contacts.Count != 0)
+        {
+            ThrowHelper.ThrowInvalidOperationException("Complete or release active contacts before starting a gesture helper.");
+        }
+        EnsureTargetReady();
+    }
+
+    private static void Pump(int delayMilliseconds)
+    {
+        Application.DoEvents();
+        if (delayMilliseconds > 0)
+        {
+            Thread.Sleep(delayMilliseconds);
+        }
+        Application.DoEvents();
+    }
+
+    private void ThrowIfDisposed()
+    {
+        if (_disposed)
+        {
+            ThrowHelper.ThrowObjectDisposedException(nameof(TouchController));
+        }
+    }
+}
