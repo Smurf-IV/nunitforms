@@ -110,7 +110,7 @@ public class TouchControllerTest
             ShowInTaskbar = true,
             TopMost = true
         };
-        using var button = new DiagnosticButton(messages) { Name = "touchTarget", Text = "Tap", Location = new Point(20, 20), Size = new Size(120, 60) };
+        using var button = new DiagnosticButton(messages) { Name = "touchTarget", Text = "Tap (*5)", Location = new Point(20, 20), Size = new Size(120, 60) };
         int clicks = 0;
         button.Click += (_, _) => clicks++;
         form.Controls.Add(button);
@@ -122,6 +122,7 @@ public class TouchControllerTest
         Point target = new(button.Width / 2, button.Height / 2);
         for (int expectedClicks = 1; expectedClicks <= 5; expectedClicks++)
         {
+            messages.Clear();
             touch.Tap(target);
             var watch = System.Diagnostics.Stopwatch.StartNew();
             while (clicks < expectedClicks && watch.ElapsedMilliseconds < 1000)
