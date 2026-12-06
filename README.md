@@ -1,4 +1,4 @@
-﻿# NUnit.Winforms 🌟
+﻿# NUnit.WinForms 🌟
 
 ## Who
 
@@ -13,7 +13,6 @@
 - I found an old version of [this](https://github.com/dbremner/nunitforms) (I had used it in 2006 for a couple of projects) and thought it would be a good idea to modernize it and make it work with the latest NUnit TFM(s) and also fix / add some new features.
 
 ## When
-
 
 ### V3
 
@@ -85,7 +84,6 @@
 - [-] Modernize to the supported NUnit TFM(s)
     - ✅ net 4.6.2
     - ✅ net 4.8 (_Identify obsoleted types and replace_)
-        - [ ] `NumericUpDownTester` #15
     - ✅ net6.0 (Will be dropped in NUnit 5)
     - ✅ net8.0
     - ✅ net10.0
@@ -136,7 +134,7 @@
     - `MaskedTextBoxTester`
     - `MenuStripTester`
     - `MonthCalendarTester`
-    - `NumericUpDownTester`
+    - `NumericUpDownTester` #15
     - `PictureBoxTester`
     - `PrintPreviewControlTester`
     - `PrgressBarTester`

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Runtime.InteropServices;
 using System.Threading;
@@ -40,6 +41,44 @@ public class TouchInteropLayoutTest
 [Category("InteractiveDesktop")]
 public class TouchControllerTest
 {
+    private sealed class DiagnosticForm : Form
+    {
+        private readonly List<string> _messages;
+
+        internal DiagnosticForm(List<string> messages)
+        {
+            _messages = messages;
+        }
+
+        protected override void WndProc(ref Message message)
+        {
+            if (message.Msg is 0x021 or 0x200 or 0x201 or 0x202 or 0x240 or 0x245 or 0x246 or 0x247)
+            {
+                _messages.Add($"form:0x{message.Msg:X4}");
+            }
+            base.WndProc(ref message);
+        }
+    }
+
+    private sealed class DiagnosticButton : Button
+    {
+        internal readonly List<string> Messages;
+
+        internal DiagnosticButton(List<string> messages)
+        {
+            Messages = messages;
+        }
+
+        protected override void WndProc(ref Message message)
+        {
+            if (message.Msg is 0x021 or 0x200 or 0x201 or 0x202 or 0x240 or 0x245 or 0x246 or 0x247)
+            {
+                Messages.Add($"button:0x{message.Msg:X4}");
+            }
+            base.WndProc(ref message);
+        }
+    }
+
     [Test]
     public void TapReachesTheControlThroughTheWindowsInputPipeline()
     {
@@ -62,7 +101,8 @@ public class TouchControllerTest
         }
 
         Rectangle workingArea = Screen.PrimaryScreen!.WorkingArea;
-        using var form = new Form
+        var messages = new List<string>();
+        using var form = new DiagnosticForm(messages)
         {
             StartPosition = FormStartPosition.Manual,
             Location = new Point(workingArea.Left + (workingArea.Width - 240) / 2, workingArea.Top + (workingArea.Height - 160) / 2),
@@ -70,7 +110,7 @@ public class TouchControllerTest
             ShowInTaskbar = true,
             TopMost = true
         };
-        using var button = new Button { Name = "touchTarget", Text = "Tap", Location = new Point(20, 20), Size = new Size(120, 60) };
+        using var button = new DiagnosticButton(messages) { Name = "touchTarget", Text = "Tap", Location = new Point(20, 20), Size = new Size(120, 60) };
         int clicks = 0;
         button.Click += (_, _) => clicks++;
         form.Controls.Add(button);
@@ -89,7 +129,10 @@ public class TouchControllerTest
                 Application.DoEvents();
                 Thread.Sleep(10);
             }
-            Assert.That(clicks, Is.EqualTo(expectedClicks), $"Click {expectedClicks} was not delivered.");
+            Assert.That(clicks, Is.EqualTo(expectedClicks),
+                $"Click {expectedClicks} was not delivered. Messages: {string.Join(", ", messages)}; " +
+                $"screen point: {button.PointToScreen(target)}; button screen bounds: {button.RectangleToScreen(button.ClientRectangle)}; " +
+                $"form bounds: {form.Bounds}; form active: {form.ContainsFocus}; button visible/enabled: {button.Visible}/{button.Enabled}.");
         }
     }
 }
