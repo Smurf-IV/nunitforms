@@ -48,6 +48,14 @@ public class TouchControllerTest
             Assert.Ignore("Touch injection requires an interactive Windows desktop.");
         }
 
+        using (var process = System.Diagnostics.Process.GetCurrentProcess())
+        {
+            if (process.SessionId == 0)
+            {
+                Assert.Ignore("Touch injection requires a logged-on desktop session; Windows Session 0 is non-interactive.");
+            }
+        }
+
         if (!TouchController.TryInitialize(out int errorCode))
         {
             Assert.Ignore($"Windows touch injection is unavailable (Win32 error {errorCode}).");
