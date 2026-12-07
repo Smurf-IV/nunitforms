@@ -90,16 +90,20 @@ public sealed class TouchController : IDisposable
         }
     }
 
-    /// <summary>
-    /// Injects a single touch down followed by an up.
-    /// </summary>
-    /// <remarks>
-    /// Set the tap’s contact interval to 50 ms so Windows has time to recognize the press before release.
-    /// </remarks>
+    /// <summary>Injects a single touch down followed by an up.</summary>
     public void Tap(Point controlPoint, int delayMilliseconds = 50)
     {
+        if (delayMilliseconds < 0)
+        {
+            ThrowHelper.ThrowArgumentOutOfRangeException(nameof(delayMilliseconds), delayMilliseconds, "Delay cannot be negative.");
+        }
+
         int id = Down(controlPoint);
-        Pump(delayMilliseconds);
+        var watch = System.Diagnostics.Stopwatch.StartNew();
+        while (watch.ElapsedMilliseconds < delayMilliseconds)
+        {
+            Move(id, controlPoint);
+        }
         Up(id);
     }
 
@@ -256,6 +260,7 @@ public sealed class TouchController : IDisposable
     {
         ThrowIfDisposed();
         GetContact(pointerId);
+        EnsureTargetReady();
         SendUpdateFrame();
         var frame = new List<PointerTouchInfo>(_contacts.Count);
         foreach (Contact contact in _contacts.Values)
@@ -300,7 +305,7 @@ public sealed class TouchController : IDisposable
         _disposed = true;
     }
 
-    private static Control GetControl(ReflectionTester controlTester)
+    private static Control GetControl(ReflectionTester? controlTester)
     {
         if (controlTester == null)
         {
@@ -378,6 +383,28 @@ public sealed class TouchController : IDisposable
         {
             Application.DoEvents();
             Thread.Sleep(10);
+            if (Win32.GetForegroundWindow() != formHandle)
+            {
+                IntPtr retryForeground = Win32.GetForegroundWindow();
+                uint retryForegroundThread = retryForeground == IntPtr.Zero
+                    ? 0
+                    : Win32.GetWindowThreadProcessId(retryForeground, out _);
+                bool retryAttached = retryForegroundThread != 0 && retryForegroundThread != formThread &&
+                    Win32.AttachThreadInput(formThread, retryForegroundThread, true);
+                try
+                {
+                    Win32.SetForegroundWindow(formHandle);
+                    Win32.BringWindowToTop(formHandle);
+                    form.Activate();
+                }
+                finally
+                {
+                    if (retryAttached)
+                    {
+                        Win32.AttachThreadInput(formThread, retryForegroundThread, false);
+                    }
+                }
+            }
         }
 
         if (form.IsDisposed || Win32.GetForegroundWindow() != formHandle)
@@ -545,6 +572,7 @@ public sealed class TouchController : IDisposable
     {
         Contact firstContact = GetContact(ids[0]);
         Contact secondContact = GetContact(ids[1]);
+        EnsureTargetReady();
         SendUpdateFrame();
         Inject(new List<PointerTouchInfo>
         {
