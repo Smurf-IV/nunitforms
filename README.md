@@ -100,7 +100,7 @@
         - Adding a smart "readiness" check, to ensure that UI controls are fully initialized before the tests try to interact with them, which was the root cause of the flakiness in .net10
 - ✅ Add `ThrowHelper` and use it in the codebase
 - ✅ Nuget package just for the tester.dll
-- ✅ GitHub build scripts (For the badges etc)
+- ✅ GitHub build scripts (For the badges etc) #42
 
 
 ## 2026-12-## V4.Beta
@@ -113,12 +113,12 @@
 ## Work Done
 
 - [-] Fix Unit Test projects and should be able to run on all TFM(s)
-    - ✅ Investigate `Explicit` marked tests, and possible fix them (Also check `Ignore`s)
+    - ✅ Investigate `Explicit` marked tests, and possible fix them (Also check `Ignore`s) #39
     - [ ] Change _test_names_ to run in declarative order (i.e. `A010_Stest_name`, `A020_Atest_name`, etc.)
 - ✅ Go through the `obsolete`s and fix (i.e. `OpenFileDialogTester.OpenFileDialogTester(string)`)
     - Legacy modal handlers now match a form’s caption when its name does not match, without changing existing name-based behavior. 
 - [-] Non supported winform controls will be guarded (For backward compatibility)
-- ✅ [NUnitForms Recorder Application](./docs/Recorder.Application.md)
+- ✅ [NUnitForms Recorder Application](./doc/Recorder.Application.md)
     - ✅ The recorder is a Windows Forms utility for turning interactions with a sample form into NUnit test code.
 - ✅ Add missing tests for
 - ✅ Create class and add tests to cover deprecated/removed controls:
@@ -132,7 +132,7 @@
     - `GroupBoxTester`
     - `HScrollBarTester`
     - `MaskedTextBoxTester`
-    - `MenuStripTester`
+    - `MenuStripTester` #10
     - `MonthCalendarTester`
     - `NumericUpDownTester` #15
     - `PictureBoxTester`

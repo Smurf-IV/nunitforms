@@ -1,12 +1,13 @@
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Drawing;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows.Forms;
+
 using NUnit.WinForms.Testers;
 using NUnit.WinForms.Util;
+
 
 namespace NUnit.WinForms;
 
@@ -91,6 +92,9 @@ public sealed class TouchController : IDisposable
     }
 
     /// <summary>Injects a single touch down followed by an up.</summary>
+    /// <remarks>
+    /// The touch is `fidgeted` for the specified delay before being released.
+    /// </remarks>
     public void Tap(Point controlPoint, int delayMilliseconds = 50)
     {
         if (delayMilliseconds < 0)
@@ -115,7 +119,7 @@ public sealed class TouchController : IDisposable
         Tap(controlPoint, delayMilliseconds);
     }
 
-    /// <summary>Holds a contact in place, periodically updating it until the duration elapses.</summary>
+    /// <summary>Holds a contact in place, periodically updating it, every 50ms,  until the duration elapses.</summary>
     public void Hold(Point controlPoint, TimeSpan duration)
     {
         if (duration < TimeSpan.Zero)
@@ -127,7 +131,7 @@ public sealed class TouchController : IDisposable
         var watch = System.Diagnostics.Stopwatch.StartNew();
         while (watch.Elapsed < duration)
         {
-            int remaining = (int)Math.Min(50, Math.Max(1, (duration - watch.Elapsed).TotalMilliseconds));
+            var remaining = (int)Math.Min(50, Math.Max(1, (duration - watch.Elapsed).TotalMilliseconds));
             Thread.Sleep(remaining);
             Move(id, controlPoint);
         }
@@ -140,7 +144,7 @@ public sealed class TouchController : IDisposable
     {
         ValidateSteps(steps, nameof(steps));
         int id = Down(start);
-        for (int step = 1; step <= steps; step++)
+        for (var step = 1; step <= steps; step++)
         {
             Move(id, Interpolate(start, end, step, steps));
         }
@@ -164,7 +168,7 @@ public sealed class TouchController : IDisposable
         Point first = Offset(center, -startDistance / 2.0, 0);
         Point second = Offset(center, startDistance / 2.0, 0);
         int[] ids = DownPair(first, second);
-        for (int step = 1; step <= steps; step++)
+        for (var step = 1; step <= steps; step++)
         {
             double distance = startDistance + ((endDistance - startDistance) * (double)step / steps);
             MovePair(ids, Offset(center, -distance / 2.0, 0), Offset(center, distance / 2.0, 0));
@@ -191,7 +195,7 @@ public sealed class TouchController : IDisposable
 
         EnsureNoActiveContacts();
         int[] ids = DownPair(RotatePoint(center, radius, startAngleDeg), RotatePoint(center, radius, startAngleDeg + 180));
-        for (int step = 1; step <= steps; step++)
+        for (var step = 1; step <= steps; step++)
         {
             double angle = startAngleDeg + ((endAngleDeg - startAngleDeg) * step / steps);
             MovePair(ids, RotatePoint(center, radius, angle), RotatePoint(center, radius, angle + 180));
@@ -212,7 +216,7 @@ public sealed class TouchController : IDisposable
         AcquireContactOwnership();
         int id = AllocatePointerId();
         var newContact = new Contact(id, controlPoint);
-        bool contactAdded = false;
+        var contactAdded = false;
         try
         {
             var frame = new List<PointerTouchInfo>(_contacts.Count + 1);
@@ -311,7 +315,7 @@ public sealed class TouchController : IDisposable
         {
             ThrowHelper.ThrowArgumentNullException(nameof(controlTester));
         }
-        return controlTester.TheObject as Control
+        return controlTester?.TheObject as Control
             ?? ThrowHelper.ThrowArgumentException<Control>("Touch injection requires a control-based tester.", nameof(controlTester));
     }
 
@@ -359,7 +363,7 @@ public sealed class TouchController : IDisposable
             ? 0
             : Win32.GetWindowThreadProcessId(foreground, out _);
         uint formThread = Win32.GetWindowThreadProcessId(formHandle, out _);
-        bool attached = false;
+        var attached = false;
         try
         {
             if (foregroundThread != 0 && foregroundThread != formThread)
@@ -444,8 +448,8 @@ public sealed class TouchController : IDisposable
                 $"time={contact.PointerInfo.Time}, performanceCount={contact.PointerInfo.PerformanceCount}"));
             Rectangle bounds = SystemInformation.VirtualScreen;
             ThrowHelper.ThrowWin32Exception(errorCode,
-                $"Windows rejected touch frame (count={contacts.Length}, PointerInfoSize={Marshal.SizeOf(typeof(PointerInfo))}, " +
-                $"PointerTouchInfoSize={Marshal.SizeOf(typeof(PointerTouchInfo))}, pointerSize={IntPtr.Size}, " +
+                $"Windows rejected touch frame (count={contacts.Length}, PointerInfoSize={Marshal.SizeOf<PointerInfo>()}, " +
+                $"PointerTouchInfoSize={Marshal.SizeOf<PointerTouchInfo>()}, pointerSize={IntPtr.Size}, " +
                 $"virtualScreen=({bounds.Left},{bounds.Top},{bounds.Right},{bounds.Bottom})): {details}");
         }
     }
@@ -527,7 +531,7 @@ public sealed class TouchController : IDisposable
         AcquireContactOwnership();
         var firstContact = new Contact(AllocatePointerId(), first);
         var secondContact = new Contact(AllocatePointerId(), second);
-        bool contactsAdded = false;
+        var contactsAdded = false;
         try
         {
             var frame = new List<PointerTouchInfo>
@@ -617,7 +621,7 @@ public sealed class TouchController : IDisposable
         {
             ThrowHelper.ThrowArgumentOutOfRangeException(nameof(pointerId), pointerId, "The pointer ID is not active in this controller.");
         }
-        return contact;
+        return contact!;
     }
 
     private static int AllocatePointerId()
