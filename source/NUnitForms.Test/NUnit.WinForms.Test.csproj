@@ -26,6 +26,9 @@
 		<GenerateBindingRedirectsOutputType>true</GenerateBindingRedirectsOutputType>
 		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 
+		<!-- Touch injection targets one desktop, so test target frameworks must not run concurrently. -->
+		<TestTfmsInParallel>false</TestTfmsInParallel>
+
 		<!-- Force consistent architecture for multi-targeting -->
 		<PlatformTarget>AnyCPU</PlatformTarget>
 		<Prefer32Bit>false</Prefer32Bit>

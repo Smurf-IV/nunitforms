@@ -92,10 +92,8 @@ public sealed class TouchController : IDisposable
     }
 
     /// <summary>Injects a single touch down followed by an up.</summary>
-    /// <remarks>
-    /// The touch is `fidgeted` for the specified delay before being released.
-    /// </remarks>
-    public void Tap(Point controlPoint, int delayMilliseconds = 50)
+    /// <remarks>Updates the contact periodically during the delay so Windows does not cancel the press.</remarks>
+    public void Tap(Point controlPoint, int delayMilliseconds = 100)
     {
         if (delayMilliseconds < 0)
         {
@@ -112,7 +110,7 @@ public sealed class TouchController : IDisposable
     }
 
     /// <summary>Injects two taps with a short interval between them.</summary>
-    public void DoubleTap(Point controlPoint, int delayMilliseconds = 50)
+    public void DoubleTap(Point controlPoint, int delayMilliseconds = 100)
     {
         Tap(controlPoint, delayMilliseconds);
         Pump(100);
@@ -208,6 +206,7 @@ public sealed class TouchController : IDisposable
     {
         ThrowIfDisposed();
         EnsureTargetReady();
+        EnsureTargetWindowUnderPoint(controlPoint);
         if (_contacts.Count >= TouchInterop.MaximumTouchCount)
         {
             ThrowHelper.ThrowInvalidOperationException("Windows touch injection supports at most ten active contacts.");
@@ -264,8 +263,7 @@ public sealed class TouchController : IDisposable
     {
         ThrowIfDisposed();
         GetContact(pointerId);
-        EnsureTargetReady();
-        SendUpdateFrame();
+        EnsureTargetReady(activateForm: false);
         var frame = new List<PointerTouchInfo>(_contacts.Count);
         foreach (Contact contact in _contacts.Values)
         {
@@ -294,7 +292,6 @@ public sealed class TouchController : IDisposable
 
         if (_contacts.Count > 0)
         {
-            SendUpdateFrame();
             var frame = new List<PointerTouchInfo>(_contacts.Count);
             foreach (Contact contact in _contacts.Values)
             {
@@ -349,10 +346,55 @@ public sealed class TouchController : IDisposable
             }
             if (activateForm)
             {
+                if (form.WindowState == FormWindowState.Minimized)
+                {
+                    form.WindowState = FormWindowState.Normal;
+                }
                 ActivateForm(form);
             }
         }
         Application.DoEvents();
+    }
+
+    private void EnsureTargetWindowUnderPoint(Point controlPoint)
+    {
+        Form? form = _control.FindForm();
+        if (form == null)
+        {
+            return;
+        }
+
+        EnsureTargetWindowUnderScreenPoint(_control.PointToScreen(controlPoint));
+    }
+
+    private void EnsureTargetWindowUnderScreenPoint(Point screenPoint)
+    {
+        Form? form = _control.FindForm();
+        if (form == null)
+        {
+            return;
+        }
+
+        IntPtr hitWindow = Win32.WindowFromPoint(new NativePoint(screenPoint.X, screenPoint.Y));
+        IntPtr hitRoot = hitWindow == IntPtr.Zero ? IntPtr.Zero : Win32.GetAncestor(hitWindow, 2);
+        if (hitRoot != form.Handle)
+        {
+            if (form.WindowState == FormWindowState.Minimized)
+            {
+                form.WindowState = FormWindowState.Normal;
+            }
+            ActivateForm(form);
+            Application.DoEvents();
+
+            hitWindow = Win32.WindowFromPoint(new NativePoint(screenPoint.X, screenPoint.Y));
+            hitRoot = hitWindow == IntPtr.Zero ? IntPtr.Zero : Win32.GetAncestor(hitWindow, 2);
+            if (hitRoot != form.Handle)
+            {
+                ThrowHelper.ThrowInvalidOperationException(
+                    $"The touch target is covered at screen point ({screenPoint.X},{screenPoint.Y}); " +
+                    $"Windows would route the contact to window 0x{hitRoot.ToInt64():X} instead of 0x{form.Handle.ToInt64():X}.");
+            }
+        }
     }
 
     private static void ActivateForm(Form form)
@@ -433,6 +475,15 @@ public sealed class TouchController : IDisposable
         }
 
         PointerTouchInfo[] contacts = frame.ToArray();
+        foreach (PointerTouchInfo contact in contacts)
+        {
+            if ((contact.PointerInfo.PointerFlags & PointerFlags.Up) == 0)
+            {
+                var screenPoint = new Point(contact.PointerInfo.PixelLocation.X, contact.PointerInfo.PixelLocation.Y);
+                EnsureTargetWindowUnderScreenPoint(screenPoint);
+            }
+        }
+
         if (!TouchInterop.InjectTouchInput((uint)contacts.Length, contacts))
         {
             int errorCode = Marshal.GetLastWin32Error();
@@ -528,6 +579,8 @@ public sealed class TouchController : IDisposable
 
     private int[] DownPair(Point first, Point second)
     {
+        EnsureTargetWindowUnderPoint(first);
+        EnsureTargetWindowUnderPoint(second);
         AcquireContactOwnership();
         var firstContact = new Contact(AllocatePointerId(), first);
         var secondContact = new Contact(AllocatePointerId(), second);
@@ -576,8 +629,7 @@ public sealed class TouchController : IDisposable
     {
         Contact firstContact = GetContact(ids[0]);
         Contact secondContact = GetContact(ids[1]);
-        EnsureTargetReady();
-        SendUpdateFrame();
+        EnsureTargetReady(activateForm: false);
         Inject(new List<PointerTouchInfo>
         {
             CreateInfoAtScreen(firstContact, firstContact.ScreenLocation, PointerFlags.Up),
