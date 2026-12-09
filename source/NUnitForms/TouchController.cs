@@ -36,6 +36,7 @@ public sealed class TouchController : IDisposable
     private readonly Dictionary<int, Contact> _contacts = new();
     private static readonly object s_initializationLock = new();
     private static readonly object s_contactOwnershipLock = new();
+    private static readonly Mutex s_desktopContactMutex = new(false, @"Local\NUnitForms.TouchController");
     private static TouchController? s_contactOwner;
     private static bool s_initializationAttempted;
     private static bool s_initialized;
@@ -43,6 +44,8 @@ public sealed class TouchController : IDisposable
 
     // Injected pointer IDs begin at 1, avoiding the reserved/invalid ID.
     private static int s_nextPointerId;
+    private bool _ownsDesktopContactMutex;
+    private int _contactOwnershipThreadId;
     private bool _disposed;
 
     /// <summary>Creates a controller for a control obtained through a tester.</summary>
@@ -56,7 +59,7 @@ public sealed class TouchController : IDisposable
     {
         _control = control ?? ThrowHelper.ThrowArgumentNullException<Control>(nameof(control));
         Initialize();
-        EnsureTargetReady();
+        EnsureTargetReady(activateForm: false);
     }
 
     /// <summary>Attempts to initialize Windows touch injection, returning the Win32 error on failure.</summary>
@@ -205,8 +208,6 @@ public sealed class TouchController : IDisposable
     public int Down(Point controlPoint)
     {
         ThrowIfDisposed();
-        EnsureTargetReady();
-        EnsureTargetWindowUnderPoint(controlPoint);
         if (_contacts.Count >= TouchInterop.MaximumTouchCount)
         {
             ThrowHelper.ThrowInvalidOperationException("Windows touch injection supports at most ten active contacts.");
@@ -218,6 +219,8 @@ public sealed class TouchController : IDisposable
         var contactAdded = false;
         try
         {
+            EnsureTargetReady();
+            EnsureTargetWindowUnderPoint(controlPoint);
             var frame = new List<PointerTouchInfo>(_contacts.Count + 1);
             foreach (Contact contact in _contacts.Values)
             {
@@ -452,11 +455,6 @@ public sealed class TouchController : IDisposable
                 }
             }
         }
-
-        if (form.IsDisposed || Win32.GetForegroundWindow() != formHandle)
-        {
-            throw new InvalidOperationException("The test form could not be activated as the foreground window for touch injection.");
-        }
     }
 
     private void Inject(List<PointerTouchInfo> frame)
@@ -477,11 +475,8 @@ public sealed class TouchController : IDisposable
         PointerTouchInfo[] contacts = frame.ToArray();
         foreach (PointerTouchInfo contact in contacts)
         {
-            if ((contact.PointerInfo.PointerFlags & PointerFlags.Up) == 0)
-            {
-                var screenPoint = new Point(contact.PointerInfo.PixelLocation.X, contact.PointerInfo.PixelLocation.Y);
-                EnsureTargetWindowUnderScreenPoint(screenPoint);
-            }
+            var screenPoint = new Point(contact.PointerInfo.PixelLocation.X, contact.PointerInfo.PixelLocation.Y);
+            EnsureTargetWindowUnderScreenPoint(screenPoint);
         }
 
         if (!TouchInterop.InjectTouchInput((uint)contacts.Length, contacts))
@@ -579,14 +574,15 @@ public sealed class TouchController : IDisposable
 
     private int[] DownPair(Point first, Point second)
     {
-        EnsureTargetWindowUnderPoint(first);
-        EnsureTargetWindowUnderPoint(second);
         AcquireContactOwnership();
         var firstContact = new Contact(AllocatePointerId(), first);
         var secondContact = new Contact(AllocatePointerId(), second);
         var contactsAdded = false;
         try
         {
+            EnsureTargetReady();
+            EnsureTargetWindowUnderPoint(first);
+            EnsureTargetWindowUnderPoint(second);
             var frame = new List<PointerTouchInfo>
             {
                 CreateInfo(firstContact, first, PointerFlags.Down | PointerFlags.InRange | PointerFlags.InContact),
@@ -652,7 +648,31 @@ public sealed class TouchController : IDisposable
             {
                 ThrowHelper.ThrowInvalidOperationException("Another TouchController already has active desktop contacts.");
             }
+            if (ReferenceEquals(s_contactOwner, this))
+            {
+                return;
+            }
+        }
+
+        bool acquired;
+        try
+        {
+            acquired = s_desktopContactMutex.WaitOne(TimeSpan.FromSeconds(30));
+        }
+        catch (AbandonedMutexException)
+        {
+            acquired = true;
+        }
+        if (!acquired)
+        {
+            ThrowHelper.ThrowInvalidOperationException("Timed out waiting for another process to finish injecting desktop touch contacts.");
+        }
+
+        lock (s_contactOwnershipLock)
+        {
             s_contactOwner = this;
+            _ownsDesktopContactMutex = true;
+            _contactOwnershipThreadId = Environment.CurrentManagedThreadId;
         }
     }
 
@@ -662,7 +682,18 @@ public sealed class TouchController : IDisposable
         {
             if (ReferenceEquals(s_contactOwner, this))
             {
+                if (_contactOwnershipThreadId != Environment.CurrentManagedThreadId)
+                {
+                    ThrowHelper.ThrowInvalidOperationException("Touch contacts must be released on the thread that started the contact sequence.");
+                }
+
                 s_contactOwner = null;
+                _contactOwnershipThreadId = 0;
+                if (_ownsDesktopContactMutex)
+                {
+                    _ownsDesktopContactMutex = false;
+                    s_desktopContactMutex.ReleaseMutex();
+                }
             }
         }
     }
@@ -720,7 +751,6 @@ public sealed class TouchController : IDisposable
         {
             ThrowHelper.ThrowInvalidOperationException("Complete or release active contacts before starting a gesture helper.");
         }
-        EnsureTargetReady();
     }
 
     private static void Pump(int delayMilliseconds)
