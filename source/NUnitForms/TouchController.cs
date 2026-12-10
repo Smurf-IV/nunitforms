@@ -120,9 +120,9 @@ public sealed class TouchController : IDisposable
         }
     }
 
-    /// <summary>Injects a single touch down followed by an up.</summary>
-    /// <remarks>Updates the contact periodically during the delay so Windows does not cancel the press.</remarks>
-    public void Tap(Point controlPoint, int delayMilliseconds = 100)
+    /// <summary>Injects a brief single touch down followed by an up.</summary>
+    /// <remarks>Increase the delay for a longer press; use <see cref="Hold(Point, TimeSpan)"/> for press-and-hold gestures.</remarks>
+    public void Tap(Point controlPoint, int delayMilliseconds = 10)
     {
         if (delayMilliseconds < 0)
         {
@@ -147,7 +147,7 @@ public sealed class TouchController : IDisposable
     }
 
     /// <summary>Injects two taps with a short interval between them.</summary>
-    public void DoubleTap(Point controlPoint, int delayMilliseconds = 100)
+    public void DoubleTap(Point controlPoint, int delayMilliseconds = 10)
     {
         Tap(controlPoint, delayMilliseconds);
         Pump(100);
