@@ -120,9 +120,9 @@ public sealed class TouchController : IDisposable
         }
     }
 
-    /// <summary>Injects a brief single touch down followed by an up.</summary>
-    /// <remarks>Increase the delay for a longer press; use <see cref="Hold(Point, TimeSpan)"/> for press-and-hold gestures.</remarks>
-    public void Tap(Point controlPoint, int delayMilliseconds = 10)
+    /// <summary>Injects a single touch down followed by an up.</summary>
+    /// <remarks>Updates the contact periodically during the delay so Windows does not cancel the press.</remarks>
+    public void Tap(Point controlPoint, int delayMilliseconds = 100)
     {
         if (delayMilliseconds < 0)
         {
@@ -133,13 +133,16 @@ public sealed class TouchController : IDisposable
         {
             LogDiagnostic($"Tap start localPoint=({controlPoint.X},{controlPoint.Y}) delayMs={delayMilliseconds}; {DescribeTargetState()}");
         }
-        int id = Down(controlPoint);
+        int id = DownCore(controlPoint, pumpMessages: false);
         var watch = System.Diagnostics.Stopwatch.StartNew();
         while (watch.ElapsedMilliseconds < delayMilliseconds)
         {
-            Move(id, controlPoint);
+            int remaining = delayMilliseconds - (int)watch.ElapsedMilliseconds;
+            Thread.Sleep(Math.Min(10, Math.Max(1, remaining)));
+            MoveCore(id, controlPoint, pumpMessages: false);
         }
-        Up(id);
+        UpCore(id, pumpMessages: false);
+        Pump(10);
         if (s_diagnosticsEnabled)
         {
             LogDiagnostic($"Tap complete pointerId={id} elapsedMs={watch.ElapsedMilliseconds}; {DescribeTargetState()}");
@@ -241,6 +244,11 @@ public sealed class TouchController : IDisposable
     /// <summary>Begins a contact and returns its pointer ID.</summary>
     public int Down(Point controlPoint)
     {
+        return DownCore(controlPoint, pumpMessages: true);
+    }
+
+    private int DownCore(Point controlPoint, bool pumpMessages)
+    {
         ThrowIfDisposed();
         if (_contacts.Count >= TouchInterop.MaximumTouchCount)
         {
@@ -253,8 +261,9 @@ public sealed class TouchController : IDisposable
         var contactAdded = false;
         try
         {
-            EnsureTargetReady();
+            EnsureTargetReady(activateForm: true, pumpMessages: pumpMessages);
             EnsureTargetWindowUnderPoint(controlPoint);
+            FocusTarget();
             var frame = new List<PointerTouchInfo>(_contacts.Count + 1);
             foreach (Contact contact in _contacts.Values)
             {
@@ -273,15 +282,23 @@ public sealed class TouchController : IDisposable
                 ReleaseContactOwnership();
             }
         }
-        Pump(10);
+        if (pumpMessages)
+        {
+            Pump(10);
+        }
         return id;
     }
 
     /// <summary>Moves an active contact to a control-relative point.</summary>
     public void Move(int pointerId, Point controlPoint)
     {
+        MoveCore(pointerId, controlPoint, pumpMessages: true);
+    }
+
+    private void MoveCore(int pointerId, Point controlPoint, bool pumpMessages)
+    {
         ThrowIfDisposed();
-        EnsureTargetReady(activateForm: false);
+        EnsureTargetReady(activateForm: false, pumpMessages: pumpMessages);
         Contact moving = GetContact(pointerId);
         var frame = new List<PointerTouchInfo>(_contacts.Count);
         foreach (Contact contact in _contacts.Values)
@@ -292,15 +309,23 @@ public sealed class TouchController : IDisposable
         Inject(frame);
         CommitScreenLocations(frame);
         moving.Location = controlPoint;
-        Pump(10);
+        if (pumpMessages)
+        {
+            Pump(10);
+        }
     }
 
     /// <summary>Ends an active contact.</summary>
     public void Up(int pointerId)
     {
+        UpCore(pointerId, pumpMessages: true);
+    }
+
+    private void UpCore(int pointerId, bool pumpMessages)
+    {
         ThrowIfDisposed();
         GetContact(pointerId);
-        EnsureTargetReady(activateForm: false);
+        EnsureTargetReady(activateForm: false, pumpMessages: pumpMessages);
         var frame = new List<PointerTouchInfo>(_contacts.Count);
         foreach (Contact contact in _contacts.Values)
         {
@@ -309,6 +334,7 @@ public sealed class TouchController : IDisposable
                 : PointerFlags.Update | PointerFlags.InRange | PointerFlags.InContact;
             frame.Add(CreateInfoAtScreen(contact, contact.ScreenLocation, flags));
         }
+        FocusTarget();
         Inject(frame);
         CommitScreenLocations(frame);
         _contacts.Remove(pointerId);
@@ -316,7 +342,10 @@ public sealed class TouchController : IDisposable
         {
             ReleaseContactOwnership();
         }
-        Pump(10);
+        if (pumpMessages)
+        {
+            Pump(10);
+        }
     }
 
     /// <summary>Releases all active contacts and prevents further use of the controller.</summary>
@@ -433,7 +462,7 @@ public sealed class TouchController : IDisposable
         return $"id={pointer.PointerId} type={pointer.PointerType} flags={pointer.PointerFlags} frame={pointer.FrameId} target=0x{pointer.HwndTarget.ToInt64():X} pixel=({pointer.PixelLocation.X},{pointer.PixelLocation.Y}) rawPixel=({pointer.PixelLocationRaw.X},{pointer.PixelLocationRaw.Y}) himetric=({pointer.HimetricLocation.X},{pointer.HimetricLocation.Y}) contact=({contact.Contact.Left},{contact.Contact.Top},{contact.Contact.Right},{contact.Contact.Bottom}) mask={contact.TouchMask} pressure={contact.Pressure} time={pointer.Time} performanceCount={pointer.PerformanceCount}";
     }
 
-    private void EnsureTargetReady(bool activateForm = true)
+    private void EnsureTargetReady(bool activateForm = true, bool pumpMessages = true)
     {
         ThrowIfDisposed();
         if (_control.IsDisposed || !_control.Visible)
@@ -466,7 +495,10 @@ public sealed class TouchController : IDisposable
                 ActivateForm(form);
             }
         }
-        Application.DoEvents();
+        if (pumpMessages)
+        {
+            Application.DoEvents();
+        }
     }
 
     private void EnsureTargetWindowUnderPoint(Point controlPoint)
@@ -583,6 +615,15 @@ public sealed class TouchController : IDisposable
         if (s_diagnosticsEnabled)
         {
             LogDiagnostic($"ActivateForm complete target=0x{formHandle.ToInt64():X} foreground[{DescribeWindow(Win32.GetForegroundWindow())}] setForegroundAccepted={foregroundRequestAccepted} bringToTopAccepted={bringToTopAccepted} inputThreadsAttached={attached} elapsedMs={watch.ElapsedMilliseconds} disposed={form.IsDisposed}.");
+        }
+    }
+
+    private void FocusTarget()
+    {
+        bool focused = _control.Focus();
+        if (s_diagnosticsEnabled)
+        {
+            LogDiagnostic($"FocusTarget control={_control.Name} focusAccepted={focused} focused={_control.Focused}; {DescribeTargetState()}");
         }
     }
 
