@@ -50,6 +50,7 @@ public sealed class TouchController : IDisposable
     private static int s_nextPointerId;
     private bool _ownsDesktopContactMutex;
     private int _contactOwnershipThreadId;
+    private Form? _diagnosticForm;
     private bool _disposed;
 
     /// <summary>Creates a controller for a control obtained through a tester.</summary>
@@ -67,6 +68,15 @@ public sealed class TouchController : IDisposable
             LogDiagnostic($"Controller created for control={_control.GetType().FullName} name='{_control.Name}'.");
         }
         Initialize();
+        if (s_diagnosticsEnabled)
+        {
+            _diagnosticForm = _control.FindForm();
+            if (_diagnosticForm != null)
+            {
+                _diagnosticForm.Activated += TargetFormActivated;
+                _diagnosticForm.Deactivate += TargetFormDeactivated;
+            }
+        }
         EnsureTargetReady(activateForm: false);
     }
 
@@ -330,6 +340,13 @@ public sealed class TouchController : IDisposable
             Pump(10);
         }
 
+        if (_diagnosticForm != null)
+        {
+            _diagnosticForm.Activated -= TargetFormActivated;
+            _diagnosticForm.Deactivate -= TargetFormDeactivated;
+            _diagnosticForm = null;
+        }
+
         _disposed = true;
     }
 
@@ -373,6 +390,31 @@ public sealed class TouchController : IDisposable
         }
     }
 
+    private static string DescribeWindow(IntPtr handle)
+    {
+        if (handle == IntPtr.Zero)
+        {
+            return "hwnd=0";
+        }
+
+        var title = new System.Text.StringBuilder(256);
+        var className = new System.Text.StringBuilder(256);
+        int titleLength = Win32.GetWindowText(handle, title, title.Capacity);
+        int classLength = Win32.GetClassName(handle, className, className.Capacity);
+        uint threadId = Win32.GetWindowThreadProcessId(handle, out uint processId);
+        return $"hwnd=0x{handle.ToInt64():X} pid={processId} tid={threadId} class='{(classLength > 0 ? className.ToString() : "")}' title='{(titleLength > 0 ? title.ToString() : "")}'";
+    }
+
+    private void TargetFormActivated(object? sender, EventArgs e)
+    {
+        LogDiagnostic($"Target form Activated; {DescribeTargetState()}");
+    }
+
+    private void TargetFormDeactivated(object? sender, EventArgs e)
+    {
+        LogDiagnostic($"Target form Deactivate; {DescribeTargetState()}");
+    }
+
     private string DescribeTargetState()
     {
         Form? form = _control.FindForm();
@@ -381,7 +423,8 @@ public sealed class TouchController : IDisposable
         string formState = form == null
             ? "none"
             : $"visible={form.Visible} active={ReferenceEquals(Form.ActiveForm, form)} minimized={form.WindowState == FormWindowState.Minimized} bounds={form.Bounds}";
-        return $"foreground=0x{Win32.GetForegroundWindow().ToInt64():X} formHandle={formHandle} form[{formState}] controlHandle={controlHandle} controlVisible={_control.Visible} controlEnabled={_control.Enabled} controlFocused={_control.Focused} controlCapture={_control.Capture} controlBounds={_control.Bounds} cursor={Cursor.Position} virtualScreen={SystemInformation.VirtualScreen}";
+        IntPtr foreground = Win32.GetForegroundWindow();
+        return $"foreground[{DescribeWindow(foreground)}] formHandle={formHandle} form[{formState}] controlHandle={controlHandle} controlVisible={_control.Visible} controlEnabled={_control.Enabled} controlFocused={_control.Focused} controlCapture={_control.Capture} controlBounds={_control.Bounds} cursor={Cursor.Position} virtualScreen={SystemInformation.VirtualScreen}";
     }
 
     private static string DescribeContact(PointerTouchInfo contact)
@@ -449,7 +492,7 @@ public sealed class TouchController : IDisposable
         IntPtr hitRoot = hitWindow == IntPtr.Zero ? IntPtr.Zero : Win32.GetAncestor(hitWindow, 2);
         if (s_diagnosticsEnabled)
         {
-            LogDiagnostic($"HitTest point=({screenPoint.X},{screenPoint.Y}) hitWindow=0x{hitWindow.ToInt64():X} hitRoot=0x{hitRoot.ToInt64():X} target=0x{form.Handle.ToInt64():X}; {DescribeTargetState()}");
+            LogDiagnostic($"HitTest point=({screenPoint.X},{screenPoint.Y}) hitWindow[{DescribeWindow(hitWindow)}] hitRoot[{DescribeWindow(hitRoot)}] target=0x{form.Handle.ToInt64():X}; {DescribeTargetState()}");
         }
         if (hitRoot != form.Handle)
         {
@@ -464,7 +507,7 @@ public sealed class TouchController : IDisposable
             hitRoot = hitWindow == IntPtr.Zero ? IntPtr.Zero : Win32.GetAncestor(hitWindow, 2);
             if (s_diagnosticsEnabled)
             {
-                LogDiagnostic($"HitTest after activation point=({screenPoint.X},{screenPoint.Y}) hitWindow=0x{hitWindow.ToInt64():X} hitRoot=0x{hitRoot.ToInt64():X} target=0x{form.Handle.ToInt64():X}; {DescribeTargetState()}");
+                LogDiagnostic($"HitTest after activation point=({screenPoint.X},{screenPoint.Y}) hitWindow[{DescribeWindow(hitWindow)}] hitRoot[{DescribeWindow(hitRoot)}] target=0x{form.Handle.ToInt64():X}; {DescribeTargetState()}");
             }
             if (hitRoot != form.Handle)
             {
@@ -480,7 +523,7 @@ public sealed class TouchController : IDisposable
         IntPtr formHandle = form.Handle;
         if (s_diagnosticsEnabled)
         {
-            LogDiagnostic($"ActivateForm begin target=0x{formHandle.ToInt64():X} minimized={form.WindowState == FormWindowState.Minimized} visible={form.Visible} foreground=0x{Win32.GetForegroundWindow().ToInt64():X}.");
+            LogDiagnostic($"ActivateForm begin target=0x{formHandle.ToInt64():X} minimized={form.WindowState == FormWindowState.Minimized} visible={form.Visible} foreground[{DescribeWindow(Win32.GetForegroundWindow())}].");
         }
         IntPtr foreground = Win32.GetForegroundWindow();
         uint foregroundThread = foreground == IntPtr.Zero
@@ -539,7 +582,7 @@ public sealed class TouchController : IDisposable
 
         if (s_diagnosticsEnabled)
         {
-            LogDiagnostic($"ActivateForm complete target=0x{formHandle.ToInt64():X} foreground=0x{Win32.GetForegroundWindow().ToInt64():X} setForegroundAccepted={foregroundRequestAccepted} bringToTopAccepted={bringToTopAccepted} inputThreadsAttached={attached} elapsedMs={watch.ElapsedMilliseconds} disposed={form.IsDisposed}.");
+            LogDiagnostic($"ActivateForm complete target=0x{formHandle.ToInt64():X} foreground[{DescribeWindow(Win32.GetForegroundWindow())}] setForegroundAccepted={foregroundRequestAccepted} bringToTopAccepted={bringToTopAccepted} inputThreadsAttached={attached} elapsedMs={watch.ElapsedMilliseconds} disposed={form.IsDisposed}.");
         }
     }
 
