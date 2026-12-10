@@ -47,3 +47,5 @@ jobs:
       
     - name: Test
       run: dotnet test NUnitForms.slnx --configuration Release --no-build --verbosity normal --settings source/.runsettings --maxcpucount:1
+      env:
+        NUNITFORMS_TOUCH_DIAGNOSTICS: '1'

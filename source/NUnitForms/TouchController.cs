@@ -34,6 +34,10 @@ public sealed class TouchController : IDisposable
 
     private readonly Control _control;
     private readonly Dictionary<int, Contact> _contacts = new();
+    private const string DiagnosticsEnvironmentVariable = "NUNITFORMS_TOUCH_DIAGNOSTICS";
+    private static readonly bool s_diagnosticsEnabled = string.Equals(
+        Environment.GetEnvironmentVariable(DiagnosticsEnvironmentVariable), "1", StringComparison.Ordinal);
+    private static readonly string s_diagnosticsContext = s_diagnosticsEnabled ? CreateDiagnosticsContext() : string.Empty;
     private static readonly object s_initializationLock = new();
     private static readonly object s_contactOwnershipLock = new();
     private static readonly Mutex s_desktopContactMutex = new(false, @"Local\NUnitForms.TouchController");
@@ -58,6 +62,10 @@ public sealed class TouchController : IDisposable
     public TouchController(Control control)
     {
         _control = control ?? ThrowHelper.ThrowArgumentNullException<Control>(nameof(control));
+        if (s_diagnosticsEnabled)
+        {
+            LogDiagnostic($"Controller created for control={_control.GetType().FullName} name='{_control.Name}'.");
+        }
         Initialize();
         EnsureTargetReady(activateForm: false);
     }
@@ -70,6 +78,10 @@ public sealed class TouchController : IDisposable
             if (!s_initializationAttempted)
             {
                 s_initializationAttempted = true;
+                if (s_diagnosticsEnabled)
+                {
+                    LogDiagnostic($"InitializeTouchInjection begin maxContacts={TouchInterop.MaximumTouchCount} feedback={TouchInterop.TouchFeedbackNone}.");
+                }
                 try
                 {
                     s_initialized = TouchInterop.InitializeTouchInjection(TouchInterop.MaximumTouchCount, TouchInterop.TouchFeedbackNone);
@@ -90,6 +102,10 @@ public sealed class TouchController : IDisposable
             }
 
             errorCode = s_initializationError;
+            if (s_diagnosticsEnabled)
+            {
+                LogDiagnostic($"InitializeTouchInjection result initialized={s_initialized} error={errorCode}.");
+            }
             return s_initialized;
         }
     }
@@ -103,6 +119,10 @@ public sealed class TouchController : IDisposable
             ThrowHelper.ThrowArgumentOutOfRangeException(nameof(delayMilliseconds), delayMilliseconds, "Delay cannot be negative.");
         }
 
+        if (s_diagnosticsEnabled)
+        {
+            LogDiagnostic($"Tap start localPoint=({controlPoint.X},{controlPoint.Y}) delayMs={delayMilliseconds}; {DescribeTargetState()}");
+        }
         int id = Down(controlPoint);
         var watch = System.Diagnostics.Stopwatch.StartNew();
         while (watch.ElapsedMilliseconds < delayMilliseconds)
@@ -110,6 +130,10 @@ public sealed class TouchController : IDisposable
             Move(id, controlPoint);
         }
         Up(id);
+        if (s_diagnosticsEnabled)
+        {
+            LogDiagnostic($"Tap complete pointerId={id} elapsedMs={watch.ElapsedMilliseconds}; {DescribeTargetState()}");
+        }
     }
 
     /// <summary>Injects two taps with a short interval between them.</summary>
@@ -321,10 +345,49 @@ public sealed class TouchController : IDisposable
 
     private static void Initialize()
     {
+        if (s_diagnosticsEnabled)
+        {
+            LogDiagnostic("Initialize requested.");
+        }
         if (!TryInitialize(out int errorCode))
         {
             ThrowHelper.ThrowWin32Exception(errorCode, "Windows touch injection could not be initialized. An interactive desktop may be required.");
         }
+    }
+
+    private static string CreateDiagnosticsContext()
+    {
+        using System.Diagnostics.Process process = System.Diagnostics.Process.GetCurrentProcess();
+        object[] attributes = typeof(TouchController).Assembly.GetCustomAttributes(typeof(System.Runtime.Versioning.TargetFrameworkAttribute), false);
+        string targetFramework = attributes.Length == 0
+            ? "unknown"
+            : ((System.Runtime.Versioning.TargetFrameworkAttribute)attributes[0]).FrameworkName;
+        return $"tfm={targetFramework} runtime={Environment.Version} os={Environment.OSVersion.Version} pid={process.Id} session={process.SessionId} arch={(Environment.Is64BitProcess ? "x64" : "x86")} userInteractive={SystemInformation.UserInteractive}";
+    }
+
+    private static void LogDiagnostic(string message)
+    {
+        if (s_diagnosticsEnabled)
+        {
+            Console.WriteLine($"[TouchController {DateTime.UtcNow:O}] {s_diagnosticsContext} {message}");
+        }
+    }
+
+    private string DescribeTargetState()
+    {
+        Form? form = _control.FindForm();
+        string controlHandle = _control.IsHandleCreated ? $"0x{_control.Handle.ToInt64():X}" : "none";
+        string formHandle = form != null && form.IsHandleCreated ? $"0x{form.Handle.ToInt64():X}" : "none";
+        string formState = form == null
+            ? "none"
+            : $"visible={form.Visible} active={ReferenceEquals(Form.ActiveForm, form)} minimized={form.WindowState == FormWindowState.Minimized} bounds={form.Bounds}";
+        return $"foreground=0x{Win32.GetForegroundWindow().ToInt64():X} formHandle={formHandle} form[{formState}] controlHandle={controlHandle} controlVisible={_control.Visible} controlEnabled={_control.Enabled} controlFocused={_control.Focused} controlCapture={_control.Capture} controlBounds={_control.Bounds} cursor={Cursor.Position} virtualScreen={SystemInformation.VirtualScreen}";
+    }
+
+    private static string DescribeContact(PointerTouchInfo contact)
+    {
+        PointerInfo pointer = contact.PointerInfo;
+        return $"id={pointer.PointerId} type={pointer.PointerType} flags={pointer.PointerFlags} frame={pointer.FrameId} target=0x{pointer.HwndTarget.ToInt64():X} pixel=({pointer.PixelLocation.X},{pointer.PixelLocation.Y}) rawPixel=({pointer.PixelLocationRaw.X},{pointer.PixelLocationRaw.Y}) himetric=({pointer.HimetricLocation.X},{pointer.HimetricLocation.Y}) contact=({contact.Contact.Left},{contact.Contact.Top},{contact.Contact.Right},{contact.Contact.Bottom}) mask={contact.TouchMask} pressure={contact.Pressure} time={pointer.Time} performanceCount={pointer.PerformanceCount}";
     }
 
     private void EnsureTargetReady(bool activateForm = true)
@@ -341,6 +404,10 @@ public sealed class TouchController : IDisposable
         }
 
         Form? form = _control.FindForm();
+        if (s_diagnosticsEnabled)
+        {
+            LogDiagnostic($"EnsureTargetReady activateForm={activateForm}; {DescribeTargetState()}");
+        }
         if (form != null)
         {
             if (!form.Visible)
@@ -380,6 +447,10 @@ public sealed class TouchController : IDisposable
 
         IntPtr hitWindow = Win32.WindowFromPoint(new NativePoint(screenPoint.X, screenPoint.Y));
         IntPtr hitRoot = hitWindow == IntPtr.Zero ? IntPtr.Zero : Win32.GetAncestor(hitWindow, 2);
+        if (s_diagnosticsEnabled)
+        {
+            LogDiagnostic($"HitTest point=({screenPoint.X},{screenPoint.Y}) hitWindow=0x{hitWindow.ToInt64():X} hitRoot=0x{hitRoot.ToInt64():X} target=0x{form.Handle.ToInt64():X}; {DescribeTargetState()}");
+        }
         if (hitRoot != form.Handle)
         {
             if (form.WindowState == FormWindowState.Minimized)
@@ -391,6 +462,10 @@ public sealed class TouchController : IDisposable
 
             hitWindow = Win32.WindowFromPoint(new NativePoint(screenPoint.X, screenPoint.Y));
             hitRoot = hitWindow == IntPtr.Zero ? IntPtr.Zero : Win32.GetAncestor(hitWindow, 2);
+            if (s_diagnosticsEnabled)
+            {
+                LogDiagnostic($"HitTest after activation point=({screenPoint.X},{screenPoint.Y}) hitWindow=0x{hitWindow.ToInt64():X} hitRoot=0x{hitRoot.ToInt64():X} target=0x{form.Handle.ToInt64():X}; {DescribeTargetState()}");
+            }
             if (hitRoot != form.Handle)
             {
                 ThrowHelper.ThrowInvalidOperationException(
@@ -403,20 +478,26 @@ public sealed class TouchController : IDisposable
     private static void ActivateForm(Form form)
     {
         IntPtr formHandle = form.Handle;
+        if (s_diagnosticsEnabled)
+        {
+            LogDiagnostic($"ActivateForm begin target=0x{formHandle.ToInt64():X} minimized={form.WindowState == FormWindowState.Minimized} visible={form.Visible} foreground=0x{Win32.GetForegroundWindow().ToInt64():X}.");
+        }
         IntPtr foreground = Win32.GetForegroundWindow();
         uint foregroundThread = foreground == IntPtr.Zero
             ? 0
             : Win32.GetWindowThreadProcessId(foreground, out _);
         uint formThread = Win32.GetWindowThreadProcessId(formHandle, out _);
         var attached = false;
+        bool foregroundRequestAccepted = false;
+        bool bringToTopAccepted = false;
         try
         {
             if (foregroundThread != 0 && foregroundThread != formThread)
             {
                 attached = Win32.AttachThreadInput(formThread, foregroundThread, true);
             }
-            Win32.SetForegroundWindow(formHandle);
-            Win32.BringWindowToTop(formHandle);
+            foregroundRequestAccepted = Win32.SetForegroundWindow(formHandle);
+            bringToTopAccepted = Win32.BringWindowToTop(formHandle);
             form.Activate();
         }
         finally
@@ -442,8 +523,8 @@ public sealed class TouchController : IDisposable
                     Win32.AttachThreadInput(formThread, retryForegroundThread, true);
                 try
                 {
-                    Win32.SetForegroundWindow(formHandle);
-                    Win32.BringWindowToTop(formHandle);
+                    foregroundRequestAccepted = Win32.SetForegroundWindow(formHandle);
+                    bringToTopAccepted = Win32.BringWindowToTop(formHandle);
                     form.Activate();
                 }
                 finally
@@ -454,6 +535,11 @@ public sealed class TouchController : IDisposable
                     }
                 }
             }
+        }
+
+        if (s_diagnosticsEnabled)
+        {
+            LogDiagnostic($"ActivateForm complete target=0x{formHandle.ToInt64():X} foreground=0x{Win32.GetForegroundWindow().ToInt64():X} setForegroundAccepted={foregroundRequestAccepted} bringToTopAccepted={bringToTopAccepted} inputThreadsAttached={attached} elapsedMs={watch.ElapsedMilliseconds} disposed={form.IsDisposed}.");
         }
     }
 
@@ -479,9 +565,17 @@ public sealed class TouchController : IDisposable
             EnsureTargetWindowUnderScreenPoint(screenPoint);
         }
 
+        if (s_diagnosticsEnabled)
+        {
+            LogDiagnostic($"Inject begin count={contacts.Length} pointerSize={IntPtr.Size} pointerInfoSize={Marshal.SizeOf<PointerInfo>()} touchInfoSize={Marshal.SizeOf<PointerTouchInfo>()} contacts=[{string.Join("; ", Array.ConvertAll(contacts, DescribeContact))}]; {DescribeTargetState()}");
+        }
         if (!TouchInterop.InjectTouchInput((uint)contacts.Length, contacts))
         {
             int errorCode = Marshal.GetLastWin32Error();
+            if (s_diagnosticsEnabled)
+            {
+                LogDiagnostic($"Inject FAILED error={errorCode} ({new System.ComponentModel.Win32Exception(errorCode).Message}); {DescribeTargetState()}");
+            }
             string details = string.Join("; ", Array.ConvertAll(contacts, contact =>
                 $"id={contact.PointerInfo.PointerId}, type={contact.PointerInfo.PointerType}, flags={contact.PointerInfo.PointerFlags}, " +
                 $"pixel=({contact.PointerInfo.PixelLocation.X},{contact.PointerInfo.PixelLocation.Y}), " +
@@ -498,6 +592,10 @@ public sealed class TouchController : IDisposable
                 $"PointerTouchInfoSize={Marshal.SizeOf<PointerTouchInfo>()}, pointerSize={IntPtr.Size}, " +
                 $"virtualScreen=({bounds.Left},{bounds.Top},{bounds.Right},{bounds.Bottom})): {details}");
         }
+        if (s_diagnosticsEnabled)
+        {
+            LogDiagnostic($"Inject accepted count={contacts.Length}; {DescribeTargetState()}");
+        }
     }
 
     private PointerTouchInfo CreateInfo(Contact contact, Point controlPoint, PointerFlags flags)
@@ -512,7 +610,7 @@ public sealed class TouchController : IDisposable
         return CreateInfoAtScreen(contact, screenPoint, flags);
     }
 
-    private PointerTouchInfo CreateInfoAtScreen(Contact contact, Point screenPoint, PointerFlags flags)
+    private static PointerTouchInfo CreateInfoAtScreen(Contact contact, Point screenPoint, PointerFlags flags)
     {
         Rectangle bounds = SystemInformation.VirtualScreen;
         if (!bounds.Contains(screenPoint))
@@ -654,6 +752,12 @@ public sealed class TouchController : IDisposable
             }
         }
 
+        var wait = System.Diagnostics.Stopwatch.StartNew();
+        if (s_diagnosticsEnabled)
+        {
+            LogDiagnostic("Waiting for desktop contact mutex.");
+        }
+
         bool acquired;
         try
         {
@@ -674,6 +778,10 @@ public sealed class TouchController : IDisposable
             _ownsDesktopContactMutex = true;
             _contactOwnershipThreadId = Environment.CurrentManagedThreadId;
         }
+        if (s_diagnosticsEnabled)
+        {
+            LogDiagnostic($"Acquired desktop contact mutex waitMs={wait.ElapsedMilliseconds}.");
+        }
     }
 
     private void ReleaseContactOwnership()
@@ -693,6 +801,10 @@ public sealed class TouchController : IDisposable
                 {
                     _ownsDesktopContactMutex = false;
                     s_desktopContactMutex.ReleaseMutex();
+                    if (s_diagnosticsEnabled)
+                    {
+                        LogDiagnostic("Released desktop contact mutex.");
+                    }
                 }
             }
         }
