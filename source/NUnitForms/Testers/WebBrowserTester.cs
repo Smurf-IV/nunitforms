@@ -36,27 +36,45 @@ using System.Windows.Forms;
 
 namespace NUnit.WinForms.Testers;
 
+/// <summary>
+/// Provides test operations for a Windows Forms web browser control.
+/// </summary>
 public class WebBrowserTester : ControlTester<WebBrowser, WebBrowserTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="WebBrowserTester"/> class.
+    /// </summary>
     public WebBrowserTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="WebBrowserTester"/> class.
+    /// </summary>
     public WebBrowserTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="WebBrowserTester"/> class.
+    /// </summary>
     public WebBrowserTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="WebBrowserTester"/> class.
+    /// </summary>
     public WebBrowserTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="WebBrowserTester"/> class.
+    /// </summary>
     public WebBrowserTester(WebBrowserTester tester, int index)
         : base(tester, index)
     {

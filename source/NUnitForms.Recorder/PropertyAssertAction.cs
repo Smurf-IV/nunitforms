@@ -33,18 +33,27 @@
 
 namespace NUnitForms.Recorder;
 
+/// <summary>
+/// Represents a generated assertion against a control property.
+/// </summary>
 public class PropertyAssertAction : Action
 {
     private readonly string name;
 
     private readonly object val;
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="PropertyAssertAction"/> class.
+    /// </summary>
     public PropertyAssertAction(string name, object val)
     {
         this.name = name;
         this.val = val;
     }
 
+    /// <summary>
+    /// Returns the assertion as generated test code.
+    /// </summary>
     public override string ToString()
     {
         string expected = val switch

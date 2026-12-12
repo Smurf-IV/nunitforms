@@ -57,6 +57,7 @@ public static class EventHelper
     ///<param name="eventName">The name of the event to raise.</param>
     public static void RaiseEvent(object targetObject, string eventName)
     {
+        ThrowHelper.ThrowIfNull(targetObject);
         MethodInfo? minfo = targetObject.GetType().GetMethod($"On{eventName}",
             BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
         if (minfo == null)
@@ -66,7 +67,11 @@ public static class EventHelper
 
         ParameterInfo[] paramArray = minfo.GetParameters();
         Type parameterType = paramArray[0].ParameterType;
-        dynamic param = Activator.CreateInstance(parameterType);
+        object? param = Activator.CreateInstance(parameterType);
+        if (param is null)
+        {
+            ThrowHelper.ThrowFormsTestAssertionException($"Could not create an instance of event argument type '{parameterType}'.");
+        }
         minfo.Invoke(targetObject, [param]);
     }
 
@@ -87,6 +92,8 @@ public static class EventHelper
     ///<param name="args">A list of arguments to pass to the EventArgs-derived parameter's constructor.</param>
     public static void RaiseEvent(object targetObject, string eventName, object[] args)
     {
+        ThrowHelper.ThrowIfNull(targetObject);
+        ThrowHelper.ThrowIfNull(args);
         MethodInfo? minfo = targetObject.GetType().GetMethod($"On{eventName}",
             BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
         ParameterInfo[] param = minfo.GetParameters();
@@ -111,6 +118,7 @@ public static class EventHelper
     ///<param name="arg">The EventArgs-derived class to pass to this event.</param>
     public static void RaiseEvent(object targetObject, string eventName, EventArgs arg)
     {
+        ThrowHelper.ThrowIfNull(targetObject);
         MethodInfo? minfo = targetObject.GetType().GetMethod($"On{eventName}",
             BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
         minfo.Invoke(targetObject, [arg]);
@@ -122,6 +130,8 @@ public static class EventHelper
     ///<returns>The return value of the called method, if any.</returns>
     public static object Call(object targetObject, string methodName, object[] args)
     {
+        ThrowHelper.ThrowIfNull(targetObject);
+        ThrowHelper.ThrowIfNull(args);
         var types = new Type[args.Length];
         for (var i = 0; i < types.Length; i++)
         {

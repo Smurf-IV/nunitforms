@@ -49,7 +49,7 @@ public class SimpleAPIMouseTest : NUnitFormTest
 
     private int click;
 
-    private void OnClick(object sender, EventArgs e)
+    private void OnClick(object? sender, EventArgs e)
     {
         ++click;
     }
@@ -59,7 +59,7 @@ public class SimpleAPIMouseTest : NUnitFormTest
 
     private int click2;
 
-    private void OnClick2(object sender, EventArgs e)
+    private void OnClick2(object? sender, EventArgs e)
     {
         ++click2;
     }

@@ -49,7 +49,7 @@ public class ListBoxRecorderTest : NUnitFormTest
         Form form = new ListBoxTestForm();
         form.Show();
         var writer = new TestWriter(form);
-        Assert.AreEqual("", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
 
         var myListBox = new ListBoxTester("myListBox", form);
 
@@ -91,7 +91,7 @@ public void Test()
         Form form = new ListBoxTestForm();
         form.Show();
         var writer = new TestWriter(form);
-        Assert.AreEqual("", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
 
         var myListBox = new ListBoxTester("myListBox", form);
 
@@ -117,7 +117,7 @@ public void Test()
         Form form = new ListBoxTestForm();
         form.Show();
         var writer = new TestWriter(form);
-        Assert.AreEqual("", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
 
         var myListBox = new ListBoxTester("mySingleSelectBox", form);
 

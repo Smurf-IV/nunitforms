@@ -52,12 +52,12 @@ public class TextBoxRecorderTest : NUnitFormTest
         Form form = new TextBoxTestForm();
         form.Show();
         var writer = new TestWriter(form);
-        Assert.AreEqual("", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
 
         var textBox = new TextBoxTester("myTextBox", form);
         textBox.Properties.Text = "abc";
 
-        Assert.AreEqual(@"", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
     }
 
     [Test]
@@ -66,7 +66,7 @@ public class TextBoxRecorderTest : NUnitFormTest
         Form form = new TextBoxTestForm();
         form.Show();
         var writer = new TestWriter(form);
-        Assert.AreEqual("", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
 
         var anotherBox = new TextBoxTester("anotherTextBox", form);
         anotherBox.FireEvent("Enter");
@@ -76,7 +76,7 @@ public class TextBoxRecorderTest : NUnitFormTest
 
         anotherBox.FireEvent("Leave");
 
-        Assert.AreEqual(@"", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
     }
 
     ///<summary>
@@ -88,7 +88,7 @@ public class TextBoxRecorderTest : NUnitFormTest
         Form form = new TextBoxTestForm();
         form.Show();
         var writer = new TestWriter(form);
-        Assert.AreEqual("", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
 
         var textBox = new TextBoxTester("myTextBox", form);
         //doing 2 of these tests the collapsing processor.
@@ -117,7 +117,7 @@ public void Test()
         Form form = new TextBoxTestForm();
         form.Show();
         var writer = new TestWriter(form);
-        Assert.AreEqual("", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
 
         var textBox = new TextBoxTester("myTextBox", form);
         textBox.Properties.Multiline = true;

@@ -37,6 +37,7 @@ using System.IO;
 using System.Text;
 
 using Microsoft.CSharp;
+using NUnit.WinForms.Util;
 
 
 namespace NUnitForms.Recorder;
@@ -53,6 +54,7 @@ public class EventAction : Action
     ///</summary>
     public EventAction(string methodName, params object[] args)
     {
+        ThrowHelper.ThrowIfNull(args);
         MethodName = methodName;
 
         if (args.Length > 0 && args[0] is Array)
@@ -67,20 +69,30 @@ public class EventAction : Action
         comment = string.Empty;
     }
 
+    /// <summary>
+    /// Gets the name of the recorded method.
+    /// </summary>
     public string MethodName { get; }
 
+    /// <summary>
+    /// Gets the arguments supplied to the recorded method.
+    /// </summary>
     public object[] Args { get; }
 
+    /// <summary>
+    /// Gets or sets the comment appended to the generated action.
+    /// </summary>
     public string Comment
     {
         set => comment = $" //{value}";
     }
 
-    private string NoSpace(string name)
-    {
-        return name.Replace(" ", "");
-    }
+    private static string NoSpace(string name)
+        => name.Replace(" ", string.Empty);
 
+    /// <summary>
+    /// Returns the action as generated test code.
+    /// </summary>
     public override string ToString()
     {
         return $"{NoSpace(Definition.VarName)}.{MethodName}({GetArgs(Args)});{comment}";
@@ -105,7 +117,7 @@ public class EventAction : Action
     private static string FormatArgument(object arg)
     {
         using var sw = new StringWriter();
-        var provider = new CSharpCodeProvider();
+        using var provider = new CSharpCodeProvider();
         provider.GenerateCodeFromExpression(new CodePrimitiveExpression(arg), sw, null);
         return sw.ToString();
     }

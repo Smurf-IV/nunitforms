@@ -38,6 +38,9 @@ using NUnit.WinForms.Testers;
 
 namespace NUnit.WinForms.Test;
 
+// This legacy fixture intentionally covers the obsolete title-based dialog API.
+#pragma warning disable CS0618
+
 ///<summary>
 /// Test Fixture for the OpenFileDialogTester class.
 ///</summary>
@@ -54,6 +57,7 @@ public class OpenFileDialogTestOld : NUnitFormTest
         new TestForms.OpenFileDialogTestForm().Show();
     }
 
+#pragma warning disable CA1822 // These handlers are resolved by the legacy name-based dialog API.
     ///<summary>
     /// Modal handler to click the open button.
     ///</summary>
@@ -72,6 +76,7 @@ public class OpenFileDialogTestOld : NUnitFormTest
         var dlg_tester = new OpenFileDialogTester("Open");
         dlg_tester.ClickCancel();
     }
+#pragma warning restore CA1822
 
     ///<summary>
     /// Tests cancelling.
@@ -129,3 +134,5 @@ public class OpenFileDialogTestOld : NUnitFormTest
         }
     }
 }
+
+#pragma warning restore CS0618

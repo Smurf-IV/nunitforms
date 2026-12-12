@@ -36,27 +36,45 @@ using System.Windows.Forms;
 
 namespace NUnit.WinForms.Testers;
 
+/// <summary>
+/// Provides test operations for a Windows Forms tool strip progress bar.
+/// </summary>
 public class ToolStripProgressBarTester : ToolStripItemTester<ToolStripProgressBar, ToolStripProgressBarTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripProgressBarTester"/> class.
+    /// </summary>
     public ToolStripProgressBarTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripProgressBarTester"/> class.
+    /// </summary>
     public ToolStripProgressBarTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripProgressBarTester"/> class.
+    /// </summary>
     public ToolStripProgressBarTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripProgressBarTester"/> class.
+    /// </summary>
     public ToolStripProgressBarTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripProgressBarTester"/> class.
+    /// </summary>
     public ToolStripProgressBarTester(ToolStripProgressBarTester tester, int index)
         : base(tester, index)
     {

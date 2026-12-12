@@ -49,7 +49,7 @@ public class NameResolverTest : NUnitFormTest
         form.Show();
         Censor.Add("NunitFormsTestApplicationsCustomTesters");
         var writer = new TestWriter(form);
-        Assert.AreEqual("", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
 
         var button = new ButtonTester("myControl2.myButton", form);
 

@@ -2,6 +2,7 @@
 using System.Windows.Forms;
 
 namespace NUnit.WinForms.ScreenCapture;
+#nullable enable annotations
 
 partial class MainForm
 {
@@ -181,15 +182,15 @@ partial class MainForm
 
     #endregion
 
-    private Button buttonPrimaryScreen;
-    private GroupBox groupBox;
-    private Button buttonWorkingArea;
-    private Button buttonVirtualScreen;
-    private Button buttonAllScreens;
-    private Button buttonAllFormats;
-    private Button buttonPrintScreen;
-    private GroupBox groupBoxProcess;
-    private Button buttonProcess;
-    private ListBox listBoxProcesses;
-    private PictureBox pictureBox1;
+    private Button buttonPrimaryScreen = null!;
+    private GroupBox groupBox = null!;
+    private Button buttonWorkingArea = null!;
+    private Button buttonVirtualScreen = null!;
+    private Button buttonAllScreens = null!;
+    private Button buttonAllFormats = null!;
+    private Button buttonPrintScreen = null!;
+    private GroupBox groupBoxProcess = null!;
+    private Button buttonProcess = null!;
+    private ListBox listBoxProcesses = null!;
+    private PictureBox pictureBox1 = null!;
 }

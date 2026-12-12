@@ -43,11 +43,17 @@ namespace NUnit.WinForms;
 /// </summary>
 public class OuterTest : NUnitFormTest, IDisposable
 {
+    /// <summary>
+    /// Initializes a test helper that can be used without deriving from <see cref="NUnitFormTest"/>.
+    /// </summary>
     public OuterTest()
     {
         Init();
     }
 
+    /// <summary>
+    /// Verifies the test and releases its resources.
+    /// </summary>
     public void Dispose()
     {
         Verify();

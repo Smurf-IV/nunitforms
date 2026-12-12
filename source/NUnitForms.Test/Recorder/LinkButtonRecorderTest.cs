@@ -48,7 +48,7 @@ public class LinkButtonRecorderTest : NUnitFormTest
         var form = new LinkLabelTestForm();
         form.Show();
         var writer = new TestWriter(form);
-        Assert.AreEqual("", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
 
         var count = new LinkLabelTester("myLinkLabel", form);
 

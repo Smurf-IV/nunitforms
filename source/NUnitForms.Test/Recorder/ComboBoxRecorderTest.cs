@@ -50,7 +50,7 @@ public class ComboBoxRecorderTest : NUnitFormTest
         f.Show();
 
         var writer = new TestWriter(f);
-        Assert.AreEqual("", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
 
         var comboBox = new ComboBoxTester("myComboBox");
         //doing 2 of these tests the collapsing processor.
@@ -79,7 +79,7 @@ public void Test()
         Application.DoEvents();
 
         var writer = new TestWriter(f);
-        Assert.AreEqual("", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
 
         var comboBox = new ComboBoxTester("myComboBox");
         //doing 2 of these tests the collapsing processor.
@@ -110,7 +110,7 @@ public void Test()
         f.Show();
 
         var writer = new TestWriter(f);
-        Assert.AreEqual("", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
 
         var comboBox = new ComboBoxTester("myComboBox");
         //doing 2 of these tests the collapsing processor.

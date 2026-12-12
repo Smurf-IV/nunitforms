@@ -5,25 +5,13 @@ using System.Windows.Forms;
 using NUnit.WinForms.Exceptions;
 
 namespace NUnit.WinForms.Test.TestForms;
+#nullable enable annotations
 
 /// <summary>
 /// Form for use in testing <see cref="AmbiguousNameException"/>.
 /// </summary>
 public partial class AmbiguousNameForm
 {
-    private TestForms.ButtonControl myControl1;
-
-    private TestForms.ButtonControl myControl2;
-
-    private Label myFirstLabel;
-
-    private Label mySecondLabel;
-
-    /// <summary>
-    /// Required designer variable.
-    /// </summary>
-    private Container? components = null;
-
     /// <summary>
     /// Clean up any resources being used.
     /// </summary>
@@ -97,4 +85,17 @@ public partial class AmbiguousNameForm
     }
 
     #endregion
+
+    private TestForms.ButtonControl myControl1;
+
+    private TestForms.ButtonControl myControl2;
+
+    private Label myFirstLabel;
+
+    private Label mySecondLabel;
+
+    /// <summary>
+    /// Required designer variable.
+    /// </summary>
+    private Container? components = null;
 }

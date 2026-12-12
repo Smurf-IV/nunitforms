@@ -48,7 +48,7 @@ public class TreeViewRecorderTest : NUnitFormTest
         var form = new TreeViewTestForm();
         form.Show();
         var writer = new TestWriter(form);
-        Assert.AreEqual("", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
 
         var tree = new TreeViewTester("myTree", form);
         tree.SelectNode(1, 0, 1);

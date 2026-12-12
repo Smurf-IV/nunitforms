@@ -134,7 +134,7 @@ internal sealed class TouchResponseButton : Button
         {
             PointerMessageCount++;
             WasFocusedWhenInputArrived |= Focused;
-            int pointerId = unchecked((int)(message.WParam.ToInt64() & 0xFFFF));
+            var pointerId = unchecked((int)(message.WParam.ToInt64() & 0xFFFF));
             _responses.Add($"{source}:WM_POINTER 0x{message.Msg:X4} pointerId={pointerId}");
         }
 
@@ -157,7 +157,7 @@ internal sealed class TouchResponseButton : Button
     private void HandleTouchMessage(ref Message message, string source)
     {
         WasFocusedWhenInputArrived |= Focused;
-        int count = unchecked((int)(message.WParam.ToInt64() & 0xFFFF));
+        var count = unchecked((int)(message.WParam.ToInt64() & 0xFFFF));
         var inputs = new TouchInput[count];
         try
         {

@@ -73,7 +73,7 @@ public class SendKeysTests : MockingTestFixture
     [Test]
     public void SendWait_SingleCharLowerCase()
     {
-        StubFormatter("b", "b", "", Keys.None);
+        StubFormatter("b", "b", string.Empty, Keys.None);
 
         keyboardSendKeys.SendWait("b");
 
@@ -83,7 +83,7 @@ public class SendKeysTests : MockingTestFixture
     [Test]
     public void SendWait_SingleCharUpperCase()
     {
-        StubFormatter("B", "B", "", Keys.None);
+        StubFormatter("B", "B", string.Empty, Keys.None);
 
         keyboardSendKeys.SendWait("B");
 
@@ -151,7 +151,7 @@ public class SendKeysTests : MockingTestFixture
     [Test]
     public void SendWait_SimpleText()
     {
-        StubFormatter("aA {{}1.", "aA {1.", "", Keys.None);
+        StubFormatter("aA {{}1.", "aA {1.", string.Empty, Keys.None);
 
         keyboardSendKeys.SendWait("aA {{}1.");
 

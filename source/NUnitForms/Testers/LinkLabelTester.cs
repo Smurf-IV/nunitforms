@@ -35,27 +35,45 @@ using System.Windows.Forms;
 
 namespace NUnit.WinForms.Testers;
 
+/// <summary>
+/// Provides test operations for a Windows Forms link label.
+/// </summary>
 public class LinkLabelTester : ControlTester<LinkLabel, LinkLabelTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="LinkLabelTester"/> class.
+    /// </summary>
     public LinkLabelTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="LinkLabelTester"/> class.
+    /// </summary>
     public LinkLabelTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="LinkLabelTester"/> class.
+    /// </summary>
     public LinkLabelTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="LinkLabelTester"/> class.
+    /// </summary>
     public LinkLabelTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="LinkLabelTester"/> class.
+    /// </summary>
     public LinkLabelTester(LinkLabelTester tester, int index)
         : base((ControlTester<LinkLabel, LinkLabelTester>)tester, index)
     {

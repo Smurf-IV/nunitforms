@@ -36,6 +36,7 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
 
+
 namespace NUnit.WinForms.Test.TestForms;
 
 /// <summary>
@@ -75,15 +76,12 @@ public class MultiForm : Form
     {
         if (disposing)
         {
-            if (components != null)
-            {
-                components.Dispose();
-            }
+            components?.Dispose();
         }
         base.Dispose(disposing);
     }
 
-    private void button1_Click(object sender, EventArgs e)
+    private void button1_Click(object? sender, EventArgs e)
     {
         int i = int.Parse(myLabel.Text) + 1;
         myLabel.Text = i.ToString();
@@ -94,7 +92,7 @@ public class MultiForm : Form
         newForm.Show();
     }
 
-    private void btnClose_Click(object sender, EventArgs e)
+    private void btnClose_Click(object? sender, EventArgs e)
     {
         Close();
     }

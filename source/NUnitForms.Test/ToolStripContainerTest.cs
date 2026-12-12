@@ -59,7 +59,7 @@ public class ToolStripContainerTest : NUnitFormTest
     [Test]
     public void ButtonClick()
     {
-        Assert.AreEqual("", box.Text);
+        Assert.AreEqual(string.Empty, box.Text);
         button.Click();
         Assert.AreEqual("Clicked", box.Text);
     }

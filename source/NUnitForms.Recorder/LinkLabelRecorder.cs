@@ -38,8 +38,14 @@ using NUnit.WinForms.Testers;
 
 namespace NUnitForms.Recorder;
 
+/// <summary>
+/// Records click events from Windows Forms link labels.
+/// </summary>
 public class LinkLabelRecorder : ControlRecorder
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="LinkLabelRecorder"/> class.
+    /// </summary>
     public LinkLabelRecorder(Listener listener)
         : base(listener)
     {
@@ -51,6 +57,9 @@ public class LinkLabelRecorder : ControlRecorder
     /// <inheritdoc />
     public override Type TesterType => typeof(LinkLabelTester);
 
+    /// <summary>
+    /// Records a link click as a control click event.
+    /// </summary>
     public void LinkClicked(object sender, LinkLabelLinkClickedEventArgs args)
     {
         Listener.FireEvent(TesterType, sender, "Click");

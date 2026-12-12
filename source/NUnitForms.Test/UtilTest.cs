@@ -76,9 +76,12 @@ public class UtilTest
     public void ThrowHelperNullChecksTest()
     {
         object notNull = new();
+        var typedNotNull = "not null";
         Assert.DoesNotThrow(() => ThrowHelper.ThrowIfNull(notNull));
+        Assert.DoesNotThrow(() => ThrowHelper.ThrowIfNull(typedNotNull));
 
         Assert.Throws<ArgumentNullException>(() => ThrowHelper.ThrowIfNull(null));
+        Assert.Throws<ArgumentNullException>(() => ThrowHelper.ThrowIfNull((string?)null));
         Assert.Throws<ArgumentNullException>(() => ThrowHelper.ThrowArgumentNullException());
         Assert.Throws<ArgumentNullException>(() => ThrowHelper.ThrowArgumentNullException("paramName"));
         Assert.Throws<ArgumentNullException>(() => ThrowHelper.ThrowArgumentNullException("paramName", "custom message"));
@@ -93,6 +96,7 @@ public class UtilTest
         Assert.Throws<NotSupportedException>(() => ThrowHelper.ThrowNotSupportedException("unsupported"));
     }
 
+#pragma warning disable CA1822 // These members are intentionally instance-based reflection test targets.
     private class SampleWithProperties
     {
         public string Properties => "props";
@@ -120,4 +124,5 @@ public class UtilTest
             return a + b;
         }
     }
+#pragma warning restore CA1822
 }

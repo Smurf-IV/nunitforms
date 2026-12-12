@@ -52,7 +52,5 @@ public static class Strings
     /// </list>
     /// </returns>
     public static string SafeRemoveSpaces(string? name)
-    {
-        return (name ?? "").Replace(" ", "");
-    }
+        => (name ?? string.Empty).Replace(" ", string.Empty);
 }

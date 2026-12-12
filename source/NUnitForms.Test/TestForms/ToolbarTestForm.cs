@@ -37,6 +37,7 @@ using System;
 using System.ComponentModel;
 using System.Windows.Forms;
 
+
 namespace NUnit.WinForms.Test.TestForms;
 
 public class ToolbarTestForm : Form
@@ -76,10 +77,7 @@ public class ToolbarTestForm : Form
     {
         if (disposing)
         {
-            if (components != null)
-            {
-                components.Dispose();
-            }
+            components?.Dispose();
         }
         base.Dispose(disposing);
     }

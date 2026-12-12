@@ -36,6 +36,8 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Windows.Forms;
 
+using NUnit.WinForms.Win32Interop;
+
 namespace NUnit.WinForms.Util;
 
 internal
@@ -84,7 +86,18 @@ internal
     // The signature required for Windows message callbacks
     internal delegate IntPtr CBTCallback(int nCode, IntPtr wParam, IntPtr lParam);
 
-    // Native Windows message memory layout 
+    // Native Windows data layouts.
+    [StructLayout(LayoutKind.Sequential)]
+    internal struct RECT
+    {
+        public int bottom;
+        public int left;
+        public int right;
+        public int top;
+
+        public System.Drawing.Rectangle Rect => new(left, top, right - left, bottom - top);
+    }
+
     [StructLayout(LayoutKind.Sequential)]
     public struct MSG
     {
@@ -97,6 +110,17 @@ internal
         public int ptY;
         public uint lPrivate;
     }
+
+    [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+#if NET7_0_OR_GREATER
+    [LibraryImport(User32, EntryPoint = "GetWindowRect")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static partial bool GetWindowRect(IntPtr hwnd, out RECT rect);
+#else
+    [DllImport(User32, ExactSpelling = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static extern bool GetWindowRect(IntPtr hwnd, out RECT rect);
+#endif
 
     [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
 #if NET7_0_OR_GREATER
@@ -637,6 +661,30 @@ internal
     [DllImport(User32)]
     [return: MarshalAs(UnmanagedType.Bool)]
     internal static extern bool BringWindowToTop(IntPtr hWnd);
+#endif
+
+    [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+#if NET7_0_OR_GREATER
+    [LibraryImport(User32, SetLastError = true, EntryPoint = "InitializeTouchInjection")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static partial bool InitializeTouchInjection(uint maxCount, uint feedbackMode);
+#else
+    [DllImport(User32, SetLastError = true, ExactSpelling = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static extern bool InitializeTouchInjection(uint maxCount, uint feedbackMode);
+#endif
+
+    [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+#if NET7_0_OR_GREATER
+    [LibraryImport(User32, SetLastError = true, EntryPoint = "InjectTouchInput")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static partial bool InjectTouchInput(
+        uint count,
+        [In, MarshalAs(UnmanagedType.LPArray, SizeParamIndex = 0)] PointerTouchInfo[] contacts);
+#else
+    [DllImport(User32, SetLastError = true, ExactSpelling = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static extern bool InjectTouchInput(uint count, [In] PointerTouchInfo[] contacts);
 #endif
 
     // Release any current mouse capture so subsequent clicks go to the intended control

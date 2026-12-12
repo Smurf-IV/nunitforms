@@ -36,6 +36,7 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
 
+
 namespace NUnit.WinForms.Test.TestForms;
 
 /// <summary>
@@ -71,17 +72,17 @@ public class ComboBoxTestForm : Form
     {
         if (disposing)
         {
-            if (components != null)
-            {
-                components.Dispose();
-            }
+            components?.Dispose();
         }
         base.Dispose(disposing);
     }
 
-    private void ComboBox_TextChanged(object sender, EventArgs e)
+    private void ComboBox_TextChanged(object? sender, EventArgs e)
     {
-        myLabel.Text = ((ComboBox) sender).Text;
+        if (sender is ComboBox comboBox)
+        {
+            myLabel.Text = comboBox.Text;
+        }
     }
 
     #region Windows Form Designer generated code

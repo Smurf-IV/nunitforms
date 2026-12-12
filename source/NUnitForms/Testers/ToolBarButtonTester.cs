@@ -79,12 +79,18 @@ public class ToolBarButtonTester
         }
     }
 
+    /// <summary>
+    /// Gets or sets whether the toolbar button is pushed.
+    /// </summary>
     public bool Pushed
     {
         set => Button.Pushed = value;
         get => Button.Pushed;
     }
 
+    /// <summary>
+    /// Gets or sets whether the toolbar button is partially pushed.
+    /// </summary>
     public bool PartialPushed
     {
         set => Button.PartialPush = value;
@@ -124,12 +130,18 @@ public class ToolBarButtonTester
         }
     }
 
+    /// <summary>
+    /// Toggles the pushed state of the toolbar button.
+    /// </summary>
     public void Push()
     {
         FormsAssert.IsTrue(Button.Style == ToolBarButtonStyle.ToggleButton);
         Pushed = !Pushed;
     }
 
+    /// <summary>
+    /// Toggles the partially pushed state of the toolbar button.
+    /// </summary>
     public void PartialPush()
     {
         FormsAssert.IsTrue(Button.Style == ToolBarButtonStyle.ToggleButton);

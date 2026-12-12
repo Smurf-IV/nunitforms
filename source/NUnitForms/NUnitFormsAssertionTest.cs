@@ -35,6 +35,8 @@ using NUnit.Framework;
 
 namespace NUnit.WinForms;
 
+#pragma warning disable CA1822 // These instance assertion helpers are part of the test-base API.
+
 /// <summary>
 /// One of three base classes for your NUnitForms tests.  This one can be
 /// used by people who want "built-in" Assertion functionality and prefer
@@ -63,8 +65,11 @@ public class NUnitFormsAssertionTest : NUnitFormTest
     }
 
     /// <summary>
-    /// Returns a constraint that tests two numbers for equality
+    /// Asserts that two floating-point values are equal within a specified tolerance.
     /// </summary>
+    /// <param name="expected">The expected value.</param>
+    /// <param name="actual">The actual value.</param>
+    /// <param name="delta">The allowed difference between the values.</param>
     public void AssertEquals(double expected, double actual, double delta)
     {
         Framework.Assert.AreEqual(expected, actual, delta);
@@ -92,16 +97,22 @@ public class NUnitFormsAssertionTest : NUnitFormTest
     }
 
     /// <summary>
-    /// Returns a constraint that tests two numbers for equality
+    /// Asserts that two integers are equal.
     /// </summary>
+    /// <param name="expected">The expected value.</param>
+    /// <param name="actual">The actual value.</param>
     public void AssertEquals(int expected, int actual)
     {
         Framework.Assert.AreEqual(expected, actual);
     }
 
     /// <summary>
-    /// Returns a constraint that tests two numbers for equality
+    /// Asserts that two floating-point values are equal within a specified tolerance.
     /// </summary>
+    /// <param name="message">The message to include if the assertion fails.</param>
+    /// <param name="expected">The expected value.</param>
+    /// <param name="actual">The actual value.</param>
+    /// <param name="delta">The allowed difference between the values.</param>
     public void AssertEquals(string message, double expected, double actual, double delta)
     {
         Framework.Assert.AreEqual(expected, actual, delta, message);
@@ -110,6 +121,7 @@ public class NUnitFormsAssertionTest : NUnitFormTest
     /// <summary>
     /// Asserts that two floating-point values are equal within a specified tolerance.
     /// </summary>
+    /// <param name="message">The message to include if the assertion fails.</param>
     /// <param name="expected">The expected value</param>
     /// <param name="actual">The actual value</param>
     /// <param name="delta">The tolerance for the comparison</param>
@@ -121,6 +133,7 @@ public class NUnitFormsAssertionTest : NUnitFormTest
     /// <summary>
     /// Asserts that two objects are equal.
     /// </summary>
+    /// <param name="message">The message to include if the assertion fails.</param>
     /// <param name="expected">The expected value</param>
     /// <param name="actual">The actual value</param>
     public void AssertEquals(string message, object expected, object actual)
@@ -129,8 +142,11 @@ public class NUnitFormsAssertionTest : NUnitFormTest
     }
 
     /// <summary>
-    /// Returns a constraint that tests two numbers for equality
+    /// Asserts that two integers are equal.
     /// </summary>
+    /// <param name="message">The message to include if the assertion fails.</param>
+    /// <param name="expected">The expected value.</param>
+    /// <param name="actual">The actual value.</param>
     public void AssertEquals(string message, int expected, int actual)
     {
         Framework.Assert.AreEqual(expected, actual, message);
@@ -139,6 +155,7 @@ public class NUnitFormsAssertionTest : NUnitFormTest
     /// <summary>
     /// Asserts that the specified object is not null.
     /// </summary>
+    /// <param name="anObject">The object to test.</param>
     public void AssertNotNull(object anObject)
     {
         Framework.Assert.IsNotNull(anObject);
@@ -147,6 +164,8 @@ public class NUnitFormsAssertionTest : NUnitFormTest
     /// <summary>
     /// Asserts that the specified object is not null.
     /// </summary>
+    /// <param name="message">The message to include if the assertion fails.</param>
+    /// <param name="anObject">The object to test.</param>
     public void AssertNotNull(string message, object anObject)
     {
         Framework.Assert.IsNotNull(anObject, message);
@@ -155,8 +174,8 @@ public class NUnitFormsAssertionTest : NUnitFormTest
     /// <summary>
     /// Asserts that two references point to the same object.
     /// </summary>
-    /// <param name="expected"></param>
-    /// <param name="actual"></param>
+    /// <param name="expected">The expected reference.</param>
+    /// <param name="actual">The actual reference.</param>
     public void AssertSame(object expected, object actual)
     {
         Framework.Assert.AreSame(expected, actual);
@@ -165,9 +184,9 @@ public class NUnitFormsAssertionTest : NUnitFormTest
     /// <summary>
     /// Asserts that two references point to the same object.
     /// </summary>
-    /// <param name="message"></param>
-    /// <param name="expected"></param>
-    /// <param name="actual"></param>
+    /// <param name="message">The message to include if the assertion fails.</param>
+    /// <param name="expected">The expected reference.</param>
+    /// <param name="actual">The actual reference.</param>
     public void AssertSame(string message, object expected, object actual)
     {
         Framework.Assert.AreSame(expected, actual, message);
@@ -189,3 +208,5 @@ public class NUnitFormsAssertionTest : NUnitFormTest
         Framework.Assert.Fail(message);
     }
 }
+
+#pragma warning restore CA1822

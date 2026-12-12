@@ -36,27 +36,45 @@ using System.Windows.Forms;
 
 namespace NUnit.WinForms.Testers;
 
+/// <summary>
+/// Provides test operations for a Windows Forms scroll bar.
+/// </summary>
 public class ScrollBarTester : ControlTester<ScrollBar, ScrollBarTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ScrollBarTester"/> class.
+    /// </summary>
     public ScrollBarTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ScrollBarTester"/> class.
+    /// </summary>
     public ScrollBarTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ScrollBarTester"/> class.
+    /// </summary>
     public ScrollBarTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ScrollBarTester"/> class.
+    /// </summary>
     public ScrollBarTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ScrollBarTester"/> class.
+    /// </summary>
     public ScrollBarTester(ScrollBarTester tester, int index)
         : base(tester, index)
     {

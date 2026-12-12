@@ -36,33 +36,53 @@ using System.Windows.Forms;
 #pragma warning disable IDE0130
 namespace NUnit.WinForms.Testers;
 
-
+/// <summary>
+/// Provides test operations for a Windows Forms menu strip.
+/// </summary>
 public class MenuStripTester : ControlTester<MenuStrip, MenuStripTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MenuStripTester"/> class.
+    /// </summary>
     public MenuStripTester()
     {
     }
 
-    public MenuStripTester(string name, Form form)
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MenuStripTester"/> class.
+    /// </summary>
+    public MenuStripTester(string name, Form? form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MenuStripTester"/> class.
+    /// </summary>
     public MenuStripTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MenuStripTester"/> class.
+    /// </summary>
     public MenuStripTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MenuStripTester"/> class.
+    /// </summary>
     public MenuStripTester(MenuStripTester tester, int index)
-        : base((ControlTester<MenuStrip, MenuStripTester>)tester, index)
+        : base(tester, index)
     {
     }
 
+    /// <summary>
+    /// Gets a tester for a menu item with the specified name.
+    /// </summary>
     public ToolStripMenuItemTester GetMenuItem(string itemName)
     {
         // Scope the Finder to the owning form to avoid ambiguity

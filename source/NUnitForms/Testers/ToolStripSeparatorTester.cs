@@ -36,27 +36,45 @@ using System.Windows.Forms;
 
 namespace NUnit.WinForms.Testers;
 
+/// <summary>
+/// Provides test operations for a Windows Forms tool strip separator.
+/// </summary>
 public class ToolStripSeparatorTester : ToolStripItemTester<ToolStripSeparator, ToolStripSeparatorTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripSeparatorTester"/> class.
+    /// </summary>
     public ToolStripSeparatorTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripSeparatorTester"/> class.
+    /// </summary>
     public ToolStripSeparatorTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripSeparatorTester"/> class.
+    /// </summary>
     public ToolStripSeparatorTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripSeparatorTester"/> class.
+    /// </summary>
     public ToolStripSeparatorTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripSeparatorTester"/> class.
+    /// </summary>
     public ToolStripSeparatorTester(ToolStripSeparatorTester tester, int index)
         : base(tester, index)
     {

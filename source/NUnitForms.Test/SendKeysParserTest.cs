@@ -47,13 +47,13 @@ public class SendKeysParserTest
         Assert.AreEqual(8, parser.Groups.Length);
 
         var groupIndex = 0;
-        AssertGroup(parser.Groups[groupIndex++], "", "111");
+        AssertGroup(parser.Groups[groupIndex++], string.Empty, "111");
         AssertGroup(parser.Groups[groupIndex++], "+", "aaa");
-        AssertGroup(parser.Groups[groupIndex++], "", "22");
+        AssertGroup(parser.Groups[groupIndex++], string.Empty, "22");
         AssertGroup(parser.Groups[groupIndex++], "+^", "bbb");
-        AssertGroup(parser.Groups[groupIndex++], "", "33");
-        AssertGroup(parser.Groups[groupIndex++], "", "{");
-        AssertGroup(parser.Groups[groupIndex++], "", "4");
+        AssertGroup(parser.Groups[groupIndex++], string.Empty, "33");
+        AssertGroup(parser.Groups[groupIndex++], string.Empty, "{");
+        AssertGroup(parser.Groups[groupIndex++], string.Empty, "4");
         AssertGroup(parser.Groups[groupIndex], "%", "a");
     }
 
@@ -65,9 +65,9 @@ public class SendKeysParserTest
         Assert.AreEqual(3, parser.Groups.Length);
 
         var groupIndex = 0;
-        AssertGroup(parser.Groups[groupIndex++], "", "a");
+        AssertGroup(parser.Groups[groupIndex++], string.Empty, "a");
         AssertGroup(parser.Groups[groupIndex++], "+", "b");
-        AssertGroup(parser.Groups[groupIndex], "", "c");
+        AssertGroup(parser.Groups[groupIndex], string.Empty, "c");
     }
 
     [Test]
@@ -78,9 +78,9 @@ public class SendKeysParserTest
         Assert.AreEqual(3, parser.Groups.Length);
 
         var groupIndex = 0;
-        AssertGroup(parser.Groups[groupIndex++], "", "a");
+        AssertGroup(parser.Groups[groupIndex++], string.Empty, "a");
         AssertGroup(parser.Groups[groupIndex++], "^", "b");
-        AssertGroup(parser.Groups[groupIndex], "", "c");
+        AssertGroup(parser.Groups[groupIndex], string.Empty, "c");
     }
 
     [Test]
@@ -91,9 +91,9 @@ public class SendKeysParserTest
         Assert.AreEqual(3, parser.Groups.Length);
 
         var groupIndex = 0;
-        AssertGroup(parser.Groups[groupIndex++], "", "a");
+        AssertGroup(parser.Groups[groupIndex++], string.Empty, "a");
         AssertGroup(parser.Groups[groupIndex++], "%", "b");
-        AssertGroup(parser.Groups[groupIndex], "", "c");
+        AssertGroup(parser.Groups[groupIndex], string.Empty, "c");
     }
 
     [Test]
@@ -240,9 +240,9 @@ public class SendKeysParserTest
 
         Assert.AreEqual(1, parser.Groups.Length);
 
-        Assert.AreEqual("", parser.Groups[0].ModifierCharacters);
+        Assert.AreEqual(string.Empty, parser.Groups[0].ModifierCharacters);
         Assert.AreEqual(expectedKey, parser.Groups[0].EscapedKey);
-        Assert.AreEqual("", parser.Groups[0].Body);
+        Assert.AreEqual(string.Empty, parser.Groups[0].Body);
     }
 
     [Test]

@@ -60,7 +60,7 @@ public class OpenFileDialogTest : NUnitFormTest
     ///<summary>
     /// Modal handler to click the open button.
     ///</summary>
-    public void OpenFileHandler(string name, IntPtr hWnd, Form form)
+    public static void OpenFileHandler(string name, IntPtr hWnd, Form form)
     {
         var dlg_tester = new OpenFileDialogTester(hWnd);
         string fileName = typeof(OpenFileDialogTester).Assembly.Location;
@@ -70,7 +70,7 @@ public class OpenFileDialogTest : NUnitFormTest
     ///<summary>
     /// Modal handler to click the cancel button.
     ///</summary>
-    public void CancelFileHandler(string name, IntPtr hWnd, Form form)
+    public static void CancelFileHandler(string name, IntPtr hWnd, Form form)
     {
         var dlg_tester = new OpenFileDialogTester(hWnd);
         dlg_tester.ClickCancel();

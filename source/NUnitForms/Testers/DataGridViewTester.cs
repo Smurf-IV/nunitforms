@@ -36,27 +36,45 @@ using System.Windows.Forms;
 
 namespace NUnit.WinForms.Testers;
 
+/// <summary>
+/// Provides test operations for a Windows Forms data grid view.
+/// </summary>
 public class DataGridViewTester : ControlTester<DataGridView, DataGridViewTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="DataGridViewTester"/> class.
+    /// </summary>
     public DataGridViewTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="DataGridViewTester"/> class.
+    /// </summary>
     public DataGridViewTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="DataGridViewTester"/> class.
+    /// </summary>
     public DataGridViewTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="DataGridViewTester"/> class.
+    /// </summary>
     public DataGridViewTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="DataGridViewTester"/> class.
+    /// </summary>
     public DataGridViewTester(DataGridViewTester tester, int index)
         : base(tester, index)
     {

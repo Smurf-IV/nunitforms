@@ -84,17 +84,17 @@ public class MouseControllerTest : NUnitFormTest
 
     private int move;
 
-    private void OnMouseEnter(object sender, EventArgs e)
+    private void OnMouseEnter(object? sender, EventArgs e)
     {
         ++enter;
     }
 
-    private void OnMouseLeave(object sender, EventArgs e)
+    private void OnMouseLeave(object? sender, EventArgs e)
     {
         ++leave;
     }
 
-    private void OnMouseMove(object sender, MouseEventArgs e)
+    private void OnMouseMove(object? sender, MouseEventArgs e)
     {
         ++move;
     }
@@ -106,26 +106,26 @@ public class MouseControllerTest : NUnitFormTest
 
     private int down;
 
-    private void OnMouseDown(object sender, MouseEventArgs e)
+    private void OnMouseDown(object? sender, MouseEventArgs e)
     {
         ++down;
     }
 
-    private void OnMouseUp(object sender, MouseEventArgs e)
+    private void OnMouseUp(object? sender, MouseEventArgs e)
     {
         ++up;
     }
 
     private int click;
 
-    private void OnClick(object sender, EventArgs e)
+    private void OnClick(object? sender, EventArgs e)
     {
         ++click;
     }
 
     private int doubleClick;
 
-    private void OnDoubleClick(object sender, EventArgs e)
+    private void OnDoubleClick(object? sender, EventArgs e)
     {
         ++doubleClick;
     }
@@ -136,7 +136,7 @@ public class MouseControllerTest : NUnitFormTest
 
     private int lastY;
 
-    private void OnDrag(object sender, MouseEventArgs e)
+    private void OnDrag(object? sender, MouseEventArgs e)
     {
         if (lastX != e.X || lastY != e.Y)
         {
@@ -175,8 +175,8 @@ public class MouseControllerTest : NUnitFormTest
     {
         using var formTester = new FormTester(CurrentForm.Name);
         Mouse.UseOn(formTester);
-        MouseButtons downButton = MouseButtons.None;
-        MouseButtons upButton = MouseButtons.None;
+        var downButton = MouseButtons.None;
+        var upButton = MouseButtons.None;
         CurrentForm.MouseDown += (_, e) => downButton = e.Button;
         CurrentForm.MouseUp += (_, e) => upButton = e.Button;
 
@@ -376,7 +376,7 @@ public class MouseControllerTest : NUnitFormTest
 
     private static Keys ModifierKeysDown()
     {
-        Keys modifiers = Keys.None;
+        var modifiers = Keys.None;
         if (GetAsyncKeyState((int)Keys.Menu) < 0)
         {
             modifiers |= Keys.Alt;

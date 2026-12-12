@@ -34,12 +34,19 @@
 using System;
 using System.Windows.Forms;
 using NUnit.WinForms.Testers;
+using NUnit.WinForms.Util;
 
 
 namespace NUnitForms.Recorder;
 
+/// <summary>
+/// Records text entry and selection events from Windows Forms combo boxes.
+/// </summary>
 public class ComboBoxRecorder : ControlRecorder
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ComboBoxRecorder"/> class.
+    /// </summary>
     public ComboBoxRecorder(Listener listener)
         : base(listener)
     {
@@ -51,18 +58,30 @@ public class ComboBoxRecorder : ControlRecorder
     /// <inheritdoc />
     public override Type TesterType => typeof(ComboBoxTester);
 
+    /// <summary>
+    /// Records the current text after it changes.
+    /// </summary>
     public void TextChanged(object sender, EventArgs e)
     {
+        ThrowHelper.ThrowIfNull(sender);
         Listener.FireEvent(TesterType, sender, "Enter", ((ComboBox)sender).Text);
     }
 
+    /// <summary>
+    /// Records the current text while it is being updated.
+    /// </summary>
     public void TextUpdate(object sender, EventArgs e)
     {
+        ThrowHelper.ThrowIfNull(sender);
         Listener.FireEvent(TesterType, sender, "Enter", ((ComboBox)sender).Text);
     }
 
+    /// <summary>
+    /// Records the newly selected combo box item.
+    /// </summary>
     public void SelectedIndexChanged(object sender, EventArgs e)
     {
+        ThrowHelper.ThrowIfNull(sender);
         var action = new EventAction("Select", ((ComboBox)sender).SelectedIndex);
         action.Comment = ((ComboBox)sender).Text;
         Listener.FireEvent(TesterType, sender, action);

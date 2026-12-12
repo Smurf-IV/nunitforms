@@ -113,6 +113,9 @@ public class SendKeyboardInput : ISendKeyboardInput
         Application.DoEvents();
     }
 
+    /// <summary>
+    /// Sends a character directly to the specified window.
+    /// </summary>
     public void SendChar(IntPtr window, char ch)
     {
         // Send a character directly to the target control; this bypasses the need for TranslateMessage

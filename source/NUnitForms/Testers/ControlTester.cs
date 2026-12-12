@@ -38,27 +38,52 @@ using System.Windows.Forms;
 namespace NUnit.WinForms.Testers;
 
 
+/// <summary>
+/// Provides test operations for a Windows Forms control.
+/// </summary>
 public class ControlTester : ControlTester<Control, ControlTester>
 {
+    /// <summary>
+    /// Initializes a tester that locates a control on the current form.
+    /// </summary>
     public ControlTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a tester for a named control on the specified form.
+    /// </summary>
+    /// <param name="name">The name of the control.</param>
+    /// <param name="form">The form containing the control.</param>
     public ControlTester(string name, Form form
     ) : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a tester for a named control on a form identified by name.
+    /// </summary>
+    /// <param name="name">The name of the control.</param>
+    /// <param name="formName">The name of the form containing the control.</param>
     public ControlTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a tester for a named control on the current form.
+    /// </summary>
+    /// <param name="name">The name of the control.</param>
     public ControlTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a tester for a control at the specified index in another tester's context.
+    /// </summary>
+    /// <param name="tester">The tester providing the form and control name.</param>
+    /// <param name="index">The zero-based index of the control.</param>
     public ControlTester(ControlTester<Control, ControlTester> tester, int index)
         : base(tester, index)
     {

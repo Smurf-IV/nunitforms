@@ -41,25 +41,40 @@ namespace NUnit.WinForms.Testers;
 public partial class ToolStripDropDownButtonTester :
     ToolStripItemTester<ToolStripDropDownButton, ToolStripDropDownButtonTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripDropDownButtonTester"/> class.
+    /// </summary>
     public ToolStripDropDownButtonTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripDropDownButtonTester"/> class.
+    /// </summary>
     public ToolStripDropDownButtonTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripDropDownButtonTester"/> class.
+    /// </summary>
     public ToolStripDropDownButtonTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripDropDownButtonTester"/> class.
+    /// </summary>
     public ToolStripDropDownButtonTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripDropDownButtonTester"/> class.
+    /// </summary>
     public ToolStripDropDownButtonTester(ToolStripDropDownButtonTester tester, int index)
         : base((ToolStripItemTester<ToolStripDropDownButton, ToolStripDropDownButtonTester>)tester, index)
     {

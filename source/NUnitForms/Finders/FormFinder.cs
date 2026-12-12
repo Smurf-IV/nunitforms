@@ -47,6 +47,8 @@ namespace NUnit.WinForms.Finders;
 /// It is also used by the recorder application.</remarks>
 public class FormFinder
 {
+    private readonly object _findLock = new();
+
     private List<Form>? _forms;
 
     private string? _name;
@@ -56,7 +58,7 @@ public class FormFinder
         if (Form.FromHandle(hwnd) is Form theForm 
             && (_name == null || theForm.Name == _name))
         {
-            _forms.Add(theForm);
+            _forms!.Add(theForm);
         }
         return 1;
     }
@@ -68,7 +70,7 @@ public class FormFinder
     /// <returns>the FormCollection of all found forms.</returns>
     public List<Form> FindAll(string? formName)
     {
-        lock (this)
+        lock (_findLock)
         {
             _forms = [];
             _name = formName;

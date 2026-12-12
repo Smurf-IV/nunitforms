@@ -38,8 +38,14 @@ using NUnit.WinForms.Testers;
 
 namespace NUnitForms.Recorder;
 
+/// <summary>
+/// Records click events from Windows Forms tool strip buttons.
+/// </summary>
 public class ToolStripButtonRecorder : ToolStripRecorder
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripButtonRecorder"/> class.
+    /// </summary>
     public ToolStripButtonRecorder(Listener listener)
         : base(listener)
     {
@@ -51,6 +57,9 @@ public class ToolStripButtonRecorder : ToolStripRecorder
     /// <inheritdoc />
     public override Type TesterType => typeof (ToolStripButtonTester);
 
+    /// <summary>
+    /// Records a tool strip button click.
+    /// </summary>
     public void Click(object sender, EventArgs args)
     {
         Listener.FireEvent(TesterType, sender, "Click");

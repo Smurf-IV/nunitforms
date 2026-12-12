@@ -37,9 +37,11 @@ using System.Drawing;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows.Forms;
+
 using NUnit.WinForms.Exceptions;
 using NUnit.WinForms.Testers;
 using NUnit.WinForms.Util;
+
 
 namespace NUnit.WinForms;
 
@@ -92,6 +94,8 @@ namespace NUnit.WinForms;
 ///  }
 /// </code>
 /// </example>
+// Cleanup restores interactive desktop state and is not safe to run on the finalizer thread.
+#pragma warning disable CA2216 // This type owns no unmanaged handles that require finalization.
 public class MouseController : IDisposable
 {
     private static readonly int s_hoverTime;
@@ -148,13 +152,12 @@ public class MouseController : IDisposable
     /// </summary>
     public void UseOn(ReflectionTester control)
     {
+        ThrowHelper.ThrowIfNull(control);
         if (_mouseControl == null)
         {
             Win32.GetCursorPos(out _originalPosition);
             _originalForegroundWindow = Win32.GetForegroundWindow();
         }
-
-        ThrowHelper.ThrowIfNull(control, nameof(control));
 
         control.EnsureHandleReady();
 
@@ -472,10 +475,13 @@ public class MouseController : IDisposable
     ///   relative to the control under test,
     ///   to <see cref="Position">move</see> the mouse to.
     /// </param>
+    /// <param name="buttons">
+    ///   The mouse button to use for both clicks.
+    /// </param>
     /// <remarks>
     ///   <b>Click</b> positions the mouse over the control under test 
     ///   at the specified point (<paramref name="x"/>, <paramref name="y"/>)
-    ///   and then presses and releases the left mouse button twice.
+    ///   and then presses and releases the specified mouse button twice.
     /// </remarks>
     public void DoubleClick(float x, float y, MouseButtons buttons = MouseButtons.Left)
     {
@@ -489,10 +495,13 @@ public class MouseController : IDisposable
     ///   A <see cref="PointF"/>, relative to the control under test,
     ///   to <see cref="Position">move</see> the mouse to.
     /// </param>
+    /// <param name="buttons">
+    ///   The mouse button to use for both clicks.
+    /// </param>
     /// <remarks>
     ///   <b>Click</b> positions the mouse over the control under test 
     ///   at the specified <paramref name="point"/>
-    ///   and then presses and releases the left mouse button twice.
+    ///   and then presses and releases the specified mouse button twice.
     /// </remarks>
     public void DoubleClick(PointF point, MouseButtons buttons = MouseButtons.Left)
     {
@@ -583,7 +592,7 @@ public class MouseController : IDisposable
         // Prefer targeted client messages for left-button to avoid foreground/focus issues after modals
         if ((buttons & MouseButtons.Left) != 0)
         {
-            int lParam = _mouseControl.MakeLParam(point, _scale);
+            int lParam = MouseControl.MakeLParam(point, _scale);
             // If the form isn't active, emulate mouse-activate handshake so the child can receive the click
             IntPtr formHandle = _mouseControl.FormHandle;
             try
@@ -795,7 +804,7 @@ public class MouseController : IDisposable
 
         if ((buttons & MouseButtons.Left) != 0)
         {
-            int lParam = _mouseControl.MakeLParam(point, _scale);
+            int lParam = MouseControl.MakeLParam(point, _scale);
             Win32.SendMessage(_mouseControl.Handle, Win32.WM_LBUTTONUP, IntPtr.Zero, (IntPtr)lParam);
             Application.DoEvents();
             return;
@@ -937,10 +946,7 @@ public class MouseController : IDisposable
     /// </example>
     public void Drag(PointF startPoint, params PointF[] points)
     {
-        if (points == null!)
-        {
-            ThrowHelper.ThrowArgumentNullException(nameof(points));
-        }
+        ThrowHelper.ThrowIfNull(points);
         if (points.Length < 1)
         {
             ThrowHelper.ThrowArgumentException("At lease one point must be specified.", nameof(points));
@@ -990,10 +996,7 @@ public class MouseController : IDisposable
     /// </example>
     public void Drag(float startX, float startY, params float[] points)
     {
-        if (points == null!)
-        {
-            ThrowHelper.ThrowArgumentNullException(nameof(points));
-        }
+        ThrowHelper.ThrowIfNull(points);
         if (points.Length < 2)
         {
             ThrowHelper.ThrowArgumentException("At lease one point must be specified.", nameof(points));
@@ -1015,3 +1018,4 @@ public class MouseController : IDisposable
 
     #endregion
 }
+#pragma warning restore CA2216

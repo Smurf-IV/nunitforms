@@ -42,25 +42,47 @@ namespace NUnit.WinForms.Testers;
 /// </summary>
 public class CheckBoxTester : ControlTester<CheckBox, CheckBoxTester>
 {
+    /// <summary>
+    /// Initializes a tester that locates a check box on the current form.
+    /// </summary>
     public CheckBoxTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a tester for a named check box on the specified form.
+    /// </summary>
+    /// <param name="name">The name of the check box.</param>
+    /// <param name="form">The form containing the check box.</param>
     public CheckBoxTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a tester for a named check box on a form identified by name.
+    /// </summary>
+    /// <param name="name">The name of the check box.</param>
+    /// <param name="formName">The name of the form containing the check box.</param>
     public CheckBoxTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a tester for a named check box on the current form.
+    /// </summary>
+    /// <param name="name">The name of the check box.</param>
     public CheckBoxTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a tester for a check box at the specified index in another tester's context.
+    /// </summary>
+    /// <param name="tester">The tester providing the form and check box name.</param>
+    /// <param name="index">The zero-based index of the check box.</param>
     public CheckBoxTester(ControlTester<CheckBox, CheckBoxTester> tester, int index)
         : base(tester, index)
     {

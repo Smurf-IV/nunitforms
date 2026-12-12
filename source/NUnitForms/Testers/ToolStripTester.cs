@@ -41,27 +41,42 @@ namespace NUnit.WinForms.Testers;
 /// </summary>
 public partial class ToolStripTester : ControlTester<ToolStrip, ToolStripTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripTester"/> class.
+    /// </summary>
     public ToolStripTester()
     {
     }
 
-    public ToolStripTester(string name, Form form)
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripTester"/> class.
+    /// </summary>
+    public ToolStripTester(string name, Form? form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripTester"/> class.
+    /// </summary>
     public ToolStripTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripTester"/> class.
+    /// </summary>
     public ToolStripTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripTester"/> class.
+    /// </summary>
     public ToolStripTester(ToolStripTester tester, int index)
-        : base((ControlTester<ToolStrip, ToolStripTester>)tester, index)
+        : base(tester, index)
     {
     }
     

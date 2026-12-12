@@ -34,27 +34,44 @@
 using System;
 using System.Windows.Forms;
 using NUnit.WinForms.Testers;
+using NUnit.WinForms.Util;
 
 namespace NUnitForms.Recorder;
 
+/// <summary>
+/// Records text entry and selection changes from tool strip combo boxes.
+/// </summary>
 public class ToolStripComboBoxRecorder : ToolStripRecorder
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripComboBoxRecorder"/> class.
+    /// </summary>
     public ToolStripComboBoxRecorder(Listener listener)
         : base(listener)
     {
     }
 
+    /// <inheritdoc />
     public override Type RecorderType => typeof (ToolStripComboBox);
 
+    /// <inheritdoc />
     public override Type TesterType => typeof (ToolStripComboBoxTester);
 
+    /// <summary>
+    /// Records a change to the combo box text.
+    /// </summary>
     public void TextChanged(object sender, EventArgs e)
     {
+        ThrowHelper.ThrowIfNull(sender);
         Listener.FireEvent(TesterType, sender, "Enter", ((ToolStripComboBox) sender).Text);
     }
 
+    /// <summary>
+    /// Records the newly selected combo box item.
+    /// </summary>
     public void SelectedIndexChanged(object sender, EventArgs e)
     {
+        ThrowHelper.ThrowIfNull(sender);
         var action = new EventAction("Select", ((ToolStripComboBox) sender).SelectedIndex);
         action.Comment = ((ToolStripComboBox) sender).Text;
         Listener.FireEvent(TesterType, sender, action);

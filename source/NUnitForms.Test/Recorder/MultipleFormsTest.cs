@@ -107,7 +107,7 @@ public void Test()
         using var form = new MultiForm();
         form.Show();
         var writer = new TestWriter(form);
-        Assert.AreEqual("", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
 
         var button = new ButtonTester("myButton");
         button.Click();
@@ -135,7 +135,7 @@ public void Test()
         using var form = new MultiForm();
         form.Show();
         var writer = new TestWriter(form);
-        Assert.AreEqual("", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
 
         var nothingButton = new ButtonTester("nothingButton");
         nothingButton.Click();

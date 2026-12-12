@@ -35,6 +35,7 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
 
+
 namespace NUnit.WinForms.Test.TestForms;
 
 /// <summary>
@@ -70,15 +71,12 @@ public class LinkLabelTestForm : Form
     {
         if (disposing)
         {
-            if (components != null)
-            {
-                components.Dispose();
-            }
+            components?.Dispose();
         }
         base.Dispose(disposing);
     }
 
-    private void myLinkLabel_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+    private void myLinkLabel_LinkClicked(object? sender, LinkLabelLinkClickedEventArgs e)
     {
         int i = int.Parse(myLabel.Text) + 1;
         myLabel.Text = i.ToString();

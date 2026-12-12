@@ -38,7 +38,7 @@ namespace NUnit.WinForms.Test;
 
 public abstract class MockingTestFixture
 {
-    protected T NewMock<T>() where T : class
+    protected static T NewMock<T>() where T : class
     {
         return A.Fake<T>();
     }

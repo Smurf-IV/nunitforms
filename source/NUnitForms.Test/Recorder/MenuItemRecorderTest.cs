@@ -55,7 +55,7 @@ public class MenuItemRecorderTest : NUnitFormTest
         form.Show();
 
         var writer = new TestWriter(form);
-        Assert.AreEqual("", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
 
         var menuItem = new MenuItemTester("Click To Count");
         menuItem.Click();

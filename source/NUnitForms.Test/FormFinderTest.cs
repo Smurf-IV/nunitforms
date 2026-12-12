@@ -50,7 +50,7 @@ public class FormFinderTest : NUnitFormTest
         finder = new FormFinder();
     }
 
-    private Form ShowNewForm(string name)
+    private static Form ShowNewForm(string name)
     {
         var form = new Form();
         form.Name = name;

@@ -32,6 +32,7 @@
 #endregion
 
 using System.Collections.Generic;
+using NUnit.WinForms.Util;
 
 namespace NUnitForms.Recorder;
 
@@ -49,6 +50,7 @@ public abstract class CollapsingProcessor : ICollapsingProcessor
     /// <returns>The collapsed list of actions.</returns>
     public ICollection<Action> Process(ICollection<Action> actions)
     {
+        ThrowHelper.ThrowIfNull(actions);
         var list = new List<Action>();
 
         Action? lastAdded = null;

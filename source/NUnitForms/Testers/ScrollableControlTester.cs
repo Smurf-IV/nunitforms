@@ -36,27 +36,45 @@ using System.Windows.Forms;
 
 namespace NUnit.WinForms.Testers;
 
+/// <summary>
+/// Provides test operations for a Windows Forms scrollable control.
+/// </summary>
 public class ScrollableControlTester : ControlTester<ScrollableControl, ScrollableControlTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ScrollableControlTester"/> class.
+    /// </summary>
     public ScrollableControlTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ScrollableControlTester"/> class.
+    /// </summary>
     public ScrollableControlTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ScrollableControlTester"/> class.
+    /// </summary>
     public ScrollableControlTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ScrollableControlTester"/> class.
+    /// </summary>
     public ScrollableControlTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ScrollableControlTester"/> class.
+    /// </summary>
     public ScrollableControlTester(ScrollableControlTester tester, int index)
         : base(tester, index)
     {

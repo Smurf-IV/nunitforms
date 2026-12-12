@@ -36,6 +36,7 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
 
+
 namespace NUnit.WinForms.Test.TestForms;
 
 /// <summary>
@@ -83,10 +84,7 @@ public class ModalMultiForm : Form
         {
             if (disposing)
             {
-                if (components != null)
-                {
-                    components.Dispose();
-                }
+                components?.Dispose();
             }
             ////if (Handle != IntPtr.Zero)
             ////{
@@ -97,7 +95,7 @@ public class ModalMultiForm : Form
         }
     }
 
-    private void button1_Click(object sender, EventArgs e)
+    private void button1_Click(object? sender, EventArgs e)
     {
         int i = int.Parse(myLabel.Text) + 1;
         myLabel.Text = i.ToString();
@@ -108,7 +106,7 @@ public class ModalMultiForm : Form
         newForm.ShowDialog();
     }
 
-    private void btnClose_Click(object sender, EventArgs e)
+    private void btnClose_Click(object? sender, EventArgs e)
     {
         Close();
     }

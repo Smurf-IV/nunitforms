@@ -36,27 +36,45 @@ using System.Windows.Forms;
 
 namespace NUnit.WinForms.Testers;
 
+/// <summary>
+/// Provides test operations for a Windows Forms picture box.
+/// </summary>
 public class PictureBoxTester : ControlTester<PictureBox, PictureBoxTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="PictureBoxTester"/> class.
+    /// </summary>
     public PictureBoxTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="PictureBoxTester"/> class.
+    /// </summary>
     public PictureBoxTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="PictureBoxTester"/> class.
+    /// </summary>
     public PictureBoxTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="PictureBoxTester"/> class.
+    /// </summary>
     public PictureBoxTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="PictureBoxTester"/> class.
+    /// </summary>
     public PictureBoxTester(PictureBoxTester tester, int index)
         : base(tester, index)
     {

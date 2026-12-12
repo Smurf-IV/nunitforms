@@ -38,17 +38,28 @@ using NUnit.WinForms.Testers;
 
 namespace NUnitForms.Recorder;
 
+/// <summary>
+/// Records click events from Windows Forms buttons.
+/// </summary>
 public class ButtonRecorder : ControlRecorder
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ButtonRecorder"/> class.
+    /// </summary>
     public ButtonRecorder(Listener listener)
         : base(listener)
     {
     }
 
+    /// <inheritdoc />
     public override Type RecorderType => typeof(Button);
 
+    /// <inheritdoc />
     public override Type TesterType => typeof(ButtonTester);
 
+    /// <summary>
+    /// Records a button click.
+    /// </summary>
     public void Click(object sender, EventArgs args)
     {
         Listener.FireEvent(TesterType, sender, "Click");

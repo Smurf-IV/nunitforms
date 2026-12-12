@@ -51,6 +51,9 @@ public class MenuItemTester
     private readonly Form? _form;
     private readonly string? _formName;
 
+    /// <summary>
+    /// Gets the name used to locate the menu item.
+    /// </summary>
     protected string Name;
 
     /// <summary>
@@ -84,6 +87,9 @@ public class MenuItemTester
         this.Name = name;
     }
 
+    /// <summary>
+    /// Gets the menu item represented by this tester.
+    /// </summary>
     protected MenuItem MenuItem
     {
         get

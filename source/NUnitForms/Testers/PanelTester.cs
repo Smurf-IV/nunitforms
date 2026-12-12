@@ -37,28 +37,45 @@ using System.Windows.Forms;
 
 namespace NUnit.WinForms.Testers;
 
-
+/// <summary>
+/// Provides test operations for a Windows Forms panel.
+/// </summary>
 public class PanelTester : ControlTester<Panel, PanelTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="PanelTester"/> class.
+    /// </summary>
     public PanelTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="PanelTester"/> class.
+    /// </summary>
     public PanelTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="PanelTester"/> class.
+    /// </summary>
     public PanelTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="PanelTester"/> class.
+    /// </summary>
     public PanelTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="PanelTester"/> class.
+    /// </summary>
     public PanelTester(PanelTester tester, int index)
         : base(tester, index)
     {

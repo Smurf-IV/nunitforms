@@ -36,27 +36,45 @@ using System.Windows.Forms;
 
 namespace NUnit.WinForms.Testers;
 
+/// <summary>
+/// Provides test operations for a Windows Forms domain up-down control.
+/// </summary>
 public class DomainUpDownTester : ControlTester<DomainUpDown, DomainUpDownTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="DomainUpDownTester"/> class.
+    /// </summary>
     public DomainUpDownTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="DomainUpDownTester"/> class.
+    /// </summary>
     public DomainUpDownTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="DomainUpDownTester"/> class.
+    /// </summary>
     public DomainUpDownTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="DomainUpDownTester"/> class.
+    /// </summary>
     public DomainUpDownTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="DomainUpDownTester"/> class.
+    /// </summary>
     public DomainUpDownTester(DomainUpDownTester tester, int index)
         : base(tester, index)
     {

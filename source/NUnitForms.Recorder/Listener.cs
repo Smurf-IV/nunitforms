@@ -38,10 +38,14 @@ using System.Reflection;
 using System.Windows.Forms;
 
 using NUnit.WinForms.Finders;
+using NUnit.WinForms.Util;
 
 
 namespace NUnitForms.Recorder;
 
+/// <summary>
+/// Handles a recorded action for a control and its tester type.
+/// </summary>
 public delegate void EventHappened(Type testerType, object control, Action action);
 
 ///<summary>
@@ -65,10 +69,17 @@ public class Listener
         registry = new SupportedEventsRegistry(this);
     }
 
-    public event EventHappened Event;
+    /// <summary>
+    /// Occurs when a supported control event has been recorded.
+    /// </summary>
+    public event EventHappened? Event;
 
+    /// <summary>
+    /// Begins listening for supported events on a control and its descendants.
+    /// </summary>
     public void ListenTo(Control control)
     {
+        ThrowHelper.ThrowIfNull(control);
         if (control is Form form)
         {
             formsIAmListeningTo.Add(form);
@@ -180,7 +191,7 @@ public class Listener
         if (propertyInfo.PropertyType.IsPrimitive || propertyInfo.PropertyType.Equals(typeof(string)))
         {
             string propertyName = propertyInfo.Name;
-            EventHandler recorder = registry.PropertyAssertHandler(control.GetType());
+            EventHandler? recorder = registry.PropertyAssertHandler(control.GetType());
             if (recorder != null)
             {
 #if NETFRAMEWORK  // https://github.com/dotnet/designs/blob/main/accepted/2020/net5/net5.md#preprocessor-symbols
@@ -198,7 +209,7 @@ public class Listener
         foreach (EventInfo eventInfo in events)
         {
             string eventName = eventInfo.Name;
-            MulticastDelegate recorder = registry.EventHandler(control.GetType(), eventName);
+            MulticastDelegate? recorder = registry.EventHandler(control.GetType(), eventName);
             if (recorder != null)
             {
                 // TODO: Work out why adding it twice works ??
@@ -220,7 +231,7 @@ public class Listener
         }
     }
 
-    private void AddEventHandlerAtStartOfChain(object control, string eventName, MulticastDelegate recorder)
+    private static void AddEventHandlerAtStartOfChain(object control, string eventName, MulticastDelegate recorder)
     {
         if (control == null)
         {
@@ -258,7 +269,7 @@ public class Listener
         if (backingField != null)
         {
             // PATTERN B: Pure C# Backing Field Event (e.g., 'SuperClick')
-            var currentDelegate = (Delegate)backingField.GetValue(control);
+            var currentDelegate = (Delegate?)backingField.GetValue(control);
             Delegate updatedDelegate = Delegate.Combine(recorder, currentDelegate);
             backingField.SetValue(control, updatedDelegate);
             return;
@@ -289,10 +300,9 @@ public class Listener
                 typesToScan.Add(eventInfo.DeclaringType);
             }
 
-            string cleanTargetName = eventName.Replace("_", "").ToUpperInvariant();
-            var foundKey = false;
+            string cleanTargetName = eventName.Replace("_", string.Empty).ToUpperInvariant();
 
-            foreach (Type scanType in typesToScan)
+            outer: foreach (Type scanType in typesToScan)
             {
                 Type? targetType = scanType;
                 while (targetType != null)
@@ -300,31 +310,22 @@ public class Listener
                     FieldInfo[] staticFields = targetType.GetFields(BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public);
                     foreach (FieldInfo field in staticFields)
                     {
-                        string cleanFieldName = field.Name.Replace("_", "").ToUpperInvariant();
+                        string cleanFieldName = field.Name.Replace("_", string.Empty).ToUpperInvariant();
                         if (cleanFieldName.Equals($"EVENT{cleanTargetName}")
                             || cleanFieldName.Equals($"S{cleanTargetName}EVENT")
                             || cleanFieldName.Equals(cleanTargetName)
-                            || (cleanFieldName.StartsWith("EVENT") && (cleanFieldName.Contains(cleanTargetName) || cleanTargetName.Contains(cleanFieldName.Replace("EVENT", ""))))
+                            || (cleanFieldName.StartsWith("EVENT") && (cleanFieldName.Contains(cleanTargetName) || cleanTargetName.Contains(cleanFieldName.Replace("EVENT", string.Empty))))
                             )
                         {
                             eventKey = field.GetValue(null);
                             if (eventKey != null)
                             {
-                                foundKey = true;
-                                break;
+                                break outer;
                             }
                         }
                     }
-                    if (foundKey)
-                    {
-                        break;
-                    }
 
                     targetType = targetType.BaseType;
-                }
-                if (foundKey)
-                {
-                    break;
                 }
             }
 
@@ -379,7 +380,7 @@ public class Listener
         // ComboBox uses a shared external reference key for TextChanged that breaks standard loop extraction
         if (control is ComboBox && string.Equals(eventInfo.Name, "TextChanged", StringComparison.OrdinalIgnoreCase))
         {
-            FieldInfo ctrlTextChangedField = typeof(Control).GetField("s_textChangedEvent", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public)
+            FieldInfo? ctrlTextChangedField = typeof(Control).GetField("s_textChangedEvent", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public)
                                            ?? typeof(Control).GetField("EventTextChanged", BindingFlags.Static | BindingFlags.NonPublic);
             if (ctrlTextChangedField != null)
             {
@@ -473,7 +474,7 @@ public class Listener
     }
 
 #if NETFRAMEWORK  // https://github.com/dotnet/designs/blob/main/accepted/2020/net5/net5.md#preprocessor-symbols
-    private void AddAssertMenuItem(Control control, string name, EventHandler handler)
+    private static void AddAssertMenuItem(Control control, string name, EventHandler handler)
     {
         ContextMenu menu = control.ContextMenu;
         if (menu == null)
@@ -485,6 +486,9 @@ public class Listener
     }
 #endif
 
+    /// <summary>
+    /// Records a named event with its arguments for the specified tester type and control.
+    /// </summary>
     public void FireEvent(Type testerType, object control, string name, params object[] args)
     {
         if (!InProcess(testerType, control, name))
@@ -494,8 +498,12 @@ public class Listener
         CheckForNewForms();
     }
 
+    /// <summary>
+    /// Records an event action for the specified tester type and control.
+    /// </summary>
     public void FireEvent(Type testerType, object control, EventAction action)
     {
+        ThrowHelper.ThrowIfNull(action);
         if (!InProcess(testerType, control, action.MethodName))
         {
             OnEvent(testerType, control, action);
@@ -503,6 +511,9 @@ public class Listener
         CheckForNewForms();
     }
 
+    /// <summary>
+    /// Records a property assertion for the specified tester type and control.
+    /// </summary>
     public void FireEvent(Type testerType, object control, PropertyAssertAction action)
     {
         OnEvent(testerType, control, action);
@@ -527,6 +538,9 @@ public class Listener
         return false;
     }
 
+    /// <summary>
+    /// Raises the <see cref="Event"/> event with the recorded action.
+    /// </summary>
     protected void OnEvent(Type testerType, object control, Action action)
     {
         if (Event != null)
@@ -535,7 +549,7 @@ public class Listener
         }
     }
 
-    private void ControlAdded(object sender, ControlEventArgs e)
+    private void ControlAdded(object? sender, ControlEventArgs e)
     {
         ListenTo(e.Control);
     }

@@ -38,15 +38,27 @@ using NUnit.WinForms.Testers;
 
 namespace NUnitForms.Recorder;
 
+/// <summary>
+/// Records click events from legacy Windows Forms menu items.
+/// </summary>
 public class MenuItemRecorder : ControlRecorder
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MenuItemRecorder"/> class.
+    /// </summary>
     public MenuItemRecorder(Listener listener) : base(listener)
     {
     }
 
+    /// <inheritdoc />
     public override Type RecorderType => typeof (MenuItem);
 
+    /// <inheritdoc />
     public override Type TesterType => typeof (MenuItemTester);
+
+    /// <summary>
+    /// Records a menu item click.
+    /// </summary>
     public void Click(object sender, EventArgs args)
     {
         Listener.FireEvent(TesterType, sender, "Click");

@@ -38,6 +38,7 @@ using System.Windows.Forms;
 
 using NUnit.WinForms.Exceptions;
 using NUnit.WinForms.Finders;
+using NUnit.WinForms.Util;
 
 
 namespace NUnitForms.Recorder;
@@ -50,7 +51,10 @@ public class TestWriter
 {
     private readonly List<Action> actions = [];
     private readonly List<Definition> definitions = [];
-    public EventHandler TestChanged;
+    /// <summary>
+    /// Occurs when the generated test text changes.
+    /// </summary>
+    public EventHandler? TestChanged;
 
     /// <summary>
     /// Initialize a <c>TestWriter</c> for a form.
@@ -61,7 +65,7 @@ public class TestWriter
     /// <exception cref="ArgumentException">
     /// This exception is thrown if <paramref name="form"/> is not effective.
     /// </exception>
-    public TestWriter(Form form)
+    public TestWriter(Form? form)
     {
         if (form != null)
         {
@@ -71,7 +75,7 @@ public class TestWriter
         }
         else
         {
-            throw new ArgumentException();
+            ThrowHelper.ThrowArgumentException("A form must be provided.", nameof(form));
         }
     }
 
@@ -90,7 +94,7 @@ public class TestWriter
 
             FireTestChanged();
         }
-    } = "";
+    } = string.Empty;
 
     /// <summary>
     /// Add a definition to the list of definitions.
@@ -110,7 +114,7 @@ public class TestWriter
         }
         else
         {
-            throw new ArgumentException();
+            ThrowHelper.ThrowArgumentException("A definition must be provided.", nameof(definition));
         }
     }
 
@@ -132,10 +136,13 @@ public class TestWriter
         }
         else
         {
-            throw new ArgumentException();
+            ThrowHelper.ThrowArgumentException("An action must be provided.", nameof(action));
         }
     }
 
+    /// <summary>
+    /// Raises the <see cref="TestChanged"/> event.
+    /// </summary>
     protected void FireTestChanged()
     {
         if (TestChanged != null)
@@ -176,8 +183,8 @@ public class TestWriter
         }
         catch (AmbiguousNameException)
         {
-            Form form = ((Control)control).FindForm(); //TODO: fix this! not always a control :(
-            newDefinition = new Definition(control, GetName(control, form), testerType, form.Name);
+            Form? form = ((Control)control).FindForm(); //TODO: fix this! not always a control :(
+            newDefinition = new Definition(control, GetName(control, form), testerType, form?.Name);
         }
         return newDefinition;
     }
@@ -263,7 +270,7 @@ public class TestWriter
     }
 
     /// <summary>
-    /// 
+    /// Finds a control name that can be resolved in the form, adding parent names when necessary to disambiguate it.
     /// </summary>
     /// <param name="control"></param>
     /// <param name="form"></param>
@@ -367,7 +374,9 @@ public class TestWriter
         }
         else
         {
-            throw new ArgumentException();
+            ThrowHelper.ThrowArgumentException(
+                "A definition and string buffer must be provided.",
+                definition == null ? nameof(definition) : nameof(sb));
         }
     }
 
@@ -393,7 +402,9 @@ public class TestWriter
         }
         else
         {
-            throw new ArgumentException();
+            ThrowHelper.ThrowArgumentException(
+                "An action and string buffer must be provided.",
+                action == null ? nameof(action) : nameof(sb));
         }
     }
 
@@ -414,7 +425,7 @@ public class TestWriter
         }
         else
         {
-            throw new ArgumentException();
+            ThrowHelper.ThrowArgumentException("A string buffer must be provided.", nameof(sb));
         }
     }
 
@@ -435,7 +446,7 @@ public class TestWriter
         }
         else
         {
-            throw new ArgumentException();
+            ThrowHelper.ThrowArgumentException("A string buffer must be provided.", nameof(sb));
         }
     }
 }

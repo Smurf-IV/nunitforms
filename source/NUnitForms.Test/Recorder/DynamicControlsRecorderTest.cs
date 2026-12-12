@@ -49,7 +49,7 @@ public class DynamicControlsRecorderTest : NUnitFormTest
         var form = new DynamicControlsTestForm();
         form.Show();
         var writer = new TestWriter(form);
-        Assert.AreEqual("", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
 
         var button = new ButtonTester("addButton", form);
         var button0 = new ButtonTester("button0", form);

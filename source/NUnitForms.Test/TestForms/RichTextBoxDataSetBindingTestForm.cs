@@ -47,7 +47,7 @@ public partial class RichTextBoxDataSetBindingTestForm : Form
 
     private void btnView_Click(object sender, EventArgs e)
     {
-        MessageBox.Show((string)myDataSet.Tables[0].Rows[0].ItemArray[0].ToString(), myRichTextBox.Text);
+        MessageBox.Show(myDataSet.Tables[0].Rows[0].ItemArray[0].ToString(), myRichTextBox.Text);
     }
 
     private void RichTextBoxtDataSetBindingTestForm_Load(object sender, EventArgs e)

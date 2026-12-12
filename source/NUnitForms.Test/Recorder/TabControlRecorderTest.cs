@@ -48,7 +48,7 @@ public class TabControlRecorderTest : NUnitFormTest
         var form = new TabControlTestForm();
         form.Show();
         var writer = new TestWriter(form);
-        Assert.AreEqual("", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
 
         var tabs = new TabControlTester("myTabs", form);
         tabs.SelectTab(1);

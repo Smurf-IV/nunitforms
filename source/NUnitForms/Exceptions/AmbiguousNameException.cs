@@ -50,10 +50,15 @@ namespace NUnit.WinForms.Exceptions;
 ///grandparent.parent.child is a valid name string.. You can use the shortest name string
 ///that uniquely identifies a control.
 ///</example>
-#pragma warning disable CA1032
 public class AmbiguousNameException : Exception
-#pragma warning restore CA1032
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="AmbiguousNameException"/> class.
+    /// </summary>
+    public AmbiguousNameException()
+    {
+    }
+
     /// <summary>
     /// Creates an AmbiguousNameException.
     /// </summary>
@@ -63,6 +68,17 @@ public class AmbiguousNameException : Exception
     /// <param name="message">The message for the exception.</param>
     public AmbiguousNameException(string? message)
         : base(message)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="AmbiguousNameException"/> class with a specified error message
+    /// and a reference to the inner exception that is the cause of this exception.
+    /// </summary>
+    /// <param name="message">The message for the exception.</param>
+    /// <param name="innerException">The exception that is the cause of the current exception.</param>
+    public AmbiguousNameException(string? message, Exception? innerException)
+        : base(message, innerException)
     {
     }
 }

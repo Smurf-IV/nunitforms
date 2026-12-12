@@ -33,7 +33,14 @@
 
 namespace NUnit.WinForms.SendKey;
 
+/// <summary>
+/// Sends keyboard input to a target window.
+/// </summary>
 public interface ISendKeys
 {
+    /// <summary>
+    /// Sends the specified text and waits for processing to complete.
+    /// </summary>
+    /// <param name="text">The text and key sequence to send.</param>
     void SendWait(string text);
 }

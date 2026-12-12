@@ -31,6 +31,8 @@
 
 #endregion
 
+using NUnit.WinForms.Util;
+
 namespace NUnitForms.Recorder;
 
 ///<summary>
@@ -49,6 +51,8 @@ public class EnterSelectTextCollapsingProcessor : CollapsingProcessor
     /// <returns>True if these events can be collapsed; else false.</returns>
     public override bool CanCollapse(EventAction action1, EventAction action2)
     {
+        ThrowHelper.ThrowIfNull(action1);
+        ThrowHelper.ThrowIfNull(action2);
         return action1.Control == action2.Control &&
                action1.MethodName == Enter &&
                action2.MethodName == Select;

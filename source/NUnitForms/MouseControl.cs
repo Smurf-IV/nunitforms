@@ -86,7 +86,7 @@ internal class MouseControl
                     ? 0
                     : Win32.GetWindowThreadProcessId(foreground, out _);
                 uint formThread = Win32.GetWindowThreadProcessId(form.Handle, out _);
-                bool attached = false;
+                var attached = false;
                 try
                 {
                     if (foregroundThread != 0 && foregroundThread != formThread)
@@ -155,7 +155,7 @@ internal class MouseControl
 
     internal IntPtr FormHandle => Control.FindForm()?.Handle ?? IntPtr.Zero;
 
-    internal int MakeLParam(PointF p, PointF scale)
+    internal static int MakeLParam(PointF p, PointF scale)
     {
         var x = (int)Math.Round(p.X * scale.X);
         var y = (int)Math.Round(p.Y * scale.Y);

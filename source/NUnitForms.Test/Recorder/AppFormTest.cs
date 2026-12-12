@@ -52,8 +52,11 @@ public class AppFormTest
         app.LoadAssemblies(new[] { typeof(AppForm).Assembly.Location });
 
         var selector = app.Controls.Find("combo", true).OfType<ComboBox>().Single();
-        Assert.That(selector.Items.Cast<Type>(), Does.Contain(typeof(AppForm)));
-        Assert.That(selector.SelectedItem, Is.EqualTo(typeof(AppForm)));
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(selector.Items.Cast<Type>(), Does.Contain(typeof(AppForm)));
+            Assert.That(selector.SelectedItem, Is.EqualTo(typeof(AppForm)));
+        }
     }
 
     [Test]

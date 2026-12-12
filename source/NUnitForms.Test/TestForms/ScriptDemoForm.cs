@@ -35,6 +35,7 @@ using System;
 using System.ComponentModel;
 using System.Windows.Forms;
 
+
 namespace NUnit.WinForms.Test.TestForms;
 
 /// <summary>
@@ -71,15 +72,12 @@ public class ScriptDemoForm : Form
     {
         if (disposing)
         {
-            if (components != null)
-            {
-                components.Dispose();
-            }
+            components?.Dispose();
         }
         base.Dispose(disposing);
     }
 
-    private void myButton_Click(object sender, EventArgs e)
+    private void myButton_Click(object? sender, EventArgs e)
     {
         int i = int.Parse(counter.Text);
         i++;
@@ -104,7 +102,7 @@ public class ScriptDemoForm : Form
         textBox.Location = new System.Drawing.Point(16, 24);
         textBox.Name = "textBox";
         textBox.TabIndex = 0;
-        textBox.Text = "";
+        textBox.Text = string.Empty;
         // 
         // button
         // 

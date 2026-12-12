@@ -42,25 +42,40 @@ namespace NUnit.WinForms.Testers;
 /// There is a convenience method for entering text into a RichTextBox.</remarks>
 public class RichTextBoxTester : ControlTester<RichTextBox, RichTextBoxTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="RichTextBoxTester"/> class.
+    /// </summary>
     public RichTextBoxTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="RichTextBoxTester"/> class.
+    /// </summary>
     public RichTextBoxTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="RichTextBoxTester"/> class.
+    /// </summary>
     public RichTextBoxTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="RichTextBoxTester"/> class.
+    /// </summary>
     public RichTextBoxTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="RichTextBoxTester"/> class.
+    /// </summary>
     public RichTextBoxTester(ControlTester<RichTextBox, RichTextBoxTester> tester, int index)
         : base(tester, index)
     {

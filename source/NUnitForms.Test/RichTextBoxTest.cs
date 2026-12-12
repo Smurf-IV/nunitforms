@@ -46,14 +46,14 @@ namespace NUnit.WinForms.Test;
 [TestFixture]
 public class RichTextBoxTest : NUnitFormTest
 {
-    public void oldhandler(string name, IntPtr hWnd, Form form)
+    public static void oldhandler(string name, IntPtr hWnd, Form form)
     {
         var mb = new MessageBoxTester(hWnd);
         Assert.AreEqual("Old", mb.Text);
         mb.ClickOk();
     }
 
-    public void newhandler(string name, IntPtr hWnd, Form form)
+    public static void newhandler(string name, IntPtr hWnd, Form form)
     {
         var mb = new MessageBoxTester(hWnd);
         Assert.AreEqual("New", mb.Text);

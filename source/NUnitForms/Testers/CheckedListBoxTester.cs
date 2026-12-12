@@ -43,25 +43,47 @@ namespace NUnit.WinForms.Testers;
 /// </summary>
 public class CheckedListBoxTester : ControlTester<CheckedListBox, CheckedListBoxTester>
 {
+    /// <summary>
+    /// Initializes a tester that locates a checked list box on the current form.
+    /// </summary>
     public CheckedListBoxTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a tester for a named checked list box on the specified form.
+    /// </summary>
+    /// <param name="name">The name of the checked list box.</param>
+    /// <param name="form">The form containing the checked list box.</param>
     public CheckedListBoxTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a tester for a named checked list box on a form identified by name.
+    /// </summary>
+    /// <param name="name">The name of the checked list box.</param>
+    /// <param name="formName">The name of the form containing the checked list box.</param>
     public CheckedListBoxTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a tester for a named checked list box on the current form.
+    /// </summary>
+    /// <param name="name">The name of the checked list box.</param>
     public CheckedListBoxTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a tester for a checked list box at the specified index in another tester's context.
+    /// </summary>
+    /// <param name="tester">The tester providing the form and checked list box name.</param>
+    /// <param name="index">The zero-based index of the checked list box.</param>
     public CheckedListBoxTester(CheckedListBoxTester tester, int index)
         : base((ControlTester<CheckedListBox, CheckedListBoxTester>)tester, index)
     {
@@ -93,6 +115,7 @@ public class CheckedListBoxTester : ControlTester<CheckedListBox, CheckedListBox
     /// <param name="items"></param>
     public void CheckItems(string[] items)
     {
+        ThrowHelper.ThrowIfNull(items);
         foreach (string item in items)
         {
             CheckItem(item);
@@ -124,6 +147,7 @@ public class CheckedListBoxTester : ControlTester<CheckedListBox, CheckedListBox
     ///<param name="matchList">The list of items to check.</param>
     public void CheckSelectedItems(ArrayList matchList)
     {
+        ThrowHelper.ThrowIfNull(matchList);
         foreach (object item in CheckedItems)
         {
             FormsAssert.IsTrue(matchList.Contains(item));
@@ -136,7 +160,7 @@ public class CheckedListBoxTester : ControlTester<CheckedListBox, CheckedListBox
 
         if (index == -1)
         {
-            ThrowHelper.ThrowIndexOutOfRangeException($"{item} not in list");
+            ThrowHelper.ThrowArgumentException($"{item} not in list", nameof(item));
         }
 
         return index;

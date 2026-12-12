@@ -58,24 +58,28 @@ public class ToolbarTest : NUnitFormTest
     [Test]
     public void ClickToolbarButton()
     {
-        ToolBarButtonTester button = toolbarTest.GetButton("Open");
-        button.Click();
+        ToolBarButtonTester? button = toolbarTest.GetButton("Open");
+        Assert.That(button, Is.Not.Null);
+        button?.Click();
         Assert.AreEqual("Open", labelToolbarSelection.Text);
 
         button = toolbarTest.GetButton("Previous");
-        button.Click();
+        Assert.That(button, Is.Not.Null);
+        button?.Click();
         Assert.AreEqual("Previous", labelToolbarSelection.Text);
     }
 
     [Test]
     public void DropDownButtonTest()
     {
-        ToolBarButtonTester button = toolbarTest.GetButton("Color");
-        button.ClickDropDownMenuItem("Red");
+        ToolBarButtonTester? button = toolbarTest.GetButton("Color");
+        Assert.That(button, Is.Not.Null);
+        button?.ClickDropDownMenuItem("Red");
         Assert.AreEqual("Red", labelToolbarSelection.Text);
 
         button = toolbarTest.GetButton("Color");
-        button.ClickDropDownMenuItem("Violet");
+        Assert.That(button, Is.Not.Null);
+        button?.ClickDropDownMenuItem("Violet");
         Assert.AreEqual("Violet", labelToolbarSelection.Text);
     }
 

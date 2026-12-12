@@ -68,6 +68,9 @@ public class SaveFileDialogTester : FileDialogTester
         SetFileName(file);
     }
 
+    /// <summary>
+    /// Clicks the save button in the dialog.
+    /// </summary>
     public void SaveFile()
     {
         ClickOpenSaveButton();

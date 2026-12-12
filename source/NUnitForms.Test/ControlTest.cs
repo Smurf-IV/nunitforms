@@ -63,7 +63,7 @@ public class ControlTest : NUnitFormTest
     /// <param name="testerType">The <see cref="Type"/> to test.</param>
     private static bool HasIntIndexer(Type testerType)
     {
-        PropertyInfo propIndexer = testerType.GetProperty("Item", testerType);
+        PropertyInfo? propIndexer = testerType.GetProperty("Item", testerType);
         if (propIndexer != null)
         {
             ParameterInfo[] indexParams = propIndexer.GetIndexParameters();

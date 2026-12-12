@@ -1,8 +1,8 @@
 /*----------------------------------------------------------------------------------------
 
-    A-Soft Ingenieurbüro
+    A-Soft Ingenieurbï¿½ro
 
-    Copyright © 1994 - 2007. All Rights reserved.
+    Copyright ï¿½ 1994 - 2007. All Rights reserved.
     Modernisation 2026-2026 Smurf.IV
 
     Related Copyrights :
@@ -29,6 +29,7 @@
 ----------------------------------------------------------------------------------------*/
 
 using System.Drawing.Imaging;
+using NUnit.WinForms.Util;
 
 namespace NUnit.WinForms.ScreenCapture;
 
@@ -200,6 +201,7 @@ public class ImageFormatHandler
     /// <returns>The image format enum type</returns>
     public static ImageFormatTypes GetImageFormat(ImageFormat type)
     {
+        ThrowHelper.ThrowIfNull(type);
         if (type.Guid == ImageFormat.Bmp.Guid)
         {
             return ImageFormatTypes.imgBMP;
@@ -325,7 +327,7 @@ public class ImageFormatHandler
     /// <returns>The extension string.</returns>
     public virtual string GetDefaultFilenameExtension(ImageFormatTypes type)
     {
-        var ext = "";
+        var ext = string.Empty;
         ImageCodecInfo? info = GetCodecInfo(type);
 
         if (info != null)

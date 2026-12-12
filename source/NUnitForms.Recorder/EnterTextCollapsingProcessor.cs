@@ -31,14 +31,24 @@
 
 #endregion
 
+using NUnit.WinForms.Util;
+
 namespace NUnitForms.Recorder;
 
+/// <summary>
+/// Combines consecutive text-entry actions for the same control.
+/// </summary>
 public class EnterTextCollapsingProcessor : CollapsingProcessor
 {
     private readonly string Enter = "Enter";
 
+    /// <summary>
+    /// Determines whether two actions can be combined as a single text-entry action.
+    /// </summary>
     public override bool CanCollapse(EventAction action1, EventAction action2)
     {
+        ThrowHelper.ThrowIfNull(action1);
+        ThrowHelper.ThrowIfNull(action2);
         return
             action1.Control == action2.Control &&
             action1.MethodName == action2.MethodName &&

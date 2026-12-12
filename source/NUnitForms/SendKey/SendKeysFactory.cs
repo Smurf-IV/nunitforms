@@ -36,17 +36,30 @@ using NUnit.WinForms.Win32Interop;
 
 namespace NUnit.WinForms.SendKey;
 
+/// <summary>
+/// Creates keyboard input senders using the configured parser and input implementation.
+/// </summary>
 public class SendKeysFactory : ISendKeysFactory
 {
     private readonly ISendKeysParserFactory _parserFactory;
     private readonly ISendKeyboardInput _keyboardInput;
 
+    /// <summary>
+    /// Initializes a factory with the parser and keyboard input dependencies.
+    /// </summary>
+    /// <param name="parserFactory">Creates parsers for SendKeys-formatted sequences.</param>
+    /// <param name="keyboardInput">Sends key events to a window.</param>
     public SendKeysFactory(ISendKeysParserFactory parserFactory, ISendKeyboardInput keyboardInput)
     {
         _parserFactory = parserFactory;
         _keyboardInput = keyboardInput;
     }
 
+    /// <summary>
+    /// Creates a keyboard input sender for the specified window.
+    /// </summary>
+    /// <param name="window">The handle of the window that will receive input.</param>
+    /// <returns>A sender bound to <paramref name="window"/>.</returns>
     public ISendKeys Create(IntPtr window)
     {
         return new AlternateSendKeys(_keyboardInput, _parserFactory, window);

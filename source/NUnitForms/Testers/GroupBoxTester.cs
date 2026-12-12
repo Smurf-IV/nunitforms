@@ -36,27 +36,45 @@ using System.Windows.Forms;
 
 namespace NUnit.WinForms.Testers;
 
+/// <summary>
+/// Provides test operations for a Windows Forms group box.
+/// </summary>
 public class GroupBoxTester : ControlTester<GroupBox, GroupBoxTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="GroupBoxTester"/> class.
+    /// </summary>
     public GroupBoxTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="GroupBoxTester"/> class.
+    /// </summary>
     public GroupBoxTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="GroupBoxTester"/> class.
+    /// </summary>
     public GroupBoxTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="GroupBoxTester"/> class.
+    /// </summary>
     public GroupBoxTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="GroupBoxTester"/> class.
+    /// </summary>
     public GroupBoxTester(GroupBoxTester tester, int index)
         : base(tester, index)
     {

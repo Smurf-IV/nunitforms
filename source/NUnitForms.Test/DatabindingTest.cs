@@ -38,7 +38,6 @@ using NUnit.WinForms.Test.TestForms;
 using NUnit.Framework;
 using NUnit.WinForms;
 using NUnit.WinForms.Testers;
-using NUnit.WinForms.Testers;
 using CheckBoxTester = NUnit.WinForms.Testers.CheckBoxTester;
 using TextBoxTester = NUnit.WinForms.Testers.TextBoxTester;
 
@@ -48,28 +47,28 @@ namespace NUnit.WinForms.Test;
 [TestFixture]
 public class DatabindingTest : NUnitFormTest
 {
-    public void falsehandler(string name, IntPtr hWnd, Form form)
+    public static void falsehandler(string name, IntPtr hWnd, Form form)
     {
         var mb = new MessageBoxTester(hWnd);
         Assert.AreEqual("False", mb.Text);
         mb.ClickOk();
     }
 
-    public void truehandler(string name, IntPtr hWnd, Form form)
+    public static void truehandler(string name, IntPtr hWnd, Form form)
     {
         var mb = new MessageBoxTester(hWnd);
         Assert.AreEqual("True", mb.Text);
         mb.ClickOk();
     }
 
-    public void oldhandler(string name, IntPtr hWnd, Form form)
+    public static void oldhandler(string name, IntPtr hWnd, Form form)
     {
         var mb = new MessageBoxTester(hWnd);
         Assert.AreEqual("Old", mb.Text);
         mb.ClickOk();
     }
 
-    public void newhandler(string name, IntPtr hWnd, Form form)
+    public static void newhandler(string name, IntPtr hWnd, Form form)
     {
         var mb = new MessageBoxTester(hWnd);
         Assert.AreEqual("New", mb.Text);

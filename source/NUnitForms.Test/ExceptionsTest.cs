@@ -83,4 +83,51 @@ public class ExceptionsTest
         var ex = new NoSuchControlException("Control not found");
         Assert.AreEqual("Control not found", ex.Message);
     }
+
+    [Test]
+    public void StandardExceptionConstructorsAreAvailableAndPreserveInnerException()
+    {
+        AssertStandardConstructors(
+            new AmbiguousNameException(),
+            message => new AmbiguousNameException(message),
+            (message, innerException) => new AmbiguousNameException(message, innerException));
+        AssertStandardConstructors(
+            new ControlNotEnabledException(),
+            message => new ControlNotEnabledException(message),
+            (message, innerException) => new ControlNotEnabledException(message, innerException));
+        AssertStandardConstructors(
+            new ControlNotVisibleException(),
+            message => new ControlNotVisibleException(message),
+            (message, innerException) => new ControlNotVisibleException(message, innerException));
+        AssertStandardConstructors(
+            new FormsTestAssertionException(),
+            message => new FormsTestAssertionException(message),
+            (message, innerException) => new FormsTestAssertionException(message, innerException));
+        AssertStandardConstructors(
+            new KeyboardSequenceException(),
+            message => new KeyboardSequenceException(message),
+            (message, innerException) => new KeyboardSequenceException(message, innerException));
+        AssertStandardConstructors(
+            new NoSuchControlException(),
+            message => new NoSuchControlException(message),
+            (message, innerException) => new NoSuchControlException(message, innerException));
+    }
+
+    private static void AssertStandardConstructors<TException>(
+        TException defaultException,
+        Func<string, TException> messageConstructor,
+        Func<string, Exception, TException> messageAndInnerExceptionConstructor)
+        where TException : Exception
+    {
+        Assert.IsNotNull(defaultException);
+
+        const string message = "Outer error";
+        var exceptionWithMessage = messageConstructor(message);
+        Assert.AreEqual(message, exceptionWithMessage.Message);
+
+        var innerException = new InvalidOperationException("Inner error");
+        var exceptionWithInnerException = messageAndInnerExceptionConstructor(message, innerException);
+        Assert.AreEqual(message, exceptionWithInnerException.Message);
+        Assert.AreSame(innerException, exceptionWithInnerException.InnerException);
+    }
 }

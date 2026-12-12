@@ -35,6 +35,7 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
 
+
 namespace NUnit.WinForms.Test.TestForms;
 
 /// <summary>
@@ -70,10 +71,7 @@ public class TextBoxTestForm : Form
     {
         if (disposing)
         {
-            if (components != null)
-            {
-                components.Dispose();
-            }
+            components?.Dispose();
         }
         base.Dispose(disposing);
     }
@@ -103,7 +101,7 @@ public class TextBoxTestForm : Form
         anotherTextBox.Location = new Point(136, 184);
         anotherTextBox.Name = "anotherTextBox";
         anotherTextBox.TabIndex = 1;
-        anotherTextBox.Text = "";
+        anotherTextBox.Text = string.Empty;
         // 
         // TextBoxTestForm
         // 

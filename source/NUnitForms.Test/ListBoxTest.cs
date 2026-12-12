@@ -33,6 +33,7 @@
 
 using System;
 using System.Collections.Specialized;
+using System.Linq;
 using System.Windows.Forms;
 using NUnit.WinForms.Test.TestForms;
 using NUnit.Framework;
@@ -59,12 +60,10 @@ public class ListBoxTest : NUnitFormTest
         var myListBox = new ListBoxTester("myListBox");
 
         string[] alternateColors = ["Red", "Yellow", "Blue", "Violet"];
-        var alternates = new StringCollection();
-        alternates.AddRange(alternateColors);
 
         myListBox.ClearSelected();
 
-        foreach (string color in alternates)
+        foreach (string color in alternateColors)
         {
             myListBox.SetSelected(color, true);
         }
@@ -73,7 +72,9 @@ public class ListBoxTest : NUnitFormTest
 
         foreach (object selectedItem in myListBox.Properties.SelectedItems)
         {
-            Assert.IsTrue(alternates.Contains(Convert.ToString(selectedItem)));
+            Assert.IsTrue(alternateColors.Contains(
+                selectedItem.ToString(),
+                StringComparer.OrdinalIgnoreCase));
         }
     }
 

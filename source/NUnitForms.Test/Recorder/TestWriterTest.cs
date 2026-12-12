@@ -51,7 +51,7 @@ public class TestWriterTest : NUnitFormTest
         var form = new ButtonTestForm();
         form.Show();
         var writer = new TestWriter(form);
-        Assert.AreEqual("", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
 
         var button = new ButtonTester("myButton", form);
         button.Click();

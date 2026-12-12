@@ -36,27 +36,45 @@ using System.Windows.Forms;
 
 namespace NUnit.WinForms.Testers;
 
+/// <summary>
+/// Provides test operations for a Windows Forms tool strip drop-down item.
+/// </summary>
 public class ToolStripDropDownItemTester : ToolStripItemTester<ToolStripDropDownItem, ToolStripDropDownItemTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripDropDownItemTester"/> class.
+    /// </summary>
     public ToolStripDropDownItemTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripDropDownItemTester"/> class.
+    /// </summary>
     public ToolStripDropDownItemTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripDropDownItemTester"/> class.
+    /// </summary>
     public ToolStripDropDownItemTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripDropDownItemTester"/> class.
+    /// </summary>
     public ToolStripDropDownItemTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripDropDownItemTester"/> class.
+    /// </summary>
     public ToolStripDropDownItemTester(ToolStripDropDownItemTester tester, int index)
         : base(tester, index)
     {

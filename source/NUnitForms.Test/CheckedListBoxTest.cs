@@ -69,7 +69,7 @@ public class CheckedListBoxTest : NUnitFormTest
     public void CheckItem()
     {
         checkedListForm.Show();
-        var ex = Assert.Throws<IndexOutOfRangeException>(() => checkedListBox.CheckItem("Ultra-Violet"));
+        var ex = Assert.Throws<ArgumentException>(() => checkedListBox.CheckItem("Ultra-Violet"));
         Assert.That(ex.Message, Does.Contain("Ultra-Violet not in list"));
     }
 

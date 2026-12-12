@@ -38,27 +38,52 @@ using System.Windows.Forms;
 namespace NUnit.WinForms.Testers;
 
 
+/// <summary>
+/// Provides test operations for a Windows Forms button.
+/// </summary>
 public class ButtonTester : ControlTester<Button, ButtonTester>
 {
+    /// <summary>
+    /// Initializes a tester that locates a button on the current form.
+    /// </summary>
     public ButtonTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a tester for a named button on the specified form.
+    /// </summary>
+    /// <param name="name">The name of the button.</param>
+    /// <param name="form">The form containing the button.</param>
     public ButtonTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a tester for a named button on a form identified by name.
+    /// </summary>
+    /// <param name="name">The name of the button.</param>
+    /// <param name="formName">The name of the form containing the button.</param>
     public ButtonTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a tester for a named button on the current form.
+    /// </summary>
+    /// <param name="name">The name of the button.</param>
     public ButtonTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a tester for a button at the specified index in another tester's context.
+    /// </summary>
+    /// <param name="tester">The tester providing the form and button name.</param>
+    /// <param name="index">The zero-based index of the button.</param>
     public ButtonTester(ButtonTester tester, int index)
         : base(tester, index)
     {

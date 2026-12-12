@@ -145,6 +145,9 @@ public partial class AppForm : Form
         }
     }
 
+    /// <summary>
+    /// Updates the displayed test text when the recorded test changes.
+    /// </summary>
     public void UpdateTests(object? sender, EventArgs args)
     {
         if (writer == null)
@@ -203,9 +206,7 @@ public partial class AppForm : Form
     }
 
     private void New_Click(object sender, EventArgs e)
-    {
-        textBox.Text = "";
-    }
+        => textBox.Text = string.Empty;
 
     private void button1_Click(object? sender, EventArgs e)
     {

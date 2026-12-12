@@ -67,6 +67,9 @@ public class MessageBoxTester : Tester<MessageBox, MessageBoxTester>
     // ReSharper disable InconsistentNaming
     public enum Command
     {
+        /// <summary>
+        /// Represents an unknown message box command.
+        /// </summary>
         Unknown = 0,
         /// <summary>
         /// Represents an OK button on a <see cref="MessageBox"/>.

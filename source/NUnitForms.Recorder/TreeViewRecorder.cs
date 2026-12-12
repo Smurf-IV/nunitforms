@@ -35,24 +35,38 @@ using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
 using NUnit.WinForms.Testers;
+using NUnit.WinForms.Util;
 
 namespace NUnitForms.Recorder;
 
+/// <summary>
+/// Records node selection changes from Windows Forms tree views.
+/// </summary>
 public class TreeViewRecorder : ControlRecorder
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="TreeViewRecorder"/> class.
+    /// </summary>
     public TreeViewRecorder(Listener listener) : base(listener)
     {
     }
 
+    /// <inheritdoc />
     public override Type RecorderType => typeof (TreeView);
 
+    /// <inheritdoc />
     public override Type TesterType => typeof (TreeViewTester);
 
+    /// <summary>
+    /// Records the path of the selected tree node.
+    /// </summary>
     public void AfterSelect(object sender, TreeViewEventArgs e)
     {
-        TreeNode node = e.Node;
+        ThrowHelper.ThrowIfNull(sender);
+        ThrowHelper.ThrowIfNull(e);
+        TreeNode? node = e.Node;
         var list = new List<object>();
-        while (node.Parent != null)
+        while (node?.Parent != null)
         {
             list.Add(node.Parent.Nodes.IndexOf(node));
             node = node.Parent;

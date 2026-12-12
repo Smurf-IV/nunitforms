@@ -36,27 +36,45 @@ using System.Windows.Forms;
 
 namespace NUnit.WinForms.Testers;
 
+/// <summary>
+/// Provides test operations for a Windows Forms date and time picker.
+/// </summary>
 public class DateTimePickerTester : ControlTester<DateTimePicker, DateTimePickerTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="DateTimePickerTester"/> class.
+    /// </summary>
     public DateTimePickerTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="DateTimePickerTester"/> class.
+    /// </summary>
     public DateTimePickerTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="DateTimePickerTester"/> class.
+    /// </summary>
     public DateTimePickerTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="DateTimePickerTester"/> class.
+    /// </summary>
     public DateTimePickerTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="DateTimePickerTester"/> class.
+    /// </summary>
     public DateTimePickerTester(DateTimePickerTester tester, int index)
         : base(tester, index)
     {

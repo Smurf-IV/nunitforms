@@ -41,6 +41,8 @@ using System.Windows.Forms;
 using NUnit.Framework;
 using NUnit.WinForms.Exceptions;
 using NUnit.WinForms.Testers;
+using NUnit.WinForms.Util;
+
 
 namespace NUnit.WinForms.Test;
 
@@ -54,9 +56,12 @@ public class ObsoleteCompatibilityTest : NUnitFormTest
         var method = typeof(FileDialogTester).GetMethod("FindFileDialog",
             BindingFlags.Static | BindingFlags.NonPublic, null, Type.EmptyTypes, null);
 
-        Assert.That(method, Is.Not.Null);
-        Assert.That(method!.IsFamily, Is.True);
-        Assert.That(method.ReturnType, Is.EqualTo(typeof(IntPtr)));
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(method, Is.Not.Null);
+            Assert.That(method!.IsFamily, Is.True);
+            Assert.That(method.ReturnType, Is.EqualTo(typeof(IntPtr)));
+        }
     }
 
     [Test]
@@ -64,19 +69,26 @@ public class ObsoleteCompatibilityTest : NUnitFormTest
     {
         using var tester = new ModalFormTester();
         using var form = new Form();
-        int calls = 0;
+        var calls = 0;
         ModalFormHandler next = (_, _, _) => calls++;
 
-#pragma warning disable CS0618
+#pragma warning disable CS0612, CS0618
         tester.ExpectModal("Legacy", () => tester.FormHandler = next);
-#pragma warning restore CS0618
+#pragma warning restore CS0612, CS0618
         InvokeModal(tester, "Legacy", form);
 
-        Assert.That(tester.FormHandler, Is.EqualTo(next));
-        Assert.That(tester.Verify().AllModalsShown, Is.False);
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(tester.FormHandler, Is.EqualTo(next));
+            Assert.That(tester.Verify().AllModalsShown, Is.False);
+        }
+
         InvokeModal(tester, "Modern", form);
-        Assert.That(calls, Is.EqualTo(1));
-        Assert.That(tester.Verify().AllModalsShown, Is.True);
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(calls, Is.EqualTo(1));
+            Assert.That(tester.Verify().AllModalsShown, Is.True);
+        }
     }
 
     [Test]
@@ -84,16 +96,19 @@ public class ObsoleteCompatibilityTest : NUnitFormTest
     {
         using var tester = new ModalFormTester();
         using var form = new Form();
-#pragma warning disable CS0618
+#pragma warning disable CS0612, CS0618
         tester.ExpectModal("Legacy", () => { });
-#pragma warning restore CS0618
+#pragma warning restore CS0612, CS0618
         InvokeModal(tester, "Legacy", form);
         tester.FormHandler = null;
         InvokeModal(tester, "Unexpected", form);
 
         var result = tester.Verify();
-        Assert.That(result.AllModalsShown, Is.True);
-        Assert.That(result.UnexpectedModals, Does.Contain("Unexpected"));
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(result.AllModalsShown, Is.True);
+            Assert.That(result.UnexpectedModals, Does.Contain("Unexpected"));
+        }
     }
 
     [Test]
@@ -101,15 +116,18 @@ public class ObsoleteCompatibilityTest : NUnitFormTest
     {
         using var tester = new ModalFormTester();
         using var form = new Form { Name = "FormName", Text = "FormCaption" };
-        bool called = false;
-#pragma warning disable CS0618
+        var called = false;
+#pragma warning disable CS0612, CS0618
         tester.ExpectModal(form.Text, () => called = true);
-#pragma warning restore CS0618
+#pragma warning restore CS0612, CS0618
 
         InvokeModal(tester, form.Name, form);
 
-        Assert.That(called, Is.True);
-        Assert.That(tester.Verify().AllModalsShown, Is.True);
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(called, Is.True);
+            Assert.That(tester.Verify().AllModalsShown, Is.True);
+        }
     }
 
     [Test]
@@ -118,15 +136,18 @@ public class ObsoleteCompatibilityTest : NUnitFormTest
         using var tester = new ModalFormTester();
         using var form = new Form { Name = "FormName", Text = "FormCaption" };
         string? matched = null;
-#pragma warning disable CS0618
+#pragma warning disable CS0612, CS0618
         tester.ExpectModal(form.Name, () => matched = "name");
         tester.ExpectModal(form.Text, () => matched = "caption", expected: false);
-#pragma warning restore CS0618
+#pragma warning restore CS0612, CS0618
 
         InvokeModal(tester, form.Name, form);
 
-        Assert.That(matched, Is.EqualTo("name"));
-        Assert.That(tester.Verify().AllModalsShown, Is.True);
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(matched, Is.EqualTo("name"));
+            Assert.That(tester.Verify().AllModalsShown, Is.True);
+        }
     }
 
     [Test]
@@ -134,10 +155,10 @@ public class ObsoleteCompatibilityTest : NUnitFormTest
     {
         using var control = new Control();
         _ = control.Handle;
-        bool invoked = false;
-#pragma warning disable CS0618
+        var invoked = false;
+#pragma warning disable CS0612, CS0618
         ExpectModal("NotShown", () => { }, expected: false);
-#pragma warning restore CS0618
+#pragma warning restore CS0612, CS0618
         control.BeginInvoke((Action)(() => invoked = true));
 
         Verify();
@@ -148,7 +169,7 @@ public class ObsoleteCompatibilityTest : NUnitFormTest
     [Test]
     public void LegacyMessageBoxTesterFindsTheNamedDialog()
     {
-        string title = $"NUnitFormsMessage_{Guid.NewGuid():N}";
+        var title = $"NUnitFormsMessage_{Guid.NewGuid():N}";
         string? actualTitle = null;
         string? actualText = null;
         Exception? lookupException = null;
@@ -156,9 +177,9 @@ public class ObsoleteCompatibilityTest : NUnitFormTest
         {
             try
             {
-#pragma warning disable CS0618
+#pragma warning disable CS0612, CS0618
                 var tester = new MessageBoxTester(title);
-#pragma warning restore CS0618
+#pragma warning restore CS0612, CS0618
                 actualTitle = tester.Title;
                 actualText = tester.Text;
                 tester.ClickOk();
@@ -170,10 +191,13 @@ public class ObsoleteCompatibilityTest : NUnitFormTest
             }
         };
 
-        Assert.That(MessageBox.Show("Message", title), Is.EqualTo(DialogResult.OK));
-        Assert.That(lookupException, Is.Null);
-        Assert.That(actualTitle, Is.EqualTo(title));
-        Assert.That(actualText, Is.EqualTo("Message"));
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(MessageBox.Show("Message", title), Is.EqualTo(DialogResult.OK));
+            Assert.That(lookupException, Is.Null);
+            Assert.That(actualTitle, Is.EqualTo(title));
+            Assert.That(actualText, Is.EqualTo("Message"));
+        }
     }
 
     public static IEnumerable<TestCaseData> FileDialogTesterTypes()
@@ -186,7 +210,7 @@ public class ObsoleteCompatibilityTest : NUnitFormTest
     [Test]
     public void StringConstructorFindsDialogWithConfiguredTitle()
     {
-        string title = $"NUnitFormsConfigured_{Guid.NewGuid():N}";
+        var title = $"NUnitFormsConfigured_{Guid.NewGuid():N}";
         Exception? lookupException = null;
         ModalFormHandler = (_, handle, _) =>
         {
@@ -203,8 +227,11 @@ public class ObsoleteCompatibilityTest : NUnitFormTest
             }
         };
 
-        Assert.That(ShowOpenDialog(title), Is.EqualTo(DialogResult.Cancel));
-        Assert.That(lookupException, Is.Null);
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(ShowOpenDialog(title), Is.EqualTo(DialogResult.Cancel));
+            Assert.That(lookupException, Is.Null);
+        }
     }
 
     [Test]
@@ -223,9 +250,10 @@ public class ObsoleteCompatibilityTest : NUnitFormTest
     [TestCaseSource(nameof(FileDialogTesterTypes))]
     public void StringConstructorFindsDialogByTitle(Type testerType)
     {
-        string title = $"NUnitFormsDialog_{Guid.NewGuid():N}";
+        ThrowHelper.ThrowIfNull(testerType);
+        var title = $"NUnitFormsDialog_{Guid.NewGuid():N}";
         Exception? lookupException = null;
-        bool titleWasSet = false;
+        var titleWasSet = false;
         ModalFormHandler = (_, handle, _) =>
         {
             titleWasSet = SetWindowText(handle, title);
@@ -242,9 +270,12 @@ public class ObsoleteCompatibilityTest : NUnitFormTest
             }
         };
 
-        Assert.That(ShowOpenDialog(title), Is.EqualTo(DialogResult.Cancel));
-        Assert.That(titleWasSet, Is.True);
-        Assert.That(lookupException, Is.Null, testerType.Name);
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(ShowOpenDialog(title), Is.EqualTo(DialogResult.Cancel));
+            Assert.That(titleWasSet, Is.True);
+            Assert.That(lookupException, Is.Null, testerType.Name);
+        }
     }
 
     [Test]
@@ -255,7 +286,9 @@ public class ObsoleteCompatibilityTest : NUnitFormTest
         {
             try
             {
+#pragma warning disable CS0618 // This test verifies that title-based lookup does not select a different dialog.
                 new OpenFileDialogTester($"Missing_{Guid.NewGuid():N}").ClickCancel();
+#pragma warning restore CS0618
             }
             catch (Exception exception)
             {
@@ -265,16 +298,19 @@ public class ObsoleteCompatibilityTest : NUnitFormTest
             new OpenFileDialogTester(handle).ClickCancel();
         };
 
-        Assert.That(ShowOpenDialog(FileDialogTester.InitialFileDialogName), Is.EqualTo(DialogResult.Cancel));
-        Assert.That(lookupException, Is.TypeOf<ControlNotVisibleException>());
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(ShowOpenDialog(FileDialogTester.InitialFileDialogName), Is.EqualTo(DialogResult.Cancel));
+            Assert.That(lookupException, Is.TypeOf<ControlNotVisibleException>());
+        }
     }
 
     [Test]
     public void HandleConstructorTargetsDialogWithCustomTitle()
     {
-        string title = $"NUnitFormsHandle_{Guid.NewGuid():N}";
+        var title = $"NUnitFormsHandle_{Guid.NewGuid():N}";
         Exception? lookupException = null;
-        bool titleWasSet = false;
+        var titleWasSet = false;
         ModalFormHandler = (_, handle, _) =>
         {
             titleWasSet = SetWindowText(handle, title);
@@ -289,9 +325,12 @@ public class ObsoleteCompatibilityTest : NUnitFormTest
             }
         };
 
-        Assert.That(ShowOpenDialog(title), Is.EqualTo(DialogResult.Cancel));
-        Assert.That(titleWasSet, Is.True);
-        Assert.That(lookupException, Is.Null);
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(ShowOpenDialog(title), Is.EqualTo(DialogResult.Cancel));
+            Assert.That(titleWasSet, Is.True);
+            Assert.That(lookupException, Is.Null);
+        }
     }
 
     [Test]
@@ -311,8 +350,11 @@ public class ObsoleteCompatibilityTest : NUnitFormTest
             }
         };
 
-        Assert.That(ShowOpenDialog(FileDialogTester.InitialFileDialogName), Is.EqualTo(DialogResult.Cancel));
-        Assert.That(lookupException, Is.Null);
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(ShowOpenDialog(FileDialogTester.InitialFileDialogName), Is.EqualTo(DialogResult.Cancel));
+            Assert.That(lookupException, Is.Null);
+        }
     }
 
     [Test]
@@ -320,9 +362,9 @@ public class ObsoleteCompatibilityTest : NUnitFormTest
     {
         using var firstForm = CreateModalForm("LegacyFirst");
         using var secondForm = CreateModalForm("LegacySecond");
-        int handlerCalls = 0;
+        var handlerCalls = 0;
 
-#pragma warning disable CS0618
+#pragma warning disable CS0612, CS0618
         ExpectModal(firstForm.Name, () =>
         {
             handlerCalls++;
@@ -333,13 +375,16 @@ public class ObsoleteCompatibilityTest : NUnitFormTest
             handlerCalls++;
             secondForm.Close();
         });
-#pragma warning restore CS0618
+#pragma warning restore CS0612, CS0618
 
         firstForm.ShowDialog();
         secondForm.ShowDialog();
 
-        Assert.That(handlerCalls, Is.EqualTo(2));
-        Assert.DoesNotThrow(Verify);
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(handlerCalls, Is.EqualTo(2));
+            Assert.DoesNotThrow(Verify);
+        }
     }
 
     [Test]
@@ -347,8 +392,8 @@ public class ObsoleteCompatibilityTest : NUnitFormTest
     {
         using var firstForm = CreateModalForm("ModernFirst");
         using var secondForm = CreateModalForm("ModernSecond");
-        int firstHandlerCalls = 0;
-        int secondHandlerCalls = 0;
+        var firstHandlerCalls = 0;
+        var secondHandlerCalls = 0;
 
         ModalFormHandler = (_, _, _) =>
         {
@@ -364,9 +409,12 @@ public class ObsoleteCompatibilityTest : NUnitFormTest
         firstForm.ShowDialog();
         secondForm.ShowDialog();
 
-        Assert.That(firstHandlerCalls, Is.EqualTo(1));
-        Assert.That(secondHandlerCalls, Is.EqualTo(1));
-        Assert.DoesNotThrow(Verify);
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(firstHandlerCalls, Is.EqualTo(1));
+            Assert.That(secondHandlerCalls, Is.EqualTo(1));
+            Assert.DoesNotThrow(Verify);
+        }
     }
 
     [Test]
@@ -374,16 +422,16 @@ public class ObsoleteCompatibilityTest : NUnitFormTest
     {
         string title = FileDialogTester.InitialFileDialogName;
 
-#pragma warning disable CS0618
+#pragma warning disable CS0612, CS0618
         ExpectFileDialog(() => new OpenFileDialogTester(title).ClickCancel(), expected: false);
-#pragma warning restore CS0618
+#pragma warning restore CS0612, CS0618
 
         Assert.That(ShowOpenDialog(title), Is.EqualTo(DialogResult.Cancel));
-        FormsTestAssertionException exception = Assert.Throws<FormsTestAssertionException>(Verify)!;
+        var exception = Assert.Throws<FormsTestAssertionException>(Verify)!;
         Assert.That(exception.Message, Does.Contain("Expected Modal Form did not show"));
     }
 
-    private DialogResult ShowOpenDialog(string title)
+    private static DialogResult ShowOpenDialog(string title)
     {
         using var dialog = new OpenFileDialog { Title = title, AutoUpgradeEnabled = false };
         return dialog.ShowDialog();

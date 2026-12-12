@@ -37,13 +37,21 @@ using NUnit.WinForms.Testers;
 
 namespace NUnitForms.Recorder;
 
+/// <summary>
+/// Records selection events from Windows Forms radio buttons.
+/// </summary>
 public class RadioButtonRecorder : ButtonRecorder
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="RadioButtonRecorder"/> class.
+    /// </summary>
     public RadioButtonRecorder(Listener listener) : base(listener)
     {
     }
 
+    /// <inheritdoc />
     public override Type RecorderType => typeof (RadioButton);
 
+    /// <inheritdoc />
     public override Type TesterType => typeof (RadioButtonTester);
 }

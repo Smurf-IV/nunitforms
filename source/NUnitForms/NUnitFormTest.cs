@@ -117,7 +117,7 @@ public class NUnitFormTest
     /// mouse input to test them properly.  In most other cases there is a better way to test
     /// the form's logic.
     /// </summary>
-    public MouseController? Mouse => mouse;
+    public MouseController Mouse => mouse!;
 
     /// <summary>
     /// Returns a reference to the current KeyboardController for doing Keyboard tests.  I recommend
@@ -125,7 +125,7 @@ public class NUnitFormTest
     /// keyboard input to test them properly.  In most other cases there is a better way to test
     /// for the form's logic.
     /// </summary>
-    public KeyboardController? Keyboard => keyboard;
+    public KeyboardController Keyboard => keyboard!;
 
     /// <summary>
     /// Records a single shot modal form handler. The handler receives as arguments the title of the window,

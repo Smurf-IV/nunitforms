@@ -39,27 +39,45 @@ using NUnit.WinForms.Testers;
 
 namespace NUnit.WinForms.Testers;
 
+/// <summary>
+/// Provides test operations for a legacy Windows Forms data grid.
+/// </summary>
 public class DataGridTester : ControlTester<DataGrid, DataGridTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="DataGridTester"/> class.
+    /// </summary>
     public DataGridTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="DataGridTester"/> class.
+    /// </summary>
     public DataGridTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="DataGridTester"/> class.
+    /// </summary>
     public DataGridTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="DataGridTester"/> class.
+    /// </summary>
     public DataGridTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="DataGridTester"/> class.
+    /// </summary>
     public DataGridTester(DataGridTester tester, int index)
         : base(tester, index)
     {

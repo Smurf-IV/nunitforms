@@ -53,25 +53,47 @@ namespace NUnit.WinForms.Testers;
 /// </remarks>
 public class ComboBoxTester : ControlTester<ComboBox, ComboBoxTester>
 {
+    /// <summary>
+    /// Initializes a tester that locates a combo box on the current form.
+    /// </summary>
     public ComboBoxTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a tester for a named combo box on the specified form.
+    /// </summary>
+    /// <param name="name">The name of the combo box.</param>
+    /// <param name="form">The form containing the combo box.</param>
     public ComboBoxTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a tester for a named combo box on a form identified by name.
+    /// </summary>
+    /// <param name="name">The name of the combo box.</param>
+    /// <param name="formName">The name of the form containing the combo box.</param>
     public ComboBoxTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a tester for a named combo box on the current form.
+    /// </summary>
+    /// <param name="name">The name of the combo box.</param>
     public ComboBoxTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a tester for a combo box at the specified index in another tester's context.
+    /// </summary>
+    /// <param name="tester">The tester providing the form and combo box name.</param>
+    /// <param name="index">The zero-based index of the combo box.</param>
     public ComboBoxTester(ComboBoxTester tester, int index)
         : base((ControlTester<ComboBox, ComboBoxTester>)tester, index)
     {
@@ -148,11 +170,20 @@ public class ComboBoxTester : ControlTester<ComboBox, ComboBoxTester>
         IntPtr handle = comboBox.Handle;
 
         // 1. EXTRACT THE WINFORMS EVENT LIST
-        PropertyInfo eventsProp = typeof(Component).GetProperty("Events", BindingFlags.NonPublic | BindingFlags.Instance);
-        var eventHandlerList = (EventHandlerList)eventsProp.GetValue(comboBox);
+        PropertyInfo? eventsProp = typeof(Component).GetProperty("Events", BindingFlags.NonPublic | BindingFlags.Instance);
+        if (eventsProp is null)
+        {
+            ThrowHelper.ThrowFormsTestAssertionException("Could not find the WinForms component event list.");
+        }
+
+        EventHandlerList? eventHandlerList = eventsProp.GetValue(comboBox) as EventHandlerList;
+        if (eventHandlerList is null)
+        {
+            ThrowHelper.ThrowFormsTestAssertionException("Could not access the WinForms component event list.");
+        }
 
         // 2. LOCATE THE TEXTUPDATE TRACKING KEY
-        FieldInfo textUpdateField = typeof(ComboBox).GetField("s_textUpdateEvent", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public)
+        FieldInfo? textUpdateField = typeof(ComboBox).GetField("s_textUpdateEvent", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public)
                                     ?? typeof(ComboBox).GetField("EventTextUpdate", BindingFlags.Static | BindingFlags.NonPublic);
 
         object? textUpdateKey = textUpdateField?.GetValue(null);
@@ -170,7 +201,7 @@ public class ComboBoxTester : ControlTester<ComboBox, ComboBoxTester>
             // 3. EXECUTE THE NATIVE EVENT SEQUENCE (Fires SelectedIndexChanged exactly when needed)
             Win32.SendMessage(handle, CB_SETCURSEL, (IntPtr)index, IntPtr.Zero);
 
-            var wParam = (IntPtr)(((int)handle & 0xFFFF) | (CBN_SELCHANGE << 16));
+            var wParam = (IntPtr)(((int)(handle.ToInt64() & 0xFFFF) | (CBN_SELCHANGE << 16)));
             Win32.SendMessage(comboBox.Parent.Handle, WM_COMMAND, wParam, handle);
 
             // 4. SETTLE THE LAYOUT OVERAGES IMMEDIATELY BEFORE RESTORING

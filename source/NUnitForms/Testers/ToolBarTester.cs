@@ -42,25 +42,40 @@ namespace NUnit.WinForms.Testers;
 /// </summary>
 public partial class ToolBarTester : ControlTester<ToolBar, ToolBarTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolBarTester"/> class.
+    /// </summary>
     public ToolBarTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolBarTester"/> class.
+    /// </summary>
     public ToolBarTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolBarTester"/> class.
+    /// </summary>
     public ToolBarTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolBarTester"/> class.
+    /// </summary>
     public ToolBarTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolBarTester"/> class.
+    /// </summary>
     public ToolBarTester(ToolBarTester tester, int index)
         : base((ControlTester<ToolBar, ToolBarTester>)tester, index)
     {

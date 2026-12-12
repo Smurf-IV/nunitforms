@@ -34,12 +34,19 @@
 using System;
 using System.Windows.Forms;
 using NUnit.WinForms.Testers;
+using NUnit.WinForms.Util;
 
 
 namespace NUnitForms.Recorder;
 
+/// <summary>
+/// Records item selection changes from Windows Forms list boxes.
+/// </summary>
 public class ListBoxRecorder : ControlRecorder
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ListBoxRecorder"/> class.
+    /// </summary>
     public ListBoxRecorder(Listener listener)
         : base(listener)
     {
@@ -51,8 +58,12 @@ public class ListBoxRecorder : ControlRecorder
     /// <inheritdoc />
     public override Type TesterType => typeof(ListBoxTester);
 
+    /// <summary>
+    /// Records the selected item or items when the selection changes.
+    /// </summary>
     public void SelectedIndexChanged(object sender, EventArgs e)
     {
+        ThrowHelper.ThrowIfNull(sender);
         var list = (ListBox)sender;
         if (list.SelectionMode == SelectionMode.One)
         {

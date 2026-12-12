@@ -105,7 +105,7 @@ public class Definition
     public Type TesterType { get; }
 
     ///<summary>
-    /// 
+    /// Returns C# code that declares and initializes a tester for this definition's control.
     ///</summary>
     ///<returns>C# code to initialize the defined variable.</returns>
     public override string ToString()

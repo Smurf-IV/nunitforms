@@ -34,7 +34,13 @@
 
 namespace NUnit.WinForms.SendKey;
 
+/// <summary>
+/// Parses a SendKeys-formatted sequence into its constituent groups.
+/// </summary>
 public interface ISendKeysParser
 {
+    /// <summary>
+    /// Gets the parsed groups in the order they appear in the sequence.
+    /// </summary>
     ISendKeysParserGroup[] Groups { get; }
 }

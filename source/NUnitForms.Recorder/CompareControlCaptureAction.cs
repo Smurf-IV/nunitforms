@@ -58,7 +58,5 @@ public class CompareControlCaptureAction : Action
 
     /// <inheritdoc />
     public override string ToString()
-    {
-        return $"CompareCapture({"Please replace with a reference of your form"},{$"@\"{name}\""});";
-    }
+        => $"CompareCapture({"Please replace with a reference of your form"},{$"@\"{name}\""});";
 }

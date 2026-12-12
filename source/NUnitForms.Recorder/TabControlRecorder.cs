@@ -34,21 +34,34 @@
 using System;
 using System.Windows.Forms;
 using NUnit.WinForms.Testers;
+using NUnit.WinForms.Util;
 
 namespace NUnitForms.Recorder;
 
+/// <summary>
+/// Records selected tab changes from Windows Forms tab controls.
+/// </summary>
 public class TabControlRecorder : ControlRecorder
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="TabControlRecorder"/> class.
+    /// </summary>
     public TabControlRecorder(Listener listener) : base(listener)
     {
     }
 
+    /// <inheritdoc />
     public override Type RecorderType => typeof (TabControl);
 
+    /// <inheritdoc />
     public override Type TesterType => typeof (TabControlTester);
 
+    /// <summary>
+    /// Records the index of the newly selected tab.
+    /// </summary>
     public void SelectedIndexChanged(object sender, EventArgs args)
     {
+        ThrowHelper.ThrowIfNull(sender);
         Listener.FireEvent(TesterType, sender, new EventAction("SelectTab", ((TabControl) sender).SelectedIndex));
     }
 }

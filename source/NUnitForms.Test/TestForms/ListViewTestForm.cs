@@ -34,6 +34,7 @@
 using System.ComponentModel;
 using System.Windows.Forms;
 
+
 namespace NUnit.WinForms.Test.TestForms;
 
 public class ListViewTestForm : Form
@@ -50,10 +51,7 @@ public class ListViewTestForm : Form
     {
         if (disposing)
         {
-            if (components != null)
-            {
-                components.Dispose();
-            }
+            components?.Dispose();
         }
         base.Dispose(disposing);
     }

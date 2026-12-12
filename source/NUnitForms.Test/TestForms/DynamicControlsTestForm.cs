@@ -74,15 +74,12 @@ public class DynamicControlsTestForm : Form
     {
         if (disposing)
         {
-            if (components != null)
-            {
-                components.Dispose();
-            }
+            components?.Dispose();
         }
         base.Dispose(disposing);
     }
 
-    private void addButton_Click(object sender, EventArgs e)
+    private void addButton_Click(object? sender, EventArgs e)
     {
         var b = new Button();
         b.Text = "0";
@@ -93,13 +90,18 @@ public class DynamicControlsTestForm : Form
         i++;
     }
 
-    private void b_Click(object sender, EventArgs e)
+    private void b_Click(object? sender, EventArgs e)
     {
-        int i = int.Parse(((Button)sender).Text) + 1;
-        ((Button)sender).Text = i.ToString();
+        if (sender is not Button button)
+        {
+            return;
+        }
+
+        int i = int.Parse(button.Text) + 1;
+        button.Text = i.ToString();
     }
 
-    private void btnAddDuplicate_Click(object sender, EventArgs e)
+    private void btnAddDuplicate_Click(object? sender, EventArgs e)
     {
         var b = new Button();
         b.Text = "0";

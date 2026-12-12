@@ -38,8 +38,14 @@ using NUnit.WinForms.Testers;
 
 namespace NUnitForms.Recorder;
 
+/// <summary>
+/// Records check and uncheck events from Windows Forms check boxes.
+/// </summary>
 public class CheckBoxRecorder : ControlRecorder
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="CheckBoxRecorder"/> class.
+    /// </summary>
     public CheckBoxRecorder(Listener listener)
         : base(listener)
     {
@@ -51,6 +57,9 @@ public class CheckBoxRecorder : ControlRecorder
     /// <inheritdoc />
     public override Type TesterType => typeof(CheckBoxTester);
 
+    /// <summary>
+    /// Records whether the check box was checked or unchecked.
+    /// </summary>
     public void Click(object sender, EventArgs args)
     {
         if (sender is not CheckBox checkBox)

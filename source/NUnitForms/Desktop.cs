@@ -36,6 +36,7 @@ using System.Runtime.CompilerServices;
 using NUnit.WinForms.Util;
 
 [assembly: InternalsVisibleTo("NUnit.WinForms.Test")]
+[assembly: InternalsVisibleTo("NUnitForms.Recorder")]
 
 namespace NUnit.WinForms;
 

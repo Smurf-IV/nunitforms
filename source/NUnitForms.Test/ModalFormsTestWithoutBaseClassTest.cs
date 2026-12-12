@@ -36,8 +36,6 @@ using System.Windows.Forms;
 
 using NUnit.WinForms.Test.TestForms;
 using NUnit.Framework;
-using NUnit.WinForms;
-using NUnit.WinForms.Testers;
 using NUnit.WinForms.Testers;
 
 
@@ -49,7 +47,7 @@ public class ModalFormsTestWithoutBaseClassTest
     //this is a working test by itself, but it is not on hidden desktop without base class.
     //so i called this method from another test that uses the desktop
     //[Test]
-    public void ModalFormExample()
+    public static void ModalFormExample()
     {
         using var tester = new ModalFormTester();
         tester.FormHandler = ModalFormHandler;
@@ -64,14 +62,14 @@ public class ModalFormsTestWithoutBaseClassTest
         //}
     }
 
-    public void ModalFormHandler(string name, IntPtr hWnd, Form form)
+    public static void ModalFormHandler(string name, IntPtr hWnd, Form form)
     {
         var btnClose = new ButtonTester("btnClose", "Form-0");
         btnClose.Click();
     }
 
     //[Test]
-    public void CompleteExampleWithoutBaseClass() //still not promising to clean up EVERYTHING
+    public static void CompleteExampleWithoutBaseClass() //still not promising to clean up EVERYTHING
     {
         using var desktop = new Desktop();
         using var formTester = new FormTester("Form");

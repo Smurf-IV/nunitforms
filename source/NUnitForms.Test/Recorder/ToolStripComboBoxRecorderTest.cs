@@ -47,7 +47,7 @@ public class ToolStripComboBoxRecorderTest : NUnitFormTest
         using var form = new TestForms.ToolStripComboBoxTestForm();
         form.Show();
         var writer = new TestWriter(form);
-        Assert.AreEqual("", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
 
         var comboBox = new ToolStripComboBoxTester("toolStripComboBox1", form);
         //doing 2 of these tests the collapsing processor.
@@ -74,7 +74,7 @@ public void Test()
         form.Show();
         var writer = new TestWriter(form);
 
-        Assert.AreEqual("", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
 
         var comboBox = new ToolStripComboBoxTester("toolStripComboBox1", form);
         //doing 2 of these tests the collapsing processor.
@@ -104,7 +104,7 @@ public void Test()
         using var form = new TestForms.ToolStripComboBoxTestForm();
         form.Show();
         var writer = new TestWriter(form);
-        Assert.AreEqual("", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
 
         var comboBox = new ToolStripComboBoxTester("toolStripComboBox1", form);
         //doing 2 of these tests the collapsing processor.

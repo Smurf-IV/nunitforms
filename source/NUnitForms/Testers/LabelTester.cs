@@ -36,28 +36,45 @@ using System.Windows.Forms;
 #pragma warning disable IDE0130
 namespace NUnit.WinForms.Testers;
 
-
+/// <summary>
+/// Provides test operations for a Windows Forms label.
+/// </summary>
 public class LabelTester : ControlTester<Label, LabelTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="LabelTester"/> class.
+    /// </summary>
     public LabelTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="LabelTester"/> class.
+    /// </summary>
     public LabelTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="LabelTester"/> class.
+    /// </summary>
     public LabelTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="LabelTester"/> class.
+    /// </summary>
     public LabelTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="LabelTester"/> class.
+    /// </summary>
     public LabelTester(LabelTester tester, int index)
         : base(tester, index)
     {

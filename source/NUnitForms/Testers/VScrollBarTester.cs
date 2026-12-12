@@ -36,27 +36,45 @@ using System.Windows.Forms;
 
 namespace NUnit.WinForms.Testers;
 
+/// <summary>
+/// Provides test operations for a Windows Forms vertical scroll bar.
+/// </summary>
 public class VScrollBarTester : ControlTester<VScrollBar, VScrollBarTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="VScrollBarTester"/> class.
+    /// </summary>
     public VScrollBarTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="VScrollBarTester"/> class.
+    /// </summary>
     public VScrollBarTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="VScrollBarTester"/> class.
+    /// </summary>
     public VScrollBarTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="VScrollBarTester"/> class.
+    /// </summary>
     public VScrollBarTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="VScrollBarTester"/> class.
+    /// </summary>
     public VScrollBarTester(VScrollBarTester tester, int index)
         : base(tester, index)
     {

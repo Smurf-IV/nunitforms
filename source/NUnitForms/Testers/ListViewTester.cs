@@ -34,6 +34,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
+using NUnit.WinForms.Util;
 
 namespace NUnit.WinForms.Testers;
 
@@ -45,25 +46,40 @@ namespace NUnit.WinForms.Testers;
 /// and for clearing those selections.</remarks>
 public class ListViewTester : ControlTester<ListView, ListViewTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ListViewTester"/> class.
+    /// </summary>
     public ListViewTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ListViewTester"/> class.
+    /// </summary>
     public ListViewTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ListViewTester"/> class.
+    /// </summary>
     public ListViewTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ListViewTester"/> class.
+    /// </summary>
     public ListViewTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ListViewTester"/> class.
+    /// </summary>
     public ListViewTester(ListViewTester tester, int index)
         : base((ControlTester<ListView, ListViewTester>)tester, index)
     {
@@ -120,6 +136,7 @@ public class ListViewTester : ControlTester<ListView, ListViewTester>
     /// <param name="items"></param>
     public void SelectItems(string[] items)
     {
+        ThrowHelper.ThrowIfNull(items);
         foreach (string item in items)
         {
             Select(item);

@@ -36,27 +36,45 @@ using System.Windows.Forms;
 
 namespace NUnit.WinForms.Testers;
 
+/// <summary>
+/// Provides test operations for a Windows Forms property grid.
+/// </summary>
 public class PropertyGridTester : ControlTester<PropertyGrid, PropertyGridTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="PropertyGridTester"/> class.
+    /// </summary>
     public PropertyGridTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="PropertyGridTester"/> class.
+    /// </summary>
     public PropertyGridTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="PropertyGridTester"/> class.
+    /// </summary>
     public PropertyGridTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="PropertyGridTester"/> class.
+    /// </summary>
     public PropertyGridTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="PropertyGridTester"/> class.
+    /// </summary>
     public PropertyGridTester(PropertyGridTester tester, int index)
         : base(tester, index)
     {

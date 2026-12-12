@@ -37,6 +37,7 @@ using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
 
+
 namespace NUnit.WinForms.Test.TestForms;
 
 /// <summary>
@@ -74,10 +75,7 @@ public class ListBoxTestForm : Form
     {
         if (disposing)
         {
-            if (components != null)
-            {
-                components.Dispose();
-            }
+            components?.Dispose();
         }
         base.Dispose(disposing);
     }
@@ -88,10 +86,15 @@ public class ListBoxTestForm : Form
         myLabel.Text = i.ToString();
     }
 
-    private void selectedValueChanged(object sender, EventArgs e)
+    private void selectedValueChanged(object? sender, EventArgs e)
     {
+        if (sender is not ListBox listBox)
+        {
+            return;
+        }
+
         var sb = new StringBuilder();
-        foreach (object selectedItem in ((ListBox) sender).SelectedItems)
+        foreach (object selectedItem in listBox.SelectedItems)
         {
             sb.Append(selectedItem);
         }

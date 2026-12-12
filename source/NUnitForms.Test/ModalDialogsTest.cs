@@ -42,7 +42,7 @@ namespace NUnit.WinForms.Test;
 [TestFixture]
 public class ModalDialogsTest : NUnitFormTest
 {
-    public void MessageBoxOkHandler(string name, IntPtr hWnd)
+    public static void MessageBoxOkHandler(string name, IntPtr hWnd)
     {
         var messageBox = new MessageBoxTester(hWnd);
         Assert.AreEqual("test string", messageBox.Text);
@@ -50,7 +50,7 @@ public class ModalDialogsTest : NUnitFormTest
         messageBox.ClickOk();
     }
 
-    public void MessageBoxCancelHandler(string name, IntPtr hWnd)
+    public static void MessageBoxCancelHandler(string name, IntPtr hWnd)
     {
         var messageBox = new MessageBoxTester(hWnd);
         Assert.AreEqual("test string", messageBox.Text);
@@ -58,7 +58,7 @@ public class ModalDialogsTest : NUnitFormTest
         messageBox.ClickCancel();
     }
 
-    public void SimpleOKHandler(string name, IntPtr hWnd)
+    public static void SimpleOKHandler(string name, IntPtr hWnd)
     {
         var messageBox = new MessageBoxTester(hWnd);
         Assert.AreEqual("Just An OK Button", messageBox.Text);
@@ -66,7 +66,7 @@ public class ModalDialogsTest : NUnitFormTest
         messageBox.SendCommand(MessageBoxTester.Command.OK);
     }
 
-    public void OKAndCancelHandler(string name, IntPtr hWnd)
+    public static void OKAndCancelHandler(string name, IntPtr hWnd)
     {
         var messageBox = new MessageBoxTester(hWnd);
         messageBox.SendCommand(MessageBoxTester.Command.Cancel);
@@ -77,7 +77,9 @@ public class ModalDialogsTest : NUnitFormTest
     {
         var ex = Assert.Throws<ControlNotVisibleException>(() =>
         {
+#pragma warning disable CS0618 // This test covers the legacy title-based lookup's missing-dialog behavior.
             string text = new MessageBoxTester("NotFound").Text;
+#pragma warning restore CS0618
         });
         Assert.That(ex.Message, Does.Contain("Message Box not visible"));
     }

@@ -1,8 +1,8 @@
 /*----------------------------------------------------------------------------------------
 
-    A-Soft Ingenieurbüro
+    A-Soft Ingenieurbï¿½ro
 
-    Copyright © 1994 - 2007. All Rights reserved.
+    Copyright ï¿½ 1994 - 2007. All Rights reserved.
     Modernisation 2026-2026 Smurf.IV
 
     Related Copyrights :
@@ -164,6 +164,7 @@ public class ScreenCapture
     /// </returns>        
     public Bitmap? Capture(Form form, string screenShotPath)
     {
+        ThrowHelper.ThrowIfNull(form);
         if (!Directory.Exists(Path.GetDirectoryName(screenShotPath)))
         {
             Directory.CreateDirectory(Path.GetDirectoryName(screenShotPath));
@@ -205,6 +206,7 @@ public class ScreenCapture
     /// <returns>The image which has been captured.</returns>
     public virtual Bitmap? Capture(Form window, string filename, ImageFormatHandler.ImageFormatTypes format)
     {
+        ThrowHelper.ThrowIfNull(window);
         window.Focus();
         return Capture(window, filename, format, false);
     }
@@ -269,6 +271,7 @@ public class ScreenCapture
     /// <returns>The image which has been captured.</returns>
     public virtual Bitmap? CaptureControl(Control window)
     {
+        ThrowHelper.ThrowIfNull(window);
         Rectangle rc = window.RectangleToScreen(window.DisplayRectangle);
         window.Update();
         return Capture(window, rc);
@@ -283,6 +286,7 @@ public class ScreenCapture
     /// <returns>The image which has been captured.</returns>
     public virtual Bitmap? Capture(Form window, bool onlyClient)
     {
+        ThrowHelper.ThrowIfNull(window);
         if (!onlyClient)
         {
             return Capture(window);
@@ -299,6 +303,7 @@ public class ScreenCapture
     /// <returns>The image which has been captured.</returns>
     public virtual Bitmap? Capture(Form window)
     {
+        ThrowHelper.ThrowIfNull(window);
         var rc = new Rectangle(window.Location, window.Size);
         return Capture(window, rc);
     }
@@ -351,7 +356,7 @@ public class ScreenCapture
     internal virtual Bitmap? Capture(IntPtr handle)
     {
         //	Move the window to capture to the top of the Z order.
-        NativeMethods.BringWindowToTop(handle);
+        Win32.BringWindowToTop(handle);
 
         CaptureHandleDelegateHandler dlg = CaptureHandle;
 

@@ -44,25 +44,40 @@ namespace NUnit.WinForms.Testers;
 /// and for clearing those selections.</remarks>
 public class ListBoxTester : ControlTester<ListBox, ListBoxTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ListBoxTester"/> class.
+    /// </summary>
     public ListBoxTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ListBoxTester"/> class.
+    /// </summary>
     public ListBoxTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ListBoxTester"/> class.
+    /// </summary>
     public ListBoxTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ListBoxTester"/> class.
+    /// </summary>
     public ListBoxTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ListBoxTester"/> class.
+    /// </summary>
     public ListBoxTester(ListBoxTester tester, int index)
         : base((ControlTester<ListBox, ListBoxTester>)tester, index)
     {

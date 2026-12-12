@@ -64,7 +64,7 @@ public class ToolbarTestForm : Form
         ClientSize = new System.Drawing.Size(352, 272);
     }
 
-    private void MenuItem_Click(object sender, EventArgs e)
+    private void MenuItem_Click(object? sender, EventArgs e)
     {
         if (sender is ToolStripMenuItem m && Controls.Find("labelToolbarSelection", true)[0] is Label label)
         {
@@ -72,7 +72,7 @@ public class ToolbarTestForm : Form
         }
     }
 
-    private void ToolStripTest_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
+    private void ToolStripTest_ItemClicked(object? sender, ToolStripItemClickedEventArgs e)
     {
         if (Controls.Find("labelToolbarSelection", true)[0] is Label label)
         {

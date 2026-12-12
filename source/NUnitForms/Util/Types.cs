@@ -48,6 +48,7 @@ public static class Types
     ///</summary>
     public static bool HasPublicProperties(Type type)
     {
+        ThrowHelper.ThrowIfNull(type);
         PropertyInfo? info =
             type.GetProperty("Properties",
                 BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly);
@@ -61,6 +62,7 @@ public static class Types
     ///<returns></returns>
     public static ICollection<string> GetEventNames(Type type)
     {
+        ThrowHelper.ThrowIfNull(type);
         return [.. type.GetEvents().Select(info => info.Name)];
     }
 }

@@ -52,7 +52,9 @@ namespace NUnit.WinForms;
 /// focus on a specific control before sending the keys.  It also initializes
 /// the Keyboard controller for use by blocking user input.
 /// </remarks>
-public class KeyboardController : IDisposable
+// Cleanup restores interactive desktop state and is not safe to run on the finalizer thread.
+#pragma warning disable CA2216 // This type owns no unmanaged handles that require finalization.
+public sealed class KeyboardController : IDisposable
 {
     private readonly ISendKeysFactory sendKeysFactory;
     private ISendKeys sendKeys;
@@ -76,6 +78,11 @@ public class KeyboardController : IDisposable
         UseOn(controlTester);
     }
 
+    /// <summary>
+    /// Creates a keyboard controller for the specified control.
+    /// </summary>
+    /// <param name="controlTester">The control to receive keyboard input.</param>
+    /// <param name="useNew">A legacy compatibility parameter; it does not change controller behavior.</param>
     public KeyboardController(ControlTester controlTester, bool useNew)
         : this(new SendKeysFactory(new SendKeysParserFactory(), new SendKeyboardInput()))
     {
@@ -125,7 +132,7 @@ public class KeyboardController : IDisposable
     /// <param name="control">The ControlTester to use the keyboard on.</param>
     public void UseOn(ReflectionTester? control)
     {
-        ThrowHelper.ThrowIfNull(control,nameof(control));
+        ThrowHelper.ThrowIfNull(control);
 
         var c = control.TheObject as Control;
         FormsAssert.IsTrue(c != null, "Keyboard control requires tester of Control");
@@ -248,8 +255,11 @@ public class KeyboardController : IDisposable
     /// Use the Key class (in Key.cs) to find these constants.
     /// </remarks>
     /// <param name="key">The key to release.</param>
+#pragma warning disable CA1822 // Preserve the public instance API for keyboard controllers.
     public void Release(string key)
     {
         Application.DoEvents();
     }
+#pragma warning restore CA1822
 }
+#pragma warning restore CA2216

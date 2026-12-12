@@ -44,7 +44,7 @@ namespace NUnit.WinForms.Test;
 [TestFixture]
 public class MultipleFormsTest : NUnitFormTest
 {
-    private void ShowForm(Form f)
+    private static void ShowForm(Form f)
     {
         f.Show();
     }
