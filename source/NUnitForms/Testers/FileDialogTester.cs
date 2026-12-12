@@ -250,7 +250,7 @@ public class FileDialogTester
     {
         if (title == null)
         {
-            throw new ArgumentNullException(nameof(title));
+            ThrowHelper.ThrowArgumentNullException(nameof(title));
         }
 
         _title = title;

@@ -64,12 +64,12 @@ public class FormFactory
     /// <returns>An instance of the form</returns>
     public Form New(Type type)
     {
-        if (!typeof (Form).IsAssignableFrom(type))
+        if (!typeof(Form).IsAssignableFrom(type))
         {
             throw new Exception($"Your type is not a form!  -->{type}");
         }
 
-        return (Form) NewType(type);
+        return (Form)NewType(type);
     }
 
     private object NewObject(Type type)
@@ -77,10 +77,10 @@ public class FormFactory
         ConstructorInfo[] constructors = type.GetConstructors(BindingFlags.DeclaredOnly | BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
 
         ConstructorInfo constructor = constructors[0];
-            
-        foreach(ConstructorInfo ctor in constructors)
+
+        foreach (ConstructorInfo ctor in constructors)
         {
-            if(ctor.GetParameters().Length < constructor.GetParameters().Length)
+            if (ctor.GetParameters().Length < constructor.GetParameters().Length)
             {
                 constructor = ctor;
             }
@@ -95,7 +95,7 @@ public class FormFactory
             arguments[i] = NewType(parameters[i].ParameterType);
         }
 
-        return constructor.Invoke(parameters);
+        return constructor.Invoke(arguments);
     }
 
     private object NewInterface(Type type)

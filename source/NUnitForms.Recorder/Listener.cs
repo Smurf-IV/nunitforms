@@ -117,12 +117,12 @@ public class Listener
             }
         }
 
-        //#if NETFRAMEWORK  // https://github.com/dotnet/designs/blob/main/accepted/2020/net5/net5.md#preprocessor-symbols
+#if NETFRAMEWORK  // https://github.com/dotnet/designs/blob/main/accepted/2020/net5/net5.md#preprocessor-symbols
         if (!string.IsNullOrEmpty(control.Name))
         {
             AddPropertyAssertListeners(control);
         }
-        //#endif
+#endif
         control.ControlAdded += ControlAdded;
 
 

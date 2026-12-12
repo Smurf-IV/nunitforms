@@ -32,9 +32,10 @@
 #endregion
 
 using System;
-using NUnit.WinForms.Test.TestForms;
+
 using NUnit.Framework;
 using NUnit.WinForms.Exceptions;
+using NUnit.WinForms.Test.TestForms;
 using NUnit.WinForms.Testers;
 
 

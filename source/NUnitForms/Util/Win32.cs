@@ -663,6 +663,24 @@ internal
     [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
 #if NET7_0_OR_GREATER
     [LibraryImport(User32)]
+    internal static partial IntPtr WindowFromPoint(NativePoint point);
+#else
+    [DllImport(User32)]
+    internal static extern IntPtr WindowFromPoint(NativePoint point);
+#endif
+
+    [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+#if NET7_0_OR_GREATER
+    [LibraryImport(User32)]
+    internal static partial IntPtr GetAncestor(IntPtr hWnd, uint gaFlags);
+#else
+    [DllImport(User32)]
+    internal static extern IntPtr GetAncestor(IntPtr hWnd, uint gaFlags);
+#endif
+
+    [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+#if NET7_0_OR_GREATER
+    [LibraryImport(User32)]
     internal static partial uint GetWindowThreadProcessId(IntPtr hWnd, out uint lpdwProcessId);
 #else
     [DllImport(User32)]

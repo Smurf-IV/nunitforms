@@ -31,9 +31,12 @@
 
 #endregion
 
-using NUnit.WinForms.Test.TestForms;
+using System.Windows.Forms;
+
 using NUnit.Framework;
+using NUnit.WinForms.Test.TestForms;
 using NUnit.WinForms.Testers;
+
 using NUnitForms.Recorder;
 
 namespace NUnit.WinForms.Test.Recorder;
@@ -64,5 +67,21 @@ public void Test()
 
 }",
             writer.Test);
+    }
+
+    [Test]
+    public void UnnamedToolStripButtonDoesNotCrashOrGenerateAnUnusableTester()
+    {
+        using var form = new Form { Name = "form" };
+        var toolStrip = new ToolStrip { Name = "toolStrip" };
+        var button = new ToolStripButton("Run") { Name = string.Empty };
+        toolStrip.Items.Add(button);
+        form.Controls.Add(toolStrip);
+        form.Show();
+
+        var writer = new TestWriter(form);
+
+        Assert.DoesNotThrow(button.PerformClick);
+        Assert.That(writer.Test, Is.Empty);
     }
 }

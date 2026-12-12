@@ -148,7 +148,7 @@ internal static class ThrowHelper
     /// <returns>Never returns; the return type exists only for use in expressions.</returns>
     [DoesNotReturn]
     [MethodImpl(MethodImplOptions.NoInlining)]
-    public static T ThrowArgumentNullException<T>(string? paramName, string? message)
+    public static T ThrowArgumentNullException<T>(string? paramName, string? message = null)
         => throw new ArgumentNullException(paramName, message);
     #endregion
 
@@ -496,8 +496,13 @@ internal static class ThrowHelper
     /// <param name="message">The error message.</param>
     [DoesNotReturn]
     [MethodImpl(MethodImplOptions.NoInlining)]
-    public static void ThrowWin32Exception(string? message)
+    public static void ThrowWin32Exception(string message)
         => throw new Win32Exception(message);
+
+    [DoesNotReturn]
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    public static void ThrowWin32Exception(int errorCode, string message)
+        => throw new Win32Exception(errorCode, message);
 
     /// <summary>
     /// Throws <see cref="Win32Exception"/> for expression forms.
@@ -575,4 +580,5 @@ internal static class ThrowHelper
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static T KeyNotFoundException<T>(string? s)
         => throw new KeyNotFoundException(s);
+
 }

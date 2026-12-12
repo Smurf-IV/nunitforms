@@ -26,6 +26,9 @@
 		<GenerateBindingRedirectsOutputType>true</GenerateBindingRedirectsOutputType>
 		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 
+		<!-- Touch injection targets one desktop, so test target frameworks must not run concurrently. -->
+		<TestTfmsInParallel>false</TestTfmsInParallel>
+
 		<!-- Force consistent architecture for multi-targeting -->
 		<PlatformTarget>AnyCPU</PlatformTarget>
 		<Prefer32Bit>false</Prefer32Bit>
@@ -46,36 +49,33 @@
 		<Copyright>NUnitForms.Test Copyright ©  2003-2007, Luke T. Maxon : Then 2026-2026 © Smurf-IV</Copyright>
 	</PropertyGroup>
 
-	<ItemGroup Condition="!$(TargetFramework.StartsWith('net6.0'))">
-		<!-- Use the newer SDK for all that are not .NET 6.0 -->
-		<PackageReference Include="FakeItEasy" Version="9.0.1" />
-		<!--<PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.9.0" />
-		<PackageReference Include="NUnit3TestAdapter" Version="6.2.0">
-			<TreatAsUsed>true</TreatAsUsed>
-		</PackageReference>-->
-	</ItemGroup>
+	<PropertyGroup Condition="$(TargetFramework.StartsWith('net6.0'))">
+		<SuppressTfmSupportBuildErrors>true</SuppressTfmSupportBuildErrors>
+	</PropertyGroup>
 
 	<ItemGroup Condition="$(TargetFramework.StartsWith('net6.0'))">
 		<!-- Fallback to the supported version for .NET 6.0 -->
 		<PackageReference Include="FakeItEasy" Version="8.3.0" />
-		<!--<PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.10.0"/>
-		<PackageReference Include="NUnit3TestAdapter" Version="5.2.0">
-			<TreatAsUsed>true</TreatAsUsed>
-		</PackageReference>-->
+		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+		<PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
+	</ItemGroup>
+	<ItemGroup Condition="!$(TargetFramework.StartsWith('net6.0'))">
+		<!-- Use the newer SDK for all that are not .NET 6.0 -->
+		<PackageReference Include="FakeItEasy" Version="9.0.1" />
+		<!-- Provides the missing testhost.exe / testhost.dll platforms -->
+		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+		<!-- Resolves the "does not reference any .NET NuGet adapter" error -->
+		<PackageReference Include="NUnit3TestAdapter" Version="6.4.0" />
 	</ItemGroup>
 	<ItemGroup>
-		<!-- Provides the missing testhost.exe / testhost.dll platforms -->
-		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
 
 		<!-- The primary unit testing framework -->
 		<PackageReference Include="NUnit" Version="4.6.1" />
 
-		<!-- Resolves the "does not reference any .NET NuGet adapter" error -->
-		<PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="coverlet.collector" Version="10.0.1">
+		<PackageReference Include="coverlet.collector" Version="10.1.1">
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
@@ -83,11 +83,11 @@
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
-		<PackageReference Include="NUnit.Analyzers" Version="4.14.0">
+		<PackageReference Include="NUnit.Analyzers" Version="4.15.0">
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
-		<PackageReference Include="System.Resources.Extensions" Version="10.0.11" />
+		<PackageReference Include="System.Resources.Extensions" Version="11.0.0" />
 	</ItemGroup>
 
 	<ItemGroup>
