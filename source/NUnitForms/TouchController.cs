@@ -77,7 +77,8 @@ public sealed class TouchController : IDisposable
                 _diagnosticForm.Deactivate += TargetFormDeactivated;
             }
         }
-        EnsureTargetReady(activateForm: false);
+        EnsureTargetReady(activateForm: true);
+        FocusTarget();
     }
 
     /// <summary>Attempts to initialize Windows touch injection, returning the Win32 error on failure.</summary>
@@ -121,8 +122,7 @@ public sealed class TouchController : IDisposable
     }
 
     /// <summary>Injects a single touch down followed by an up.</summary>
-    /// <remarks>Updates the contact periodically during the delay so Windows does not cancel the press.</remarks>
-    public void Tap(Point controlPoint, int delayMilliseconds = 100)
+    public void Tap(Point controlPoint, int delayMilliseconds = 0)
     {
         if (delayMilliseconds < 0)
         {
@@ -133,16 +133,13 @@ public sealed class TouchController : IDisposable
         {
             LogDiagnostic($"Tap start localPoint=({controlPoint.X},{controlPoint.Y}) delayMs={delayMilliseconds}; {DescribeTargetState()}");
         }
-        int id = DownCore(controlPoint, pumpMessages: false);
+        int id = DownCore(controlPoint, pumpMessages: true);
         var watch = System.Diagnostics.Stopwatch.StartNew();
-        while (watch.ElapsedMilliseconds < delayMilliseconds)
+        if (delayMilliseconds > 0)
         {
-            int remaining = delayMilliseconds - (int)watch.ElapsedMilliseconds;
-            Thread.Sleep(Math.Min(10, Math.Max(1, remaining)));
-            MoveCore(id, controlPoint, pumpMessages: false);
+            Thread.Sleep(delayMilliseconds);
         }
-        UpCore(id, pumpMessages: false);
-        Pump(10);
+        UpCore(id, pumpMessages: true);
         if (s_diagnosticsEnabled)
         {
             LogDiagnostic($"Tap complete pointerId={id} elapsedMs={watch.ElapsedMilliseconds}; {DescribeTargetState()}");
@@ -263,7 +260,6 @@ public sealed class TouchController : IDisposable
         {
             EnsureTargetReady(activateForm: true, pumpMessages: pumpMessages);
             EnsureTargetWindowUnderPoint(controlPoint);
-            FocusTarget();
             var frame = new List<PointerTouchInfo>(_contacts.Count + 1);
             foreach (Contact contact in _contacts.Values)
             {
@@ -334,7 +330,6 @@ public sealed class TouchController : IDisposable
                 : PointerFlags.Update | PointerFlags.InRange | PointerFlags.InContact;
             frame.Add(CreateInfoAtScreen(contact, contact.ScreenLocation, flags));
         }
-        FocusTarget();
         Inject(frame);
         CommitScreenLocations(frame);
         _contacts.Remove(pointerId);
@@ -620,10 +615,35 @@ public sealed class TouchController : IDisposable
 
     private void FocusTarget()
     {
-        bool focused = _control.Focus();
+        Form? form = _control.FindForm();
+        IntPtr foreground = Win32.GetForegroundWindow();
+        IntPtr foregroundRoot = foreground == IntPtr.Zero ? IntPtr.Zero : Win32.GetAncestor(foreground, 2);
+        bool formIsForeground = form == null || foregroundRoot == form.Handle;
+        if (!formIsForeground)
+        {
+            ThrowHelper.ThrowInvalidOperationException(
+                $"Cannot inject touch because Windows has not activated the target form '{form!.Name}'. " +
+                $"Foreground window is {DescribeWindow(foreground)}; bring the target form to the foreground and retry.");
+        }
+
+        bool focusAccepted = !_control.CanSelect || _control.Focused || _control.Focus();
+        bool focused = _control.Focused;
+        foreground = Win32.GetForegroundWindow();
+        foregroundRoot = foreground == IntPtr.Zero ? IntPtr.Zero : Win32.GetAncestor(foreground, 2);
+        formIsForeground = form == null || foregroundRoot == form.Handle;
         if (s_diagnosticsEnabled)
         {
-            LogDiagnostic($"FocusTarget control={_control.Name} focusAccepted={focused} focused={_control.Focused}; {DescribeTargetState()}");
+            LogDiagnostic($"FocusTarget control={_control.Name} canSelect={_control.CanSelect} focusAccepted={focusAccepted} focused={focused} formIsForeground={formIsForeground}; {DescribeTargetState()}");
+        }
+        if (_control.CanSelect && (!focusAccepted || !focused))
+        {
+            ThrowHelper.ThrowInvalidOperationException($"Could not focus the touch target control '{_control.Name}' before injecting touch input.");
+        }
+        if (!formIsForeground)
+        {
+            ThrowHelper.ThrowInvalidOperationException(
+                $"Windows deactivated the target form '{form!.Name}' before touch injection. " +
+                $"Foreground window is {DescribeWindow(foreground)}; bring the target form to the foreground and retry.");
         }
     }
 
@@ -643,10 +663,16 @@ public sealed class TouchController : IDisposable
         }
 
         PointerTouchInfo[] contacts = frame.ToArray();
+        bool beginsContact = false;
         foreach (PointerTouchInfo contact in contacts)
         {
             var screenPoint = new Point(contact.PointerInfo.PixelLocation.X, contact.PointerInfo.PixelLocation.Y);
             EnsureTargetWindowUnderScreenPoint(screenPoint);
+            beginsContact |= (contact.PointerInfo.PointerFlags & PointerFlags.Down) != 0;
+        }
+        if (beginsContact)
+        {
+            FocusTarget();
         }
 
         if (s_diagnosticsEnabled)

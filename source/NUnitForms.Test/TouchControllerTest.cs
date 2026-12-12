@@ -37,8 +37,99 @@ public class TouchInteropLayoutTest
 
 [TestFixture]
 [Apartment(ApartmentState.STA)]
+public class ControlPointerMessageControllerTest
+{
+    [Test]
+    public void TapSendsTargetedPointerDownAndUpMessagesWithoutDesktopFocus()
+    {
+        using var target = new PointerMessageProbe();
+        var messages = new ControlPointerMessageController(target);
+
+        int pointerId = messages.Tap(new Point(12, 18));
+
+        Assert.That(target.ReceivedMessages, Is.EqualTo(new[] { 0x0246, 0x0247 }));
+        Assert.That(target.PointerIds, Is.All.EqualTo(pointerId));
+        Assert.That(target.Locations, Is.All.EqualTo(new Point(12, 18)));
+        Assert.That(target.Focused, Is.False, "Targeted pointer-message simulation must not depend on desktop focus.");
+    }
+
+    [Test]
+    public void SwipeSendsTargetedPointerUpdateMessages()
+    {
+        using var target = new PointerMessageProbe();
+        var messages = new ControlPointerMessageController(target);
+
+        messages.Swipe(new Point(10, 20), new Point(50, 60), steps: 4);
+
+        Assert.That(target.ReceivedMessages, Is.EqualTo(new[] { 0x0246, 0x0245, 0x0245, 0x0245, 0x0245, 0x0247 }));
+        Assert.That(target.Locations[0], Is.EqualTo(new Point(10, 20)));
+        Assert.That(target.Locations[target.Locations.Count - 2], Is.EqualTo(new Point(50, 60)));
+        Assert.That(target.PointerIds, Is.All.EqualTo(target.PointerIds[0]));
+    }
+
+    [Test]
+    public void PressAndTapSequenceSendsTwoTargetedPointerContacts()
+    {
+        using var target = new PointerMessageProbe();
+        var messages = new ControlPointerMessageController(target);
+
+        int heldPointer = messages.Down(new Point(20, 40));
+        messages.Move(heldPointer, new Point(20, 40));
+        int tappingPointer = messages.Down(new Point(80, 40));
+        messages.Up(tappingPointer);
+        messages.Up(heldPointer);
+
+        Assert.That(target.ReceivedMessages, Is.EqualTo(new[] { 0x0246, 0x0245, 0x0246, 0x0247, 0x0247 }));
+        Assert.That(target.PointerIds[0], Is.EqualTo(target.PointerIds[1]));
+        Assert.That(target.PointerIds[2], Is.Not.EqualTo(target.PointerIds[0]));
+        Assert.That(target.PointerIds[3], Is.EqualTo(target.PointerIds[2]));
+        Assert.That(target.PointerIds[4], Is.EqualTo(target.PointerIds[0]));
+    }
+
+    [Test]
+    public void PinchSendsTwoIndependentPointerTrajectoriesToTheTarget()
+    {
+        using var target = new PointerMessageProbe();
+        var messages = new ControlPointerMessageController(target);
+
+        messages.Pinch(new Point(100, 100), startDistance: 20, endDistance: 40, steps: 2);
+
+        Assert.That(target.ReceivedMessages, Is.EqualTo(new[]
+        {
+            0x0246, 0x0246, 0x0245, 0x0245, 0x0245, 0x0245, 0x0247, 0x0247
+        }));
+        Assert.That(target.PointerIds[0], Is.Not.EqualTo(target.PointerIds[1]));
+        Assert.That(target.PointerIds[0], Is.EqualTo(target.PointerIds[2]));
+        Assert.That(target.PointerIds[1], Is.EqualTo(target.PointerIds[3]));
+    }
+
+    private sealed class PointerMessageProbe : Control
+    {
+        internal System.Collections.Generic.List<int> ReceivedMessages { get; } = new();
+        internal System.Collections.Generic.List<int> PointerIds { get; } = new();
+        internal System.Collections.Generic.List<Point> Locations { get; } = new();
+
+        protected override void WndProc(ref Message message)
+        {
+            if (message.Msg >= 0x0245 && message.Msg <= 0x0247)
+            {
+                ReceivedMessages.Add(message.Msg);
+                PointerIds.Add(unchecked((int)(message.WParam.ToInt64() & 0xFFFF)));
+                int packed = unchecked((int)message.LParam.ToInt64());
+                Locations.Add(new Point(unchecked((short)(packed & 0xFFFF)), unchecked((short)(packed >> 16))));
+                message.Result = IntPtr.Zero;
+                return;
+            }
+            base.WndProc(ref message);
+        }
+    }
+}
+
+[TestFixture]
+[Apartment(ApartmentState.STA)]
 [NonParallelizable]
 [Category("InteractiveDesktop")]
+[Explicit("Requires genuine desktop touch injection with the test form in the foreground. Use ControlPointerMessageController tests for headless message handling.")]
 public class TouchControllerTest
 {
     [Test]
@@ -47,11 +138,14 @@ public class TouchControllerTest
         RequireInteractiveTouch();
         using var button = new TouchResponseButton();
         using var form = CreateTargetForm(button);
+        RequireTargetFormForeground(form);
         using var touch = new TouchController(button);
+        Assert.That(button.Focused, Is.True, "The target button must be focused before Tap is sent.");
         Point target = new(button.Width / 2, button.Height / 2);
 
         for (int expectedClicks = 1; expectedClicks <= 5; expectedClicks++)
         {
+            Assert.That(button.Focused, Is.True, "The target button must be focused before Tap is sent.");
             touch.Tap(target);
             PumpUntil(() => button.ClickCount >= expectedClicks, 1000);
             Assert.That(button.ClickCount, Is.EqualTo(expectedClicks),
@@ -60,6 +154,8 @@ public class TouchControllerTest
 
         Assert.That(button.MouseDownCount, Is.GreaterThan(0), button.ResponseSummary);
         Assert.That(button.MouseUpCount, Is.GreaterThan(0), button.ResponseSummary);
+        Assert.That(button.WasFocusedWhenInputArrived, Is.True,
+            "The touch target must be focused before the injected input reaches it. " + button.ResponseSummary);
     }
 
     [Test]
@@ -68,7 +164,9 @@ public class TouchControllerTest
         RequireInteractiveTouch();
         using var button = new TouchResponseButton(registerTouchMessages: true);
         using var form = CreateTargetForm(button);
+        RequireTargetFormForeground(form);
         using var touch = new TouchController(button);
+        Assert.That(button.Focused, Is.True, "The registered touch target must be focused before Tap is sent.");
 
         touch.Tap(new Point(button.Width / 2, button.Height / 2));
         PumpUntil(() => button.TouchFrameCount > 0 || button.PointerMessageCount > 0 || button.MouseDownCount > 0, 1000);
@@ -77,6 +175,8 @@ public class TouchControllerTest
             $"No WM_TOUCH, WM_POINTER, or promoted mouse response reached the registered target. Button responses: {button.ResponseSummary}");
         Assert.That(button.TouchFrameCount == 0 || button.TouchContactCount > 0, Is.True, button.ResponseSummary);
         Assert.That(button.NativeReadFailureCount, Is.Zero, button.ResponseSummary);
+        Assert.That(button.WasFocusedWhenInputArrived, Is.True,
+            "The touch target must be focused before the injected input reaches it. " + button.ResponseSummary);
     }
 
     [Test]
@@ -85,7 +185,10 @@ public class TouchControllerTest
         RequireInteractiveTouch();
         using var button = new TouchResponseButton();
         using var form = CreateTargetForm(button);
+        RequireTargetFormForeground(form);
         using var touch = new TouchController(button);
+
+        Assert.That(button.Focused, Is.True, "The gesture target must be focused before contacts are sent.");
         Point pressPoint = new(70, button.Height / 2);
         Point tapPoint = new(button.Width - 70, button.Height / 2);
 
@@ -110,6 +213,17 @@ public class TouchControllerTest
         Assert.That(button.PointerMessageCount, Is.GreaterThan(0), button.ResponseSummary);
         Assert.That(button.GestureNotifyCount, Is.GreaterThan(0), button.ResponseSummary);
         Assert.That(button.NativeReadFailureCount, Is.Zero, button.ResponseSummary);
+        Assert.That(button.WasFocusedWhenInputArrived, Is.True,
+            "The touch target must be focused before paired contacts are injected. " + button.ResponseSummary);
+    }
+
+    private static void RequireTargetFormForeground(Form form)
+    {
+        Application.DoEvents();
+        if (!ReferenceEquals(Form.ActiveForm, form))
+        {
+            Assert.Ignore("The test form could not take foreground. Genuine InjectTouchInput contacts are routed by Windows desktop focus; run the explicit test with the test form active.");
+        }
     }
 
     private static void RequireInteractiveTouch()

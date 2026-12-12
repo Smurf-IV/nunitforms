@@ -37,12 +37,14 @@ internal sealed class TouchResponseButton : Button
     internal int GestureMessageCount { get; private set; }
     internal int PressAndTapCount { get; private set; }
     internal int NativeReadFailureCount { get; private set; }
+    internal bool WasFocusedWhenInputArrived { get; private set; }
     internal bool RegistersTouchMessages => _registerTouchMessages;
 
     internal string ResponseSummary =>
         $"Click={ClickCount}, MouseDown={MouseDownCount}, MouseMove={MouseMoveCount}, MouseUp={MouseUpCount}, " +
         $"PointerMessages={PointerMessageCount}, TouchFrames={TouchFrameCount}, TouchContacts={TouchContactCount}, " +
-        $"GestureNotify={GestureNotifyCount}, GestureMessages={GestureMessageCount}, PressAndTap={PressAndTapCount}, NativeReadFailures={NativeReadFailureCount}; " +
+        $"GestureNotify={GestureNotifyCount}, GestureMessages={GestureMessageCount}, PressAndTap={PressAndTapCount}, " +
+        $"FocusedWhenInput={WasFocusedWhenInputArrived}, NativeReadFailures={NativeReadFailureCount}; " +
         string.Join(" | ", _responses);
 
     protected override void OnHandleCreated(EventArgs e)
@@ -99,6 +101,7 @@ internal sealed class TouchResponseButton : Button
     protected override void OnMouseDown(MouseEventArgs e)
     {
         MouseDownCount++;
+        WasFocusedWhenInputArrived |= Focused;
         _responses.Add("MouseDown");
         base.OnMouseDown(e);
     }
@@ -130,6 +133,7 @@ internal sealed class TouchResponseButton : Button
         if (message.Msg >= WmPointerFirst && message.Msg <= WmPointerLast)
         {
             PointerMessageCount++;
+            WasFocusedWhenInputArrived |= Focused;
             int pointerId = unchecked((int)(message.WParam.ToInt64() & 0xFFFF));
             _responses.Add($"{source}:WM_POINTER 0x{message.Msg:X4} pointerId={pointerId}");
         }
@@ -152,6 +156,7 @@ internal sealed class TouchResponseButton : Button
 
     private void HandleTouchMessage(ref Message message, string source)
     {
+        WasFocusedWhenInputArrived |= Focused;
         int count = unchecked((int)(message.WParam.ToInt64() & 0xFFFF));
         var inputs = new TouchInput[count];
         try
