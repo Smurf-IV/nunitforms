@@ -157,7 +157,7 @@ public class SendKeysParser : ISendKeysParser
                     if (m.Success)
                     {
                         string token = m.Groups[1].Value;
-                        int count = int.Parse(m.Groups[2].Value);
+                        int count = int.Parse(m.Groups[2].Value, System.Globalization.CultureInfo.InvariantCulture);
 
                         if (token.Length == 1)
                         {
@@ -227,20 +227,20 @@ public class SendKeysParser : ISendKeysParser
     /// <summary>
     /// Gets the modifier characters for each parsed group.
     /// </summary>
-    public string[] Modifiers => [.. _groupModifiers];
+    public IReadOnlyCollection<string> Modifiers => _groupModifiers.AsReadOnly();
 
     /// <summary>
     /// Gets the escaped key for each parsed group, using <see cref="Keys.None"/> when absent.
     /// </summary>
-    public Keys[] EscapedKeys => [.. _escapedKeyCodes];
+    public IReadOnlyCollection<Keys> EscapedKeys => _escapedKeyCodes.AsReadOnly();
 
     /// <summary>
     /// Gets the literal text for each parsed group.
     /// </summary>
-    public string[] Text => [.. _bodyTexts];
+    public IReadOnlyCollection<string> Text => _bodyTexts.AsReadOnly();
 
     /// <summary>
     /// Gets all parsed groups in their original order.
     /// </summary>
-    public ISendKeysParserGroup[] Groups => [.. _groups];
+    public IReadOnlyList<ISendKeysParserGroup> Groups => _groups.AsReadOnly();
 }

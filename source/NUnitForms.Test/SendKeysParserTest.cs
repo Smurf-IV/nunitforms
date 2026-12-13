@@ -44,7 +44,7 @@ public class SendKeysParserTest
     {
         ISendKeysParser parser = new SendKeysParser("111+(aaa)22+^(bbb)33{{}4%(a)");
 
-        Assert.AreEqual(8, parser.Groups.Length);
+        Assert.AreEqual(8, parser.Groups.Count);
 
         var groupIndex = 0;
         AssertGroup(parser.Groups[groupIndex++], string.Empty, "111");
@@ -62,7 +62,7 @@ public class SendKeysParserTest
     {
         ISendKeysParser parser = new SendKeysParser("a+bc");
 
-        Assert.AreEqual(3, parser.Groups.Length);
+        Assert.AreEqual(3, parser.Groups.Count);
 
         var groupIndex = 0;
         AssertGroup(parser.Groups[groupIndex++], string.Empty, "a");
@@ -75,7 +75,7 @@ public class SendKeysParserTest
     {
         ISendKeysParser parser = new SendKeysParser("a^bc");
 
-        Assert.AreEqual(3, parser.Groups.Length);
+        Assert.AreEqual(3, parser.Groups.Count);
 
         var groupIndex = 0;
         AssertGroup(parser.Groups[groupIndex++], string.Empty, "a");
@@ -88,7 +88,7 @@ public class SendKeysParserTest
     {
         ISendKeysParser parser = new SendKeysParser("a%bc");
 
-        Assert.AreEqual(3, parser.Groups.Length);
+        Assert.AreEqual(3, parser.Groups.Count);
 
         var groupIndex = 0;
         AssertGroup(parser.Groups[groupIndex++], string.Empty, "a");
@@ -238,7 +238,7 @@ public class SendKeysParserTest
     {
         ISendKeysParser parser = new SendKeysParser(keyword);
 
-        Assert.AreEqual(1, parser.Groups.Length);
+        Assert.AreEqual(1, parser.Groups.Count);
 
         Assert.AreEqual(string.Empty, parser.Groups[0].ModifierCharacters);
         Assert.AreEqual(expectedKey, parser.Groups[0].EscapedKey);
@@ -250,7 +250,7 @@ public class SendKeysParserTest
     {
         ISendKeysParser parser = new SendKeysParser("{F1}{F2}{F3}{F4}{F5}{F6}{F7}{F8}{F9}{F10}{F11}{F12}{F13}{F14}{F15}{F16}");
 
-        Assert.AreEqual(16, parser.Groups.Length);
+        Assert.AreEqual(16, parser.Groups.Count);
 
         var groupIndex = 0;
         Assert.AreEqual(Keys.F1, parser.Groups[groupIndex++].EscapedKey);

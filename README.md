@@ -103,12 +103,13 @@
 - ✅ GitHub build scripts (For the badges etc) #42
 
 
-## 2026-12-## V4.Beta
+## 2026-12-## V4
 
 ### ⛓️‍💥Breaking Changes
 
 - Move to NUnit 4.6.1
 - Change namepace from `NUnit.Extensions.Forms` to `NUnit.Winforms`
+- `SendKeysParser` now return a `IReadOnlyList<ISendKeysParserGroup>` for the `Groups` property
 
 ## Work Done
 

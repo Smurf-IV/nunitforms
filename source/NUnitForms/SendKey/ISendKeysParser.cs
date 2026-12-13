@@ -32,6 +32,9 @@
 #endregion
 
 
+using System.Collections.Generic;
+
+
 namespace NUnit.WinForms.SendKey;
 
 /// <summary>
@@ -42,5 +45,5 @@ public interface ISendKeysParser
     /// <summary>
     /// Gets the parsed groups in the order they appear in the sequence.
     /// </summary>
-    ISendKeysParserGroup[] Groups { get; }
+    IReadOnlyList<ISendKeysParserGroup> Groups { get; }
 }
