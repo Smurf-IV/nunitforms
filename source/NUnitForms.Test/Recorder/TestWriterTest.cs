@@ -70,6 +70,20 @@ public void Test()
     }
 
     [Test]
+    public void TestChangedIsRaisedWhenActionIsRecorded()
+    {
+        using var form = new ButtonTestForm();
+        form.Show();
+        var writer = new TestWriter(form);
+        bool changed = false;
+        writer.TestChanged += (_, _) => changed = true;
+
+        new ButtonTester("myButton", form).Click();
+
+        Assert.That(changed, Is.True);
+    }
+
+    [Test]
     public void UnnamedToolStripButtonDoesNotCrashOrGenerateAnUnusableTester()
     {
         using var form = new Form { Name = "form" };

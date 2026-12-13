@@ -84,7 +84,7 @@ public class ButtonTest : NUnitFormTest
     }
 
     [Test]
-    public void FireEvent()
+    public void ClickEventIsRaised()
     {
         Assert.AreEqual("0", label.Text);
         button.FireEvent("Click");
@@ -92,7 +92,7 @@ public class ButtonTest : NUnitFormTest
     }
 
     [Test]
-    public void FireEventWithArg()
+    public void ClickEventIsRaisedWithArguments()
     {
         Assert.AreEqual("0", label.Text);
         button.FireEvent("Click", new EventArgs());

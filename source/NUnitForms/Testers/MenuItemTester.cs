@@ -34,6 +34,7 @@
 #if NETFRAMEWORK  // https://github.com/dotnet/designs/blob/main/accepted/2020/net5/net5.md#preprocessor-symbols
 
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 using System.Windows.Forms;
 using NUnit.WinForms.Finders;
@@ -125,6 +126,7 @@ public class MenuItemTester
     /// Fires an event on the menu item.
     /// </summary>
     /// <param name="eventName">The name of the event to fire.</param>
+    [SuppressMessage("Design", "CA1030:Use events where appropriate", Justification = "This tester simulates an event on a menu item by invoking its conventional On<Event> method; it does not replace an event notification API.")]
     protected void FireEvent(string eventName)
     {
         MethodInfo? mInfo = MenuItem.GetType().GetMethod($"On{eventName}",

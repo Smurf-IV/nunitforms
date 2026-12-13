@@ -687,7 +687,7 @@
              based on events that happen on the form.
             </summary>
         </member>
-        <member name="F:NUnitForms.Recorder.TestWriter.TestChanged">
+        <member name="E:NUnitForms.Recorder.TestWriter.TestChanged">
             <summary>
             Occurs when the generated test text changes.
             </summary>
@@ -733,9 +733,9 @@
             This exception is thrown if <paramref name="action"/> is not effective.
             </exception>
         </member>
-        <member name="M:NUnitForms.Recorder.TestWriter.FireTestChanged">
+        <member name="M:NUnitForms.Recorder.TestWriter.OnTestChanged">
             <summary>
-            Raises the <see cref="F:NUnitForms.Recorder.TestWriter.TestChanged"/> event.
+            Raises the <see cref="E:NUnitForms.Recorder.TestWriter.TestChanged"/> event.
             </summary>
         </member>
         <member name="M:NUnitForms.Recorder.TestWriter.Find(System.String,System.Windows.Forms.Form)">

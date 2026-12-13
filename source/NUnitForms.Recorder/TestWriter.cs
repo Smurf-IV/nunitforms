@@ -54,7 +54,7 @@ public class TestWriter
     /// <summary>
     /// Occurs when the generated test text changes.
     /// </summary>
-    public EventHandler? TestChanged;
+    public event EventHandler? TestChanged;
 
     /// <summary>
     /// Initialize a <c>TestWriter</c> for a form.
@@ -92,7 +92,7 @@ public class TestWriter
         {
             field = value ?? string.Empty;
 
-            FireTestChanged();
+            OnTestChanged();
         }
     } = string.Empty;
 
@@ -143,12 +143,9 @@ public class TestWriter
     /// <summary>
     /// Raises the <see cref="TestChanged"/> event.
     /// </summary>
-    protected void FireTestChanged()
+    protected void OnTestChanged()
     {
-        if (TestChanged != null)
-        {
-            TestChanged(this, new EventArgs());
-        }
+        TestChanged?.Invoke(this, EventArgs.Empty);
     }
 
     private void EventHappened(Type testerType, object sender, Action action)

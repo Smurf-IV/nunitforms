@@ -32,6 +32,7 @@
 #endregion
 
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 
 namespace NUnit.WinForms.Util;
@@ -55,6 +56,7 @@ public static class EventHelper
     /// </remarks>
     ///<param name="targetObject">The object raising the event.</param>
     ///<param name="eventName">The name of the event to raise.</param>
+    [SuppressMessage("Design", "CA1030:Use events where appropriate", Justification = "This helper simulates an event on an arbitrary object by invoking its conventional On<Event> method; it does not replace an event notification API.")]
     public static void RaiseEvent(object targetObject, string eventName)
     {
         ThrowHelper.ThrowIfNull(targetObject);
@@ -90,6 +92,7 @@ public static class EventHelper
     ///<param name="targetObject">The object raising the event.</param>
     ///<param name="eventName">The name of the event to raise.</param>
     ///<param name="args">A list of arguments to pass to the EventArgs-derived parameter's constructor.</param>
+    [SuppressMessage("Design", "CA1030:Use events where appropriate", Justification = "This helper simulates an event on an arbitrary object by invoking its conventional On<Event> method; it does not replace an event notification API.")]
     public static void RaiseEvent(object targetObject, string eventName, object[] args)
     {
         ThrowHelper.ThrowIfNull(targetObject);
@@ -116,6 +119,7 @@ public static class EventHelper
     ///<param name="targetObject">The object raising the event.</param>
     ///<param name="eventName">The name of the event to raise.</param>
     ///<param name="arg">The EventArgs-derived class to pass to this event.</param>
+    [SuppressMessage("Design", "CA1030:Use events where appropriate", Justification = "This helper simulates an event on an arbitrary object by invoking its conventional On<Event> method; it does not replace an event notification API.")]
     public static void RaiseEvent(object targetObject, string eventName, EventArgs arg)
     {
         ThrowHelper.ThrowIfNull(targetObject);

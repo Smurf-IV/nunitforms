@@ -34,6 +34,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 using System.Windows.Forms;
 
@@ -489,6 +490,7 @@ public class Listener
     /// <summary>
     /// Records a named event with its arguments for the specified tester type and control.
     /// </summary>
+    [SuppressMessage("Design", "CA1030:Use events where appropriate", Justification = "This is the registered event-handler callback that records an already-observed control event; it is not an event notification API.")]
     public void FireEvent(Type testerType, object control, string name, params object[] args)
     {
         if (!InProcess(testerType, control, name))
@@ -501,6 +503,7 @@ public class Listener
     /// <summary>
     /// Records an event action for the specified tester type and control.
     /// </summary>
+    [SuppressMessage("Design", "CA1030:Use events where appropriate", Justification = "This is the registered event-handler callback that records an already-observed control event; it is not an event notification API.")]
     public void FireEvent(Type testerType, object control, EventAction action)
     {
         ThrowHelper.ThrowIfNull(action);
@@ -514,6 +517,7 @@ public class Listener
     /// <summary>
     /// Records a property assertion for the specified tester type and control.
     /// </summary>
+    [SuppressMessage("Design", "CA1030:Use events where appropriate", Justification = "This is the registered event-handler callback that records an already-observed control event; it is not an event notification API.")]
     public void FireEvent(Type testerType, object control, PropertyAssertAction action)
     {
         OnEvent(testerType, control, action);
