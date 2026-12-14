@@ -99,9 +99,10 @@
     - ✅ net11.0
         - Adding a smart "readiness" check, to ensure that UI controls are fully initialized before the tests try to interact with them, which was the root cause of the flakiness in .net10
 - ✅ Add `ThrowHelper` and use it in the codebase
-- ✅ Nuget package just for the tester.dll
+- ✅ Nuget package just for the tester.dll #6
 - ✅ GitHub build scripts (For the badges etc) #42
 
+----
 
 ## 2026-12-## V4
 
@@ -111,7 +112,7 @@
 - Change namepace from `NUnit.Extensions.Forms` to `NUnit.Winforms`
 - `SendKeysParser` now return a `IReadOnlyList<ISendKeysParserGroup>` for the `Groups` property
 
-## Work Done
+### Work Done
 
 - ✅ Fix Unit Test projects and should be able to run on all TFM(s)
     - ✅ Investigate `Explicit` marked tests, and possible fix them (Also check `Ignore`s) #39
@@ -122,7 +123,7 @@
 - ✅ [NUnitForms Recorder Application](./doc/Recorder.Application.md)
     - ✅ The recorder is a Windows Forms utility for turning interactions with a sample form into NUnit test code.
 - ✅ Add missing tests for
-- ✅ Create class and add tests to cover deprecated/removed controls:
+- ✅ Create class and add tests to cover deprecated/removed controls: #1
     - `ContainerControlTester`
     - `ContextMenuStripTester`
     - `DataGridTester`
@@ -162,10 +163,10 @@
     - `UserControlTester`
     - `VScrollBarTester`
     - `WebBrowserTester`
-- [ ] Convert SourceForge Discussions / Help into GitHub Discussions (If possible)
+- [-] Investigate the Sourceforge (Now GitHub) issues and see if they can be fixed (Or if they are even worth fixing)
 - ✅ Add Windows touch injection support through `TouchController` for taps, holds, swipes, pinches, and rotations
 
-### Touch and gesture testing
+#### Touch and gesture testing
 
 `TouchController` injects real contacts through `InitializeTouchInjection` and `InjectTouchInput`, allowing Windows to deliver pointer, touch, gesture, and legacy mouse input using its normal routing. Points are relative to the tested control:
 
@@ -177,11 +178,17 @@ touch.Pinch(new Point(100, 100), startDistance: 80, endDistance: 20);
 
 This requires a visible form on an interactive Windows desktop; injection is not available in headless Session 0. Tests can use the `InteractiveDesktop` category for filtering, and should check `SystemInformation.UserInteractive`, that the process is not running in Session 0, and `TouchController.TryInitialize(out int errorCode)` to skip when the desktop or injection API is unavailable. The included interactive smoke test performs these checks and is discovered and run normally; NUnit reports it as skipped when unsupported. Only one controller can have active contacts at a time because each injected frame represents the desktop's complete contact set. The controller sends genuine touch contacts rather than constructing `WM_TOUCH` or `WM_GESTURE` handles.
 
+----
+
 ### V5.x
 
-- Use latest V5.x NUnit only
-- Drop TFM 4.6.x and be 4.8.x only
-- Drop .Net 6 and be >= .Net 8 (Skip 9)
+- [ ] Use latest V5.x NUnit only
+- [ ] Drop TFM 4.6.x and be 4.8.x only
+- [ ] Drop .Net 6 and be >= .Net 8 (Skip 9)
+- [ ] Investigate the Sourceforge (Now GitHub) issues and see if they can be fixed (Or if they are even worth fixing)
+- [ ] Convert SourceForge Discussions / Help into GitHub Discussions (If possible)
+
+----
 
 ## Version x - ideas 💡
 

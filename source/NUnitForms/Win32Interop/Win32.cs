@@ -59,6 +59,7 @@ internal
     internal const int MOUSEEVENTF_MIDDLEUP = 0x0040;
     internal const int MOUSEEVENTF_XDOWN = 0x0080;
     internal const int MOUSEEVENTF_XUP = 0x0100;
+    internal const int GWL_STYLE = -16;
     internal const byte VK_SHIFT = 0x10;
     internal const byte VK_CONTROL = 0x11;
     internal const byte VK_MENU = 0x12;
@@ -177,6 +178,24 @@ internal
 #else
     [DllImport(User32)]
     internal static extern IntPtr GetDlgItem(IntPtr handleToWindow, int controlId);
+#endif
+
+    [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+#if NET7_0_OR_GREATER
+    [LibraryImport(User32, EntryPoint = "GetWindowLongW")]
+    internal static partial int GetWindowLong(IntPtr handleToWindow, int index);
+#else
+    [DllImport(User32, EntryPoint = "GetWindowLongW")]
+    internal static extern int GetWindowLong(IntPtr handleToWindow, int index);
+#endif
+
+    [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+#if NET7_0_OR_GREATER
+    [LibraryImport(User32, EntryPoint = "LoadIconW")]
+    internal static partial IntPtr LoadIcon(IntPtr instance, IntPtr iconName);
+#else
+    [DllImport(User32, EntryPoint = "LoadIconW")]
+    internal static extern IntPtr LoadIcon(IntPtr instance, IntPtr iconName);
 #endif
 
     [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]

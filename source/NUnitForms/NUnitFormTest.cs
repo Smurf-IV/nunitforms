@@ -135,6 +135,10 @@ public class NUnitFormTest
     /// a message box tester or file dialog tester, passing the handle of the box (its second argument) to the
     /// tester's constructor. The tester constructors taking as argument the box title are unreliable and deprecated.
     /// </summary>
+    /// <remarks>
+    /// https://github.com/Smurf-IV/nunitforms/issues/13
+    /// https://github.com/Smurf-IV/nunitforms/issues/14
+    /// </remarks>
     public ModalFormHandler? ModalFormHandler
     {
         get => modal.FormHandler;
@@ -270,7 +274,7 @@ public class NUnitFormTest
     /// </summary>
     public virtual void TearDown()
     {
-        // ??
+        // https://github.com/Smurf-IV/nunitforms/issues/3
     }
 
     // Deprecated modal handling interface
