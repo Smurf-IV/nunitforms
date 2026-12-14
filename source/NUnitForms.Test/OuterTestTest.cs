@@ -46,7 +46,7 @@ namespace NUnit.WinForms.Test;
 public class OuterTestTest
 {
     [Test]
-    public void RunTwiceWithoutFailure()
+    public void A010_RunTwiceWithoutFailure()
     {
         using (var nuf = new OuterTest())
         {
@@ -81,7 +81,7 @@ public class OuterTestTest
 
     // Put this here, because ExpectedException does not work when the exn is thrown in teardown
     [Test]
-    public void DanglingWindowMessage()
+    public void A020_DanglingWindowMessage()
     {
         var ex = Assert.Throws<FormsTestAssertionException>(() =>
         {

@@ -46,7 +46,7 @@ namespace NUnit.Extensions.Forms.TestApplications
         [Test]
         [ExpectedException(typeof(FormsTestAssertionException),
             ExpectedMessage = "Expected Modal Form did not show")]
-        public void ModalFormDoesntShow()
+        public void A010_ModalFormDoesntShow()
         {
             new ModalMultiForm().Show();
 
@@ -56,7 +56,7 @@ namespace NUnit.Extensions.Forms.TestApplications
         }
 
         [Test]
-        public void TestModalForm()
+        public void A020_TestModalForm()
         {
             ExpectModal("Form-0", new ModalFormActivated(ClickHandler));
 
@@ -69,7 +69,7 @@ namespace NUnit.Extensions.Forms.TestApplications
         }
 
         [Test]
-        public void TestModalFormByString()
+        public void A030_TestModalFormByString()
         {
             new ModalMultiForm().Show();
 

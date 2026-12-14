@@ -80,7 +80,7 @@ public class ModalFormsTestWithoutBaseClassTest
     }
 
     [Test]
-    public void AnExampleOnAHiddenDesktopWithoutBaseClass()
+    public void A010_AnExampleOnAHiddenDesktopWithoutBaseClass()
     {
         using var desktop = new Desktop();
         ModalFormExample();

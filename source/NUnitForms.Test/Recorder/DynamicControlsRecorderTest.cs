@@ -44,7 +44,7 @@ namespace NUnit.WinForms.Test.Recorder;
 public class DynamicControlsRecorderTest : NUnitFormTest
 {
     [Test]
-    public void DynamicControlRecorded()
+    public void A010_DynamicControlRecorded()
     {
         var form = new DynamicControlsTestForm();
         form.Show();

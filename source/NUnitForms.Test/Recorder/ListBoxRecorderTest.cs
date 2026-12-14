@@ -44,7 +44,7 @@ namespace NUnit.WinForms.Test.Recorder;
 public class ListBoxRecorderTest : NUnitFormTest
 {
     [Test]
-    public void MutlipleSelection()
+    public void A010_MutlipleSelection()
     {
         Form form = new ListBoxTestForm();
         form.Show();
@@ -86,7 +86,7 @@ public void Test()
     }
 
     [Test]
-    public void SelectItem()
+    public void A020_SelectItem()
     {
         Form form = new ListBoxTestForm();
         form.Show();
@@ -112,7 +112,7 @@ public void Test()
     }
 
     [Test]
-    public void SingleSelectBox()
+    public void A030_SingleSelectBox()
     {
         Form form = new ListBoxTestForm();
         form.Show();

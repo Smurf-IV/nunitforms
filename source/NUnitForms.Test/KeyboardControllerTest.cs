@@ -68,63 +68,63 @@ public class KeyboardControllerTest
     }
 
     [Test]
-    public void Type_WithSingleCharacterShift()
+    public void A010_Type_WithSingleCharacterShift()
     {
         keyboardController.Type("a+bc");
         Assert.AreEqual("aBc", textBoxTester.Text);
     }
 
     [Test]
-    public void Type_WithGroupedCharacterShift()
+    public void A020_Type_WithGroupedCharacterShift()
     {
         keyboardController.Type("a+(bc)d");
         Assert.AreEqual("aBCd", textBoxTester.Text);
     }
 
     [Test]
-    public void Type_BACKSPACE()
+    public void A030_Type_BACKSPACE()
     {
         keyboardController.Type("123{BACKSPACE}4");
         Assert.AreEqual("124", textBoxTester.Text);
     }
 
     [Test]
-    public void Type_EscapesFormatCharacters()
+    public void A040_Type_EscapesFormatCharacters()
     {
         keyboardController.Type("a{+}{(}bc{)}de{%}{[}{]} {{}123{}}");
         Assert.AreEqual("a+(bc)de%[] {123}", textBoxTester.Text);
     }
 
     [Test]
-    public void Type_PreversesCharacterCase()
+    public void A050_Type_PreversesCharacterCase()
     {
         keyboardController.Type("aBcDE");
         Assert.AreEqual("aBcDE", textBoxTester.Text);
     }
 
     [Test]
-    public void Type_RepeatCharacters()
+    public void A060_Type_RepeatCharacters()
     {
         keyboardController.Type("-{o 4}-");
         Assert.AreEqual("-oooo-", textBoxTester.Text);
     }
 
     [Test]
-    public void Type_LEFT()
+    public void A070_Type_LEFT()
     {
         keyboardController.Type("12{LEFT}34");
         Assert.AreEqual("1342", textBoxTester.Text);
     }
 
     [Test]
-    public void Type_RIGHT()
+    public void A080_Type_RIGHT()
     {
         keyboardController.Type("123{LEFT}{LEFT}{RIGHT}45");
         Assert.AreEqual("12453", textBoxTester.Text);
     }
 
     [Test]
-    public void Type_HOME()
+    public void A090_Type_HOME()
     {
         keyboardController.Type("123{HOME}5");
         Assert.AreEqual("5123", textBoxTester.Text);

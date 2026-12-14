@@ -53,7 +53,7 @@ public class ToolbarTest : NUnitFormTest
     }
 
     [Test]
-    public void ClickToolbarButton()
+    public void A010_ClickToolbarButton()
     {
         ToolBarButtonTester button = toolbarTest.GetButton("Open");
         button.Click();
@@ -65,7 +65,7 @@ public class ToolbarTest : NUnitFormTest
     }
 
     [Test]
-    public void DropDownButtonTest()
+    public void A020_DropDownButtonTest()
     {
         ToolBarButtonTester button = toolbarTest.GetButton("Color");
         button.ClickDropDownMenuItem("Red");
@@ -77,13 +77,13 @@ public class ToolbarTest : NUnitFormTest
     }
 
     [Test]
-    public void GetToolbar()
+    public void A030_GetToolbar()
     {
         Assert.IsTrue(toolbarTest.Properties.Visible);
     }
 
     [Test]
-    public void ToggleButtonTest()
+    public void A040_ToggleButtonTest()
     {
         ToolBarButtonTester button = toolbarTest.GetButton(6); // toggle is at index 6 in Core form
         button.Push();

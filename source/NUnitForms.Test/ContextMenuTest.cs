@@ -53,28 +53,28 @@ public class ContextMenuTest : NUnitFormTest
     }
 
     [Test]
-    public void AmbiguousNameBecauseInSubMenusButNotQualified()
+    public void A010_AmbiguousNameBecauseInSubMenusButNotQualified()
     {
         var myMenuItem = new MenuItemTester("Not Ambiguous");
         Assert.Throws<AmbiguousNameException>(myMenuItem.Click);
     }
 
     [Test]
-    public void AmbiguousNameBecauseInTwoMenus()
+    public void A020_AmbiguousNameBecauseInTwoMenus()
     {
         var myMenuItem = new MenuItemTester("Test 2.Not Ambiguous");
         Assert.Throws<AmbiguousNameException>(myMenuItem.Click);
     }
 
     [Test]
-    public void AmbiguousNameBecauseWeUseTextNotNameForMenuItems()
+    public void A030_AmbiguousNameBecauseWeUseTextNotNameForMenuItems()
     {
         var myMenuItem = new MenuItemTester("Ambiguous");
         Assert.Throws<AmbiguousNameException>(myMenuItem.Click);
     }
 
     [Test]
-    public void ContextMenuClick()
+    public void A040_ContextMenuClick()
     {
         var myMenuItem = new MenuItemTester("Click To Count");
         myMenuItem.Click();
@@ -82,14 +82,14 @@ public class ContextMenuTest : NUnitFormTest
     }
 
     [Test]
-    public void DontNeedToSpecifyWhichForm()
+    public void A050_DontNeedToSpecifyWhichForm()
     {
         var myMenuItem = new MenuItemTester("myCounterLabel.ContextMenu.Test 2.Not Ambiguous");
         myMenuItem.Click();
     }
 
     [Test]
-    public void GeneratedTest()
+    public void A060_GeneratedTest()
     {
         var ClickToCount = new MenuItemTester("Click To Count");
         ClickToCount.Click();
@@ -97,21 +97,21 @@ public class ContextMenuTest : NUnitFormTest
     }
 
     [Test]
-    public void NoSuchControlFinder()
+    public void A070_NoSuchControlFinder()
     {
         var myMenuItem = new MenuItemTester("junkData");
         Assert.Throws<NoSuchControlException>(myMenuItem.Click);
     }
 
     [Test]
-    public void NotAmbiguousNameBecauseInSubMenus()
+    public void A080_NotAmbiguousNameBecauseInSubMenus()
     {
         var myMenuItem = new MenuItemTester("Test 1.Not Ambiguous");
         myMenuItem.Click();
     }
 
     [Test]
-    public void NotAmbiguousNameBecauseInTwoMenusButQualified()
+    public void A090_NotAmbiguousNameBecauseInTwoMenusButQualified()
     {
         //source control property of the menu item is not actually set on the menu item in the tester
         //so handlers that rely on this are currently broken.  I am not sure whether anyone will notice

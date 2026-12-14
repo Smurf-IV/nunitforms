@@ -54,7 +54,7 @@ public class TreeViewTest : NUnitFormTest
     }
 
     [Test]
-    public void AfterSelectNode()
+    public void A010_AfterSelectNode()
     {
         Assert.AreEqual("Node0", label.Text);
         tree.SelectNode(1);
@@ -62,7 +62,7 @@ public class TreeViewTest : NUnitFormTest
     }
 
     [Test]
-    public void AfterSelectNodeSubNodes()
+    public void A020_AfterSelectNodeSubNodes()
     {
         tree.SelectNode(1, 0, 1, 1);
         Assert.AreEqual("Node8", label.Text);

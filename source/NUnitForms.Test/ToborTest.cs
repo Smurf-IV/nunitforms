@@ -41,7 +41,7 @@ namespace NUnit.WinForms.Test;
 public class ToborTest
 {
     [Test]
-    public void Test1()
+    public void A010_Test1()
     {
         using var f = new ToborTestForm();
         f.Show();

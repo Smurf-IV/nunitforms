@@ -42,7 +42,7 @@ namespace NUnit.WinForms.Test;
 public class TouchInteropLayoutTest
 {
     [Test]
-    public void PointerStructuresMatchTheWindowsAbiForThisProcessArchitecture()
+    public void A010_PointerStructuresMatchTheWindowsAbiForThisProcessArchitecture()
     {
         Assembly assembly = typeof(TouchController).Assembly;
         Type touchInfoType = assembly.GetType("NUnit.WinForms.Win32Interop.PointerTouchInfo", throwOnError: true)!;

@@ -64,7 +64,7 @@ public class TesterContractTest : NUnitFormTest
     [Test]
     [TestCaseSource(nameof(ConcreteTesterTypes))]
     [Apartment(ApartmentState.STA)]
-    public void CommonTesterContract(Type testerType)
+    public void A010_CommonTesterContract(Type testerType)
     {
         ThrowHelper.ThrowIfNull(testerType);
         Type targetType = GetTesterBase(testerType)!.GetGenericArguments()[0];

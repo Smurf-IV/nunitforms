@@ -53,7 +53,7 @@ public abstract class ModalFormsTest : NUnitFormTest
     }
 
     [Test]
-    public void ModalFormDoesntShow()
+    public void A010_ModalFormDoesntShow()
     {
         var f = new ModalMultiForm();
         f.Show();
@@ -64,7 +64,7 @@ public abstract class ModalFormsTest : NUnitFormTest
     }
 
     [Test]
-    public void TestModalForm()
+    public void A020_TestModalForm()
     {
         var form = new ModalMultiForm();
         form.Show();

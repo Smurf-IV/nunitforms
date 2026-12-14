@@ -53,14 +53,14 @@ public class SupportsAssertionExtensionTest : NUnitFormsAssertionTest
     }
 
     [Test]
-    public void BaseClassAssert()
+    public void A010_BaseClassAssert()
     {
         Assert(true);
         Assert(true, "message");
     }
 
     [Test]
-    public void BaseClassAssertEquals()
+    public void A020_BaseClassAssertEquals()
     {
         AssertEquals(1.0d, 1.0d, 0.0d);
         AssertEquals(1.0f, 1.0f, 0.0f);
@@ -73,19 +73,19 @@ public class SupportsAssertionExtensionTest : NUnitFormsAssertionTest
     }
 
     [Test]
-    public void BaseClassAssertFail()
+    public void A030_BaseClassAssertFail()
     {
         Framework.Assert.Throws<AssertionException>(Fail);
     }
 
     [Test]
-    public void BaseClassAssertFailMessage()
+    public void A040_BaseClassAssertFailMessage()
     {
         Framework.Assert.Throws<AssertionException>(() => Fail("message"));
     }
 
     [Test]
-    public void BaseClassAssertSame()
+    public void A050_BaseClassAssertSame()
     {
         AssertSame("test", "test");
         AssertSame("message", "test", "test");

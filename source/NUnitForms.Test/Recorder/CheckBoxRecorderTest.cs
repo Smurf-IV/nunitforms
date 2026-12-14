@@ -43,7 +43,7 @@ namespace NUnit.WinForms.Test.Recorder;
 public class CheckBoxRecorderTest : NUnitFormTest
 {
     [Test]
-    public void CheckUnCheck()
+    public void A010_CheckUnCheck()
     {
         var form = new CheckBoxTestForm();
         form.Show();

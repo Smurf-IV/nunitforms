@@ -56,7 +56,7 @@ public class ToolbarTest : NUnitFormTest
     }
 
     [Test]
-    public void ClickToolbarButton()
+    public void A010_ClickToolbarButton()
     {
         ToolBarButtonTester? button = toolbarTest.GetButton("Open");
         Assert.That(button, Is.Not.Null);
@@ -70,7 +70,7 @@ public class ToolbarTest : NUnitFormTest
     }
 
     [Test]
-    public void DropDownButtonTest()
+    public void A020_DropDownButtonTest()
     {
         ToolBarButtonTester? button = toolbarTest.GetButton("Color");
         Assert.That(button, Is.Not.Null);
@@ -84,13 +84,13 @@ public class ToolbarTest : NUnitFormTest
     }
 
     [Test]
-    public void GetToolbar()
+    public void A030_GetToolbar()
     {
         Assert.IsTrue(toolbarTest.Properties.Visible);
     }
 
     [Test]
-    public void ToggleButtonTest()
+    public void A040_ToggleButtonTest()
     {
         ToolBarButtonTester button = toolbarTest.GetButton(7);
         button.Push();

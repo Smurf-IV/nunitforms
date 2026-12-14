@@ -61,7 +61,7 @@ public class RichTextBoxTest : NUnitFormTest
     }
 
     [Test]
-    public void DataSetBinding()
+    public void A010_DataSetBinding()
     {
         var f = new TestForms.RichTextBoxDataSetBindingTestForm();
         f.Show();
@@ -74,7 +74,7 @@ public class RichTextBoxTest : NUnitFormTest
     }
 
     [Test]
-    public void DataSetBindingWithGenericPropertySetter()
+    public void A020_DataSetBindingWithGenericPropertySetter()
     {
         var f = new TestForms.RichTextBoxDataSetBindingTestForm();
         f.Show();
@@ -90,7 +90,7 @@ public class RichTextBoxTest : NUnitFormTest
     }
 
     [Test]
-    public void RichTextBox()
+    public void A030_RichTextBox()
     {
         var f = new TestForms.RichTextBoxTestForm();
         f.Show();

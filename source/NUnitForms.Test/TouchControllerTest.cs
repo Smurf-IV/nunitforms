@@ -45,7 +45,7 @@ namespace NUnit.WinForms.Test;
 public class ControlPointerMessageControllerTest
 {
     [Test]
-    public void TapSendsTargetedPointerDownAndUpMessagesWithoutDesktopFocus()
+    public void A010_TapSendsTargetedPointerDownAndUpMessagesWithoutDesktopFocus()
     {
         using var target = new PointerMessageProbe();
         var messages = new ControlPointerMessageController(target);
@@ -62,7 +62,7 @@ public class ControlPointerMessageControllerTest
     }
 
     [Test]
-    public void SwipeSendsTargetedPointerUpdateMessages()
+    public void A020_SwipeSendsTargetedPointerUpdateMessages()
     {
         using var target = new PointerMessageProbe();
         var messages = new ControlPointerMessageController(target);
@@ -79,7 +79,7 @@ public class ControlPointerMessageControllerTest
     }
 
     [Test]
-    public void PressAndTapSequenceSendsTwoTargetedPointerContacts()
+    public void A030_PressAndTapSequenceSendsTwoTargetedPointerContacts()
     {
         using var target = new PointerMessageProbe();
         var messages = new ControlPointerMessageController(target);
@@ -101,7 +101,7 @@ public class ControlPointerMessageControllerTest
     }
 
     [Test]
-    public void PinchSendsTwoIndependentPointerTrajectoriesToTheTarget()
+    public void A040_PinchSendsTwoIndependentPointerTrajectoriesToTheTarget()
     {
         using var target = new PointerMessageProbe();
         var messages = new ControlPointerMessageController(target);
@@ -150,7 +150,7 @@ public class ControlPointerMessageControllerTest
 public class TouchControllerTest
 {
     [Test]
-    public void TapReachesTheControlThroughTheWindowsInputPipeline()
+    public void A010_TapReachesTheControlThroughTheWindowsInputPipeline()
     {
         RequireInteractiveTouch();
         using var button = new TouchResponseButton();
@@ -179,7 +179,7 @@ public class TouchControllerTest
     }
 
     [Test]
-    public void TapFramesReachAControlWithTouchRegistration()
+    public void A020_TapFramesReachAControlWithTouchRegistration()
     {
         RequireInteractiveTouch();
         using var button = new TouchResponseButton(registerTouchMessages: true);
@@ -203,7 +203,7 @@ public class TouchControllerTest
     }
 
     [Test]
-    public void PressAndTapInputResponsesAreObservedAtTheTarget()
+    public void A030_PressAndTapInputResponsesAreObservedAtTheTarget()
     {
         RequireInteractiveTouch();
         using var button = new TouchResponseButton();

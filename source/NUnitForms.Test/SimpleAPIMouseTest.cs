@@ -67,7 +67,7 @@ public class SimpleAPIMouseTest : NUnitFormTest
     // This is correct.  we are testing a text box here.
     // Does it fire events when it is supposed to?
     [Test]
-    public void CanClickMultipleControls()
+    public void A010_CanClickMultipleControls()
     {
         using var frm = new TextBoxTestForm();
         frm.Show();
@@ -91,7 +91,7 @@ public class SimpleAPIMouseTest : NUnitFormTest
     }
 
     [Test]
-    public void CorrectMouseClicking()
+    public void A020_CorrectMouseClicking()
     {
         using var frm = new TextBoxTestForm();
         frm.Show();
@@ -111,7 +111,7 @@ public class SimpleAPIMouseTest : NUnitFormTest
     //this is incorrect.  we are testing the form here.  we should use regular 
     //click method instead.
     [Test]
-    public void IncorrectMouseClicking()
+    public void A030_IncorrectMouseClicking()
     {
         using var frm = new ButtonTestForm();
         frm.Show();
@@ -126,7 +126,7 @@ public class SimpleAPIMouseTest : NUnitFormTest
     //click method instead.  consider this an example of the mouse and some of
     //the new api features ( not an example of testing a form... )
     [Test]
-    public void IncorrectMouseClickingSimplifiedAPI()
+    public void A040_IncorrectMouseClickingSimplifiedAPI()
     {
         using var frm = new ButtonTestForm();
         frm.Show();

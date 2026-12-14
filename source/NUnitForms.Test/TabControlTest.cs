@@ -55,14 +55,14 @@ public class TabControlTest : NUnitFormTest
     }
 
     [Test]
-    public void ClickNonVisibleButton()
+    public void A010_ClickNonVisibleButton()
     {
         myTabs.SelectTab(0);
         Assert.Throws<ControlNotVisibleException>(() => button.Click());
     }
 
     [Test]
-    public void ClickVisibleButton()
+    public void A020_ClickVisibleButton()
     {
         var label = new LabelTester("label2");
         myTabs.SelectTab(1);
@@ -72,7 +72,7 @@ public class TabControlTest : NUnitFormTest
     }
 
     [Test]
-    public void TabControl()
+    public void A030_TabControl()
     {
         myTabs.SelectTab(1);
         Assert.AreEqual(1, myTabs.Properties.SelectedIndex);

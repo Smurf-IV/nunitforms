@@ -49,7 +49,7 @@ public class ToolStripButtonTest : NUnitFormTest
     }
 
     [Test]
-    public void BottomContainerButton()
+    public void A010_BottomContainerButton()
     {
         var tester = new ToolStripButtonTester("toolStripButtonBottomInContainer");
         tester.Click();
@@ -57,7 +57,7 @@ public class ToolStripButtonTest : NUnitFormTest
     }
 
     [Test]
-    public void CenterContainerButton()
+    public void A020_CenterContainerButton()
     {
         var tester = new ToolStripButtonTester("toolStripButtonCenterInContainer");
         tester.Click();
@@ -65,7 +65,7 @@ public class ToolStripButtonTest : NUnitFormTest
     }
 
     [Test]
-    public void LeftContainerButton()
+    public void A030_LeftContainerButton()
     {
         var tester = new ToolStripButtonTester("toolStripButtonLeftInContainer");
         tester.Click();
@@ -73,7 +73,7 @@ public class ToolStripButtonTest : NUnitFormTest
     }
 
     [Test]
-    public void MainMenuButton()
+    public void A040_MainMenuButton()
     {
         var tester = new ToolStripButtonTester("toolStripButtonOnMain");
         tester.Click();
@@ -81,7 +81,7 @@ public class ToolStripButtonTest : NUnitFormTest
     }
 
     [Test]
-    public void PanelButton()
+    public void A050_PanelButton()
     {
         var tester = new ToolStripButtonTester("toolStripButtonInPanel");
         tester.Click();
@@ -89,7 +89,7 @@ public class ToolStripButtonTest : NUnitFormTest
     }
 
     [Test]
-    public void RightContainerButton()
+    public void A060_RightContainerButton()
     {
         var tester = new ToolStripButtonTester("toolStripButtonRightInContainer");
         tester.Click();
@@ -97,7 +97,7 @@ public class ToolStripButtonTest : NUnitFormTest
     }
 
     [Test]
-    public void StatusBarDropDownButton()
+    public void A070_StatusBarDropDownButton()
     {
         var tester =
             new ToolStripDropDownButtonTester("toolStripDropDownButtonOnStatusStrip");
@@ -106,7 +106,7 @@ public class ToolStripButtonTest : NUnitFormTest
     }
 
     [Test]
-    public void TopContainerButton()
+    public void A080_TopContainerButton()
     {
         var tester = new ToolStripButtonTester("toolStripButtonTopInContainer");
         tester.Click();

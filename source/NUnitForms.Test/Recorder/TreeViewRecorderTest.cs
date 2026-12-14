@@ -43,7 +43,7 @@ namespace NUnit.WinForms.Test.Recorder;
 public class TreeViewRecorderTest : NUnitFormTest
 {
     [Test]
-    public void TreeViewAfterSelect()
+    public void A010_TreeViewAfterSelect()
     {
         var form = new TreeViewTestForm();
         form.Show();

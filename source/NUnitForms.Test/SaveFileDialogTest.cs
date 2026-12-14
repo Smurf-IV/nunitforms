@@ -130,7 +130,7 @@ public class SaveFileDialogTest : NUnitFormTest
     }
 
     [Test]
-    public void CancelTest()
+    public void A010_CancelTest()
     {
         ModalFormHandler = CancelFileHandler;
         ClickSaveButton();
@@ -138,7 +138,7 @@ public class SaveFileDialogTest : NUnitFormTest
     }
 
     [Test]
-    public void SaveTest()
+    public void A020_SaveTest()
     {
         ModalFormHandler = SaveFileHandler;
 
@@ -151,7 +151,7 @@ public class SaveFileDialogTest : NUnitFormTest
 
 
     [Test]
-    public void SaveWithDefaultFile()
+    public void A030_SaveWithDefaultFile()
     {
         ModalFormHandler = SaveDefaultFileHandler;
 

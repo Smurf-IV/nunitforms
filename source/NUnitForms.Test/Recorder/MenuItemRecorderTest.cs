@@ -49,7 +49,7 @@ namespace NUnit.WinForms.Test.Recorder;
 public class MenuItemRecorderTest : NUnitFormTest
 {
     [Test]
-    public void MenuItemClick()
+    public void A010_MenuItemClick()
     {
         var form = new ContextMenuTestForm();
         form.Show();

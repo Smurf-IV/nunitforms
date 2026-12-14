@@ -46,7 +46,7 @@ public class DialogWithNoHandlerTest : NUnitFormTest
 
 
     [Test]
-    public void TestAcceptButton()
+    public void A010_TestAcceptButton()
     {
         ModalFormHandler =
             delegate
@@ -62,7 +62,7 @@ public class DialogWithNoHandlerTest : NUnitFormTest
     }
 
     [Test]
-    public void TestRejectButton()
+    public void A020_TestRejectButton()
     {
         ModalFormHandler =
             delegate

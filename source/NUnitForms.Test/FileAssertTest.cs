@@ -59,7 +59,7 @@ public class FileAssertTest
     }
 
     [Test]
-    public void NonExistentFilesReturnFalse()
+    public void A010_NonExistentFilesReturnFalse()
     {
         string file1 = Path.Combine(_tempDir, "file1.bin");
         string file2 = Path.Combine(_tempDir, "file2.bin");
@@ -72,7 +72,7 @@ public class FileAssertTest
     }
 
     [Test]
-    public void IdenticalFilesReturnTrue()
+    public void A020_IdenticalFilesReturnTrue()
     {
         string file1 = Path.Combine(_tempDir, "file1.bin");
         string file2 = Path.Combine(_tempDir, "file2.bin");
@@ -85,7 +85,7 @@ public class FileAssertTest
     }
 
     [Test]
-    public void DifferentFilesReturnFalse()
+    public void A030_DifferentFilesReturnFalse()
     {
         string file1 = Path.Combine(_tempDir, "file1.bin");
         string file2 = Path.Combine(_tempDir, "file2.bin");
@@ -97,7 +97,7 @@ public class FileAssertTest
     }
 
     [Test]
-    public void EmptyFilesReturnTrue()
+    public void A040_EmptyFilesReturnTrue()
     {
         string file1 = Path.Combine(_tempDir, "empty1.bin");
         string file2 = Path.Combine(_tempDir, "empty2.bin");

@@ -45,7 +45,7 @@ namespace NUnit.WinForms.Test.Recorder;
 public class MultipleFormsTest : NUnitFormTest
 {
     [Test]
-    public void EventCausesAnother()
+    public void A010_EventCausesAnother()
     {
         using var form = new MultiForm();
         form.Show();
@@ -76,7 +76,7 @@ public void Test()
     }
 
     [Test]
-    public void FormClose()
+    public void A020_FormClose()
     {
         using var form = new MultiForm();
         form.Show();
@@ -102,7 +102,7 @@ public void Test()
     }
 
     [Test]
-    public void MultipleForms()
+    public void A030_MultipleForms()
     {
         using var form = new MultiForm();
         form.Show();
@@ -130,7 +130,7 @@ public void Test()
     }
 
     [Test]
-    public void NamesShouldAdapt()
+    public void A040_NamesShouldAdapt()
     {
         using var form = new MultiForm();
         form.Show();

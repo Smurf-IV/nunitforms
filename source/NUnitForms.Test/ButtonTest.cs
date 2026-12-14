@@ -56,7 +56,7 @@ public class ButtonTest : NUnitFormTest
     }
 
     [Test]
-    public void ButtonClick()
+    public void A010_ButtonClick()
     {
         Assert.AreEqual("0", label.Text);
         button.Click();
@@ -64,27 +64,27 @@ public class ButtonTest : NUnitFormTest
     }
 
     [Test]
-    public void ButtonText()
+    public void A020_ButtonText()
     {
         Assert.AreEqual("button1", button.Text);
     }
 
     [Test]
-    public void Click_ThrowsException_IfNotEnabled()
+    public void A030_Click_ThrowsException_IfNotEnabled()
     {
         button.Properties.Enabled = false;
         Assert.Throws<ControlNotEnabledException>(() => button.Click());
     }
 
     [Test]
-    public void Click_ThrowsException_IfNotVisible()
+    public void A040_Click_ThrowsException_IfNotVisible()
     {
         button.Properties.Visible = false;
         Assert.Throws<ControlNotVisibleException>(() => button.Click());
     }
 
     [Test]
-    public void ClickEventIsRaised()
+    public void A050_ClickEventIsRaised()
     {
         Assert.AreEqual("0", label.Text);
         button.FireEvent("Click");
@@ -92,10 +92,10 @@ public class ButtonTest : NUnitFormTest
     }
 
     [Test]
-    public void ClickEventIsRaisedWithArguments()
+    public void A060_ClickEventIsRaisedWithArguments()
     {
         Assert.AreEqual("0", label.Text);
-        button.FireEvent("Click", new EventArgs());
+        button.FireEvent("Click", EventArgs.Empty);
         Assert.AreEqual("1", label.Text);
     }
 }

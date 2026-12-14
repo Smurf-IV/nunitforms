@@ -60,7 +60,7 @@ public class TextBoxTest : NUnitFormTest
     }
 
     [Test]
-    public void DataSetBinding()
+    public void A010_DataSetBinding()
     {
         var f = new TextBoxDataSetBindingTestForm();
         f.Show();
@@ -76,7 +76,7 @@ public class TextBoxTest : NUnitFormTest
     }
 
     [Test]
-    public void DataSetBindingWithGenericPropertySetter()
+    public void A020_DataSetBindingWithGenericPropertySetter()
     {
         var f = new TextBoxDataSetBindingTestForm();
         f.Show();
@@ -92,7 +92,7 @@ public class TextBoxTest : NUnitFormTest
     }
 
     [Test]
-    public void TextBox()
+    public void A030_TextBox()
     {
         var f = new TextBoxTestForm();
         f.Show();

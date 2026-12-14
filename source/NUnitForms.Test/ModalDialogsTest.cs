@@ -73,7 +73,7 @@ public class ModalDialogsTest : NUnitFormTest
     }
 
     [Test]
-    public void NoModalFound()
+    public void A010_NoModalFound()
     {
         var ex = Assert.Throws<ControlNotVisibleException>(() =>
         {
@@ -85,21 +85,21 @@ public class ModalDialogsTest : NUnitFormTest
     }
 
     [Test]
-    public void TestMessageBoxCancel()
+    public void A020_TestMessageBoxCancel()
     {
         DialogBoxHandler = MessageBoxCancelHandler;
         MessageBox.Show("test string", "caption", MessageBoxButtons.OKCancel);
     }
 
     [Test]
-    public void TestMessageBoxOK()
+    public void A030_TestMessageBoxOK()
     {
         DialogBoxHandler = MessageBoxOkHandler;
         MessageBox.Show("test string", "caption");
     }
 
     [Test]
-    public void TestOKCancelMessageBox()
+    public void A040_TestOKCancelMessageBox()
     {
         DialogBoxHandler = OKAndCancelHandler;
         Assert.AreEqual(DialogResult.Cancel,
@@ -107,14 +107,14 @@ public class ModalDialogsTest : NUnitFormTest
     }
 
     [Test]
-    public void TestSimpleMessageBox()
+    public void A050_TestSimpleMessageBox()
     {
         DialogBoxHandler = SimpleOKHandler;
         Assert.AreEqual(DialogResult.OK, MessageBox.Show("Just An OK Button", "JustOK", MessageBoxButtons.OK));
     }
 
     [Test]
-    public void UnexpectedModalIsClosedAndFails()
+    public void A060_UnexpectedModalIsClosedAndFails()
     {
         MessageBox.Show("I didn't expect this!", "blah");
         var ex = Assert.Throws<FormsTestAssertionException>(Verify);
@@ -122,7 +122,7 @@ public class ModalDialogsTest : NUnitFormTest
     }
 
     [Test]
-    public void UnexpectedModalIsClosedAndFailsNoTitle()
+    public void A070_UnexpectedModalIsClosedAndFailsNoTitle()
     {
         MessageBox.Show("I didn't expect this!"); // no title specified
         var ex = Assert.Throws<FormsTestAssertionException>(Verify);

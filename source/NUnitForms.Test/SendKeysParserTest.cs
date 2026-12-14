@@ -40,7 +40,7 @@ namespace NUnit.WinForms.Test;
 public class SendKeysParserTest
 {
     [Test]
-    public void GroupExtraction()
+    public void A010_GroupExtraction()
     {
         ISendKeysParser parser = new SendKeysParser("111+(aaa)22+^(bbb)33{{}4%(a)");
 
@@ -58,7 +58,7 @@ public class SendKeysParserTest
     }
 
     [Test]
-    public void ShiftModifier()
+    public void A020_ShiftModifier()
     {
         ISendKeysParser parser = new SendKeysParser("a+bc");
 
@@ -71,7 +71,7 @@ public class SendKeysParserTest
     }
 
     [Test]
-    public void ControlModifier()
+    public void A030_ControlModifier()
     {
         ISendKeysParser parser = new SendKeysParser("a^bc");
 
@@ -84,7 +84,7 @@ public class SendKeysParserTest
     }
 
     [Test]
-    public void AltModifier()
+    public void A040_AltModifier()
     {
         ISendKeysParser parser = new SendKeysParser("a%bc");
 
@@ -97,7 +97,7 @@ public class SendKeysParserTest
     }
 
     [Test]
-    public void Key_BACKSPACE()
+    public void A050_Key_BACKSPACE()
     {
         AssertKeywordIsParsedAs("{BACKSPACE}", Keys.Back);
         AssertKeywordIsParsedAs("{BS}", Keys.Back);
@@ -105,14 +105,14 @@ public class SendKeysParserTest
     }
 
     [Test]
-    public void Key_BREAK()
+    public void A060_Key_BREAK()
     {
         // Need to confirm correct key code
         AssertKeywordIsParsedAs("{BREAK}", Keys.None);
     }
 
     [Test]
-    public void Key_CAPSLOCK()
+    public void A070_Key_CAPSLOCK()
     {
         // Need to confirm correct key code
         AssertKeywordIsParsedAs("{CAPSLOCK}", Keys.Capital);
@@ -120,115 +120,115 @@ public class SendKeysParserTest
     }
 
     [Test]
-    public void Key_DELETE()
+    public void A080_Key_DELETE()
     {
         AssertKeywordIsParsedAs("{DELETE}", Keys.Delete);
         AssertKeywordIsParsedAs("{DEL}", Keys.Delete);
     }
 
     [Test]
-    public void Key_DOWN()
+    public void A090_Key_DOWN()
     {
         AssertKeywordIsParsedAs("{DOWN}", Keys.Down);
     }
 
     [Test]
-    public void Key_END()
+    public void A100_Key_END()
     {
         AssertKeywordIsParsedAs("{END}", Keys.End);
     }
 
     [Test]
-    public void Key_ENTER()
+    public void A110_Key_ENTER()
     {
         AssertKeywordIsParsedAs("{ENTER}", Keys.Enter);
     }
 
     [Test]
-    public void Key_ESC()
+    public void A120_Key_ESC()
     {
         AssertKeywordIsParsedAs("{ESC}", Keys.Escape);
     }
 
     [Test]
-    public void Key_HELP()
+    public void A130_Key_HELP()
     {
         AssertKeywordIsParsedAs("{HELP}", Keys.Help);
     }
 
     [Test]
-    public void Key_HOME()
+    public void A140_Key_HOME()
     {
         AssertKeywordIsParsedAs("{HOME}", Keys.Home);
     }
 
     [Test]
-    public void Key_INSERT()
+    public void A150_Key_INSERT()
     {
         AssertKeywordIsParsedAs("{INSERT}", Keys.Insert);
         AssertKeywordIsParsedAs("{INS}", Keys.Insert);
     }
 
     [Test]
-    public void Key_LEFT()
+    public void A160_Key_LEFT()
     {
         AssertKeywordIsParsedAs("{LEFT}", Keys.Left);
     }
 
     [Test]
-    public void Key_NUMLOCK()
+    public void A170_Key_NUMLOCK()
     {
         AssertKeywordIsParsedAs("{NUMLOCK}", Keys.NumLock);
     }
 
     [Test]
-    public void Key_PGDN()
+    public void A180_Key_PGDN()
     {
         // Need to find the virtual key code
         AssertKeywordIsParsedAs("{PGDN}", Keys.None);
     }
 
     [Test]
-    public void Key_PGUP()
+    public void A190_Key_PGUP()
     {
         // Need to find the virtual key code
         AssertKeywordIsParsedAs("{PGUP}", Keys.None);
     }
 
     [Test]
-    public void Key_PRTSC()
+    public void A200_Key_PRTSC()
     {
         // Need to find the virtual key code
         AssertKeywordIsParsedAs("{PRTSC}", Keys.None);
     }
 
     [Test]
-    public void Key_RIGHT()
+    public void A210_Key_RIGHT()
     {
         AssertKeywordIsParsedAs("{RIGHT}", Keys.Right);
     }
 
     [Test]
-    public void Key_SCROLLLOCK()
+    public void A220_Key_SCROLLLOCK()
     {
         // Need to find the virtual key code
         AssertKeywordIsParsedAs("{SCROLLLOCK}", Keys.None);
     }
 
     [Test]
-    public void Key_SPACE()
+    public void A230_Key_SPACE()
     {
         AssertKeywordIsParsedAs("{SPACE}", Keys.Space);
     }
 
     [Test]
-    public void Key_TAB()
+    public void A240_Key_TAB()
     {
         AssertKeywordIsParsedAs("{TAB}", Keys.Tab);
     }
 
     [Test]
-    public void Key_UP()
+    public void A250_Key_UP()
     {
         // Need to find the virtual key code
         AssertKeywordIsParsedAs("{UP}", Keys.Up);
@@ -246,7 +246,7 @@ public class SendKeysParserTest
     }
 
     [Test]
-    public void Key_FunctionKeys()
+    public void A260_Key_FunctionKeys()
     {
         ISendKeysParser parser = new SendKeysParser("{F1}{F2}{F3}{F4}{F5}{F6}{F7}{F8}{F9}{F10}{F11}{F12}{F13}{F14}{F15}{F16}");
 

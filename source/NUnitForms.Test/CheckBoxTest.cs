@@ -54,7 +54,7 @@ public class CheckBoxTest : NUnitFormTest
     }
 
     [Test]
-    public void Check()
+    public void A010_Check()
     {
         Assert.AreEqual("default", label.Text);
         checkBox.Check();
@@ -63,7 +63,7 @@ public class CheckBoxTest : NUnitFormTest
     }
 
     [Test]
-    public void ToggleWithValue()
+    public void A020_ToggleWithValue()
     {
         checkBox.Check(true);
         Assert.IsTrue(checkBox.Checked);
@@ -74,7 +74,7 @@ public class CheckBoxTest : NUnitFormTest
     }
 
     [Test]
-    public void UnCheck()
+    public void A030_UnCheck()
     {
         Assert.AreEqual("default", label.Text);
         checkBox.UnCheck();
@@ -83,7 +83,7 @@ public class CheckBoxTest : NUnitFormTest
     }
 
     [Test]
-    public void UnCheck2()
+    public void A040_UnCheck2()
     {
         Assert.AreEqual("default", label.Text);
         checkBox.Check();

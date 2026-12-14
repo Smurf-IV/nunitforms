@@ -76,7 +76,7 @@ public class DatabindingTest : NUnitFormTest
     }
 
     [Test]
-    public void CheckBoxDataSetBinding()
+    public void A010_CheckBoxDataSetBinding()
     {
         using var f = new CheckBoxDataSetBindingTestForm();
         f.Show();
@@ -91,7 +91,7 @@ public class DatabindingTest : NUnitFormTest
     }
 
     [Test]
-    public void DataSetBindingWithGenericPropertySetter()
+    public void A020_DataSetBindingWithGenericPropertySetter()
     {
         using var f = new TextBoxDataSetBindingTestForm();
         f.Show();
@@ -106,7 +106,7 @@ public class DatabindingTest : NUnitFormTest
     }
 
     [Test]
-    public void TextBoxDataSetBinding()
+    public void A030_TextBoxDataSetBinding()
     {
         using var f = new TextBoxDataSetBindingTestForm();
         f.Show();

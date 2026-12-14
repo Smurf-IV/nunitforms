@@ -45,7 +45,7 @@ namespace NUnit.WinForms.Test.Recorder;
 public class AppFormTest
 {
     [Test]
-    public void LoadAssemblyPopulatesSelectorWithFormsAndOpensSelection()
+    public void A010_LoadAssemblyPopulatesSelectorWithFormsAndOpensSelection()
     {
         using var app = new AppForm();
 
@@ -60,7 +60,7 @@ public class AppFormTest
     }
 
     [Test]
-    public void FileMenuExposesLoadOnEveryTargetFramework()
+    public void A020_FileMenuExposesLoadOnEveryTargetFramework()
     {
         using var app = new AppForm();
 

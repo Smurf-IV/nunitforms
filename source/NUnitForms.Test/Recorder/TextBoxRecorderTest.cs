@@ -47,7 +47,7 @@ namespace NUnit.WinForms.Test.Recorder;
 public class TextBoxRecorderTest : NUnitFormTest
 {
     [Test]
-    public void ProgrammaticallyChangeTextIsNotRecorded()
+    public void A010_ProgrammaticallyChangeTextIsNotRecorded()
     {
         Form form = new TextBoxTestForm();
         form.Show();
@@ -61,7 +61,7 @@ public class TextBoxRecorderTest : NUnitFormTest
     }
 
     [Test]
-    public void ProgrammaticallyChangeTextIsNotRecordedTwoBoxes()
+    public void A020_ProgrammaticallyChangeTextIsNotRecordedTwoBoxes()
     {
         Form form = new TextBoxTestForm();
         form.Show();
@@ -83,7 +83,7 @@ public class TextBoxRecorderTest : NUnitFormTest
     /// Tests text entry events.
     ///</summary>
     [Test]
-    public void TextBoxEnter()
+    public void A030_TextBoxEnter()
     {
         Form form = new TextBoxTestForm();
         form.Show();
@@ -112,7 +112,7 @@ public void Test()
     /// Tests multiline text entry events.
     ///</summary>
     [Test]
-    public void TextBoxEnterMultiline()
+    public void A040_TextBoxEnterMultiline()
     {
         Form form = new TextBoxTestForm();
         form.Show();

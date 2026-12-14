@@ -42,7 +42,7 @@ namespace NUnit.WinForms.Test.Recorder;
 public class ToolStripComboBoxRecorderTest : NUnitFormTest
 {
     [Test]
-    public void ToolStripComboBoxEnter()
+    public void A010_ToolStripComboBoxEnter()
     {
         using var form = new TestForms.ToolStripComboBoxTestForm();
         form.Show();
@@ -68,7 +68,7 @@ public void Test()
     }
 
     [Test]
-    public void ToolStripComboBoxEnterAndSelect()
+    public void A020_ToolStripComboBoxEnterAndSelect()
     {
         using var form = new TestForms.ToolStripComboBoxTestForm();
         form.Show();
@@ -99,7 +99,7 @@ public void Test()
     }
 
     [Test]
-    public void ToolStripComboBoxSelect()
+    public void A030_ToolStripComboBoxSelect()
     {
         using var form = new TestForms.ToolStripComboBoxTestForm();
         form.Show();

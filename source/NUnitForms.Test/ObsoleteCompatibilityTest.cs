@@ -51,7 +51,7 @@ namespace NUnit.WinForms.Test;
 public class ObsoleteCompatibilityTest : NUnitFormTest
 {
     [Test]
-    public void ParameterlessFileDialogLookupRemainsAvailableToDerivedTesters()
+    public void A010_ParameterlessFileDialogLookupRemainsAvailableToDerivedTesters()
     {
         var method = typeof(FileDialogTester).GetMethod("FindFileDialog",
             BindingFlags.Static | BindingFlags.NonPublic, null, Type.EmptyTypes, null);
@@ -65,7 +65,7 @@ public class ObsoleteCompatibilityTest : NUnitFormTest
     }
 
     [Test]
-    public void LegacyHandlerCanInstallModernHandlerForNextModal()
+    public void A020_LegacyHandlerCanInstallModernHandlerForNextModal()
     {
         using var tester = new ModalFormTester();
         using var form = new Form();
@@ -92,7 +92,7 @@ public class ObsoleteCompatibilityTest : NUnitFormTest
     }
 
     [Test]
-    public void LegacyVerificationIncludesUnexpectedModernModals()
+    public void A030_LegacyVerificationIncludesUnexpectedModernModals()
     {
         using var tester = new ModalFormTester();
         using var form = new Form();
@@ -112,7 +112,7 @@ public class ObsoleteCompatibilityTest : NUnitFormTest
     }
 
     [Test]
-    public void LegacyModalHandlerCanMatchManagedFormCaption()
+    public void A040_LegacyModalHandlerCanMatchManagedFormCaption()
     {
         using var tester = new ModalFormTester();
         using var form = new Form { Name = "FormName", Text = "FormCaption" };
@@ -131,7 +131,7 @@ public class ObsoleteCompatibilityTest : NUnitFormTest
     }
 
     [Test]
-    public void LegacyModalHandlerPrefersFormNameWhenBothMatch()
+    public void A050_LegacyModalHandlerPrefersFormNameWhenBothMatch()
     {
         using var tester = new ModalFormTester();
         using var form = new Form { Name = "FormName", Text = "FormCaption" };
@@ -151,7 +151,7 @@ public class ObsoleteCompatibilityTest : NUnitFormTest
     }
 
     [Test]
-    public void VerificationDrainsMessagesWithLegacyHandlerRegistered()
+    public void A060_VerificationDrainsMessagesWithLegacyHandlerRegistered()
     {
         using var control = new Control();
         _ = control.Handle;
@@ -167,7 +167,7 @@ public class ObsoleteCompatibilityTest : NUnitFormTest
     }
 
     [Test]
-    public void LegacyMessageBoxTesterFindsTheNamedDialog()
+    public void A070_LegacyMessageBoxTesterFindsTheNamedDialog()
     {
         var title = $"NUnitFormsMessage_{Guid.NewGuid():N}";
         string? actualTitle = null;
@@ -208,7 +208,7 @@ public class ObsoleteCompatibilityTest : NUnitFormTest
     }
 
     [Test]
-    public void StringConstructorFindsDialogWithConfiguredTitle()
+    public void A080_StringConstructorFindsDialogWithConfiguredTitle()
     {
         var title = $"NUnitFormsConfigured_{Guid.NewGuid():N}";
         Exception? lookupException = null;
@@ -235,7 +235,7 @@ public class ObsoleteCompatibilityTest : NUnitFormTest
     }
 
     [Test]
-    public void ClassicOpenDialogLaunchedFromFormCanBeCancelled()
+    public void A090_ClassicOpenDialogLaunchedFromFormCanBeCancelled()
     {
         using var form = new TestForms.OpenFileDialogTestForm();
         form.Show();
@@ -248,7 +248,7 @@ public class ObsoleteCompatibilityTest : NUnitFormTest
 
     [Test]
     [TestCaseSource(nameof(FileDialogTesterTypes))]
-    public void StringConstructorFindsDialogByTitle(Type testerType)
+    public void A100_StringConstructorFindsDialogByTitle(Type testerType)
     {
         ThrowHelper.ThrowIfNull(testerType);
         var title = $"NUnitFormsDialog_{Guid.NewGuid():N}";
@@ -279,7 +279,7 @@ public class ObsoleteCompatibilityTest : NUnitFormTest
     }
 
     [Test]
-    public void StringConstructorDoesNotSelectAnotherVisibleDialogWhenTitleIsMissing()
+    public void A110_StringConstructorDoesNotSelectAnotherVisibleDialogWhenTitleIsMissing()
     {
         Exception? lookupException = null;
         ModalFormHandler = (_, handle, _) =>
@@ -306,7 +306,7 @@ public class ObsoleteCompatibilityTest : NUnitFormTest
     }
 
     [Test]
-    public void HandleConstructorTargetsDialogWithCustomTitle()
+    public void A120_HandleConstructorTargetsDialogWithCustomTitle()
     {
         var title = $"NUnitFormsHandle_{Guid.NewGuid():N}";
         Exception? lookupException = null;
@@ -334,7 +334,7 @@ public class ObsoleteCompatibilityTest : NUnitFormTest
     }
 
     [Test]
-    public void ZeroHandleConstructorRetainsDefaultDialogDiscovery()
+    public void A130_ZeroHandleConstructorRetainsDefaultDialogDiscovery()
     {
         Exception? lookupException = null;
         ModalFormHandler = (_, handle, _) =>
@@ -358,7 +358,7 @@ public class ObsoleteCompatibilityTest : NUnitFormTest
     }
 
     [Test]
-    public void LegacyNamedHandlersRemainRegisteredForSubsequentModals()
+    public void A140_LegacyNamedHandlersRemainRegisteredForSubsequentModals()
     {
         using var firstForm = CreateModalForm("LegacyFirst");
         using var secondForm = CreateModalForm("LegacySecond");
@@ -388,7 +388,7 @@ public class ObsoleteCompatibilityTest : NUnitFormTest
     }
 
     [Test]
-    public void ModernOneShotHandlerCanRegisterTheNextModalHandler()
+    public void A150_ModernOneShotHandlerCanRegisterTheNextModalHandler()
     {
         using var firstForm = CreateModalForm("ModernFirst");
         using var secondForm = CreateModalForm("ModernSecond");
@@ -418,7 +418,7 @@ public class ObsoleteCompatibilityTest : NUnitFormTest
     }
 
     [Test]
-    public void LegacyFileDialogHandlerHonorsExpectedFalse()
+    public void A160_LegacyFileDialogHandlerHonorsExpectedFalse()
     {
         string title = FileDialogTester.InitialFileDialogName;
 

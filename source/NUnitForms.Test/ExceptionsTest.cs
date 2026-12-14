@@ -41,28 +41,28 @@ namespace NUnit.WinForms.Test;
 public class ExceptionsTest
 {
     [Test]
-    public void AmbiguousNameExceptionTest()
+    public void A010_AmbiguousNameExceptionTest()
     {
         var ex = new AmbiguousNameException("Multiple controls found");
         Assert.AreEqual("Multiple controls found", ex.Message);
     }
 
     [Test]
-    public void ControlNotEnabledExceptionTest()
+    public void A020_ControlNotEnabledExceptionTest()
     {
         var ex = new ControlNotEnabledException("Control disabled");
         Assert.AreEqual("Control disabled", ex.Message);
     }
 
     [Test]
-    public void ControlNotVisibleExceptionTest()
+    public void A030_ControlNotVisibleExceptionTest()
     {
         var ex = new ControlNotVisibleException("Control invisible");
         Assert.AreEqual("Control invisible", ex.Message);
     }
 
     [Test]
-    public void FormsTestAssertionExceptionTest()
+    public void A040_FormsTestAssertionExceptionTest()
     {
         var inner = new InvalidOperationException("Inner error");
         var ex = new FormsTestAssertionException("Assertion failed", inner);
@@ -71,21 +71,21 @@ public class ExceptionsTest
     }
 
     [Test]
-    public void KeyboardSequenceExceptionTest()
+    public void A050_KeyboardSequenceExceptionTest()
     {
         var ex = new KeyboardSequenceException();
         Assert.IsNotNull(ex);
     }
 
     [Test]
-    public void NoSuchControlExceptionTest()
+    public void A060_NoSuchControlExceptionTest()
     {
         var ex = new NoSuchControlException("Control not found");
         Assert.AreEqual("Control not found", ex.Message);
     }
 
     [Test]
-    public void StandardExceptionConstructorsAreAvailableAndPreserveInnerException()
+    public void A070_StandardExceptionConstructorsAreAvailableAndPreserveInnerException()
     {
         AssertStandardConstructors(
             new AmbiguousNameException(),

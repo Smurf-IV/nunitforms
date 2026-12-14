@@ -40,7 +40,7 @@ namespace NUnit.WinForms.Test;
 public class ToolStripDropDownButtonTest : NUnitFormTest
 {
     [Test]
-    public void ClickDropDownItem()
+    public void A010_ClickDropDownItem()
     {
         using var form = new TestForms.ToolStripDropDownButtonTestForm();
         form.Show();
@@ -51,7 +51,7 @@ public class ToolStripDropDownButtonTest : NUnitFormTest
     }
 
     [Test]
-    public void MainToolbar()
+    public void A020_MainToolbar()
     {
         using var form = new TestForms.ToolStripDropDownButtonTestForm();
         form.Show();

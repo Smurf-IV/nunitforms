@@ -71,7 +71,7 @@ public class ListViewTest : NUnitFormTest
     }
 
     [Test]
-    public void AllowSingleSelectonly()
+    public void A010_AllowSingleSelectonly()
     {
         listViewDetails.Properties.MultiSelect = false;
         listViewDetails.Items.AddRange(ColorList());
@@ -87,7 +87,7 @@ public class ListViewTest : NUnitFormTest
     }
 
     [Test]
-    public void ColorSelectionTest()
+    public void A020_ColorSelectionTest()
     {
         listViewForm.Show();
         listViewDetails.Items.AddRange(ColorList());
@@ -97,7 +97,7 @@ public class ListViewTest : NUnitFormTest
     }
 
     [Test]
-    public void ShowListViewForm()
+    public void A030_ShowListViewForm()
     {
         listViewForm.Show();
         Assert.IsTrue(listViewDetails.Properties.Visible);

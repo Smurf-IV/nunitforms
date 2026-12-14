@@ -42,7 +42,7 @@ namespace NUnit.WinForms.Test;
 public class UtilTest
 {
     [Test]
-    public void SafeRemoveSpacesTest()
+    public void A010_SafeRemoveSpacesTest()
     {
         Assert.AreEqual(string.Empty, Strings.SafeRemoveSpaces(null));
         Assert.AreEqual(string.Empty, Strings.SafeRemoveSpaces("   "));
@@ -51,21 +51,21 @@ public class UtilTest
     }
 
     [Test]
-    public void TypesHasPublicPropertiesTest()
+    public void A020_TypesHasPublicPropertiesTest()
     {
         Assert.IsTrue(Types.HasPublicProperties(typeof(SampleWithProperties)));
         Assert.IsFalse(Types.HasPublicProperties(typeof(SampleWithoutProperties)));
     }
 
     [Test]
-    public void TypesGetEventNamesTest()
+    public void A030_TypesGetEventNamesTest()
     {
         ICollection<string> eventNames = Types.GetEventNames(typeof(SampleWithEvents));
         Assert.IsTrue(eventNames.Contains("CustomEvent"));
     }
 
     [Test]
-    public void EventHelperCallTest()
+    public void A040_EventHelperCallTest()
     {
         var target = new SampleMethodTarget();
         object result = EventHelper.Call(target, "AddNumbers", [2, 3]);
@@ -73,7 +73,7 @@ public class UtilTest
     }
 
     [Test]
-    public void ThrowHelperNullChecksTest()
+    public void A050_ThrowHelperNullChecksTest()
     {
         object notNull = new();
         var typedNotNull = "not null";
@@ -88,7 +88,7 @@ public class UtilTest
     }
 
     [Test]
-    public void ThrowHelperArgumentExceptionsTest()
+    public void A060_ThrowHelperArgumentExceptionsTest()
     {
         Assert.Throws<ArgumentException>(() => ThrowHelper.ThrowArgumentException("paramName", "message"));
         Assert.Throws<ArgumentOutOfRangeException>(() => ThrowHelper.ThrowArgumentOutOfRangeException("param", -1, "must be non-negative"));

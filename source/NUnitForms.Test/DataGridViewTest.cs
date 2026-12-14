@@ -52,14 +52,14 @@ public class DataGridViewTest : NUnitFormTest
     }
 
     [Test]
-    public void GridProperties()
+    public void A010_GridProperties()
     {
         Assert.AreEqual(1, grid.Properties.Columns.Count);
         Assert.AreEqual(1, grid.Properties.RowCount);
     }
 
     [Test]
-    public void GridEventResponse()
+    public void A020_GridEventResponse()
     {
         Assert.AreEqual("Initial", label.Text);
         grid.FireEvent("CellClick", new DataGridViewCellEventArgs(0, 0));

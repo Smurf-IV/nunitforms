@@ -82,7 +82,7 @@ public class OpenFileDialogTestOld : NUnitFormTest
     /// Tests cancelling.
     ///</summary>
     [Test]
-    public void CancelTest()
+    public void A010_CancelTest()
     {
         var label1 = new LabelTester("lblFileName");
         ExpectFileDialog("CancelFileHandler");
@@ -95,7 +95,7 @@ public class OpenFileDialogTestOld : NUnitFormTest
     /// Tests opening a file.
     ///</summary>
     [Test]
-    public void OpenTest()
+    public void A020_OpenTest()
     {
         var label1 = new LabelTester("lblFileName");
         ExpectFileDialog("OpenFileHandler");

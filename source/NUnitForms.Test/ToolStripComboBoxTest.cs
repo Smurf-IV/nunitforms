@@ -42,7 +42,7 @@ namespace NUnit.WinForms.Test;
 public class ToolStripComboBoxTest : NUnitFormTest
 {
     [Test]
-    public void MainToolbar()
+    public void A010_MainToolbar()
     {
         using var form = new TestForms.ToolStripComboBoxTestForm();
         form.Show();

@@ -44,7 +44,7 @@ namespace NUnit.WinForms.Test.Recorder;
 public class ComboBoxRecorderTest : NUnitFormTest
 {
     [Test]
-    public void ComboBoxEnter()
+    public void A010_ComboBoxEnter()
     {
         using Form f = new ComboBoxTestForm();
         f.Show();
@@ -71,7 +71,7 @@ public void Test()
     }
 
     [Test]
-    public void ComboBoxEnterAndSelect()
+    public void A020_ComboBoxEnterAndSelect()
     {
         using Form f = new ComboBoxTestForm();
         f.Show();
@@ -104,7 +104,7 @@ public void Test()
     }
 
     [Test]
-    public void ComboBoxSelect()
+    public void A030_ComboBoxSelect()
     {
         using Form f = new ComboBoxTestForm();
         f.Show();

@@ -43,7 +43,7 @@ namespace NUnit.WinForms.Test.Recorder;
 public class NameResolverTest : NUnitFormTest
 {
     [Test]
-    public void AmbiguousButton()
+    public void A010_AmbiguousButton()
     {
         using var form = new TestForms.AmbiguousNameForm();
         form.Show();
@@ -70,7 +70,7 @@ public void Test()
     }
 
     [Test]
-    public void UnderscoreButton()
+    public void A020_UnderscoreButton()
     {
         using var form = new TestForms.UnderscoreNameForm();
         form.Show();

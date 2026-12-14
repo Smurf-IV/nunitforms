@@ -113,12 +113,12 @@
 
 ## Work Done
 
-- [-] Fix Unit Test projects and should be able to run on all TFM(s)
+- ✅ Fix Unit Test projects and should be able to run on all TFM(s)
     - ✅ Investigate `Explicit` marked tests, and possible fix them (Also check `Ignore`s) #39
-    - [ ] Change _test_names_ to run in declarative order (i.e. `A010_Stest_name`, `A020_Atest_name`, etc.)
+    - ✅ Change _test_names_ to run in declarative order (i.e. `A010_Stest_name`, `A020_Atest_name`, etc.)
 - ✅ Go through the `obsolete`s and fix (i.e. `OpenFileDialogTester.OpenFileDialogTester(string)`)
     - Legacy modal handlers now match a form’s caption when its name does not match, without changing existing name-based behavior. 
-- [-] Non supported winform controls will be guarded (For backward compatibility)
+- ✅ Non supported winform controls will be guarded (For backward compatibility)
 - ✅ [NUnitForms Recorder Application](./doc/Recorder.Application.md)
     - ✅ The recorder is a Windows Forms utility for turning interactions with a sample form into NUnit test code.
 - ✅ Add missing tests for

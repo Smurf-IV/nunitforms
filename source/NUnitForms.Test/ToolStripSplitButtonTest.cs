@@ -42,7 +42,7 @@ namespace NUnit.WinForms.Test;
 public class ToolStripSplitButtonTest : NUnitFormTest
 {
     [Test]
-    public void MainToolbar()
+    public void A010_MainToolbar()
     {
         using var form = new TestForms.ToolStripSplitButtonTestForm();
         form.Show();

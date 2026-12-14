@@ -43,7 +43,7 @@ namespace NUnit.WinForms.Test.Recorder;
 public class FormFactoryTest
 {
     [Test]
-    public void NewPassesCreatedConstructorDependenciesToForm()
+    public void A010_NewPassesCreatedConstructorDependenciesToForm()
     {
         using Form form = new FormFactory().New(typeof(FormWithDependency));
 

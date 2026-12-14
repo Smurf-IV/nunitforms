@@ -152,7 +152,7 @@ public class MouseControllerTest : NUnitFormTest
     }
 
     [Test]
-    public void ButtonEvents()
+    public void A010_ButtonEvents()
     {
         using var formTester = new FormTester(CurrentForm.Name);
         Mouse.UseOn(formTester);
@@ -171,7 +171,7 @@ public class MouseControllerTest : NUnitFormTest
     }
 
     [Test]
-    public void Buttons()
+    public void A020_Buttons()
     {
         using var formTester = new FormTester(CurrentForm.Name);
         Mouse.UseOn(formTester);
@@ -212,7 +212,7 @@ public class MouseControllerTest : NUnitFormTest
     }
 
     [Test]
-    public void Clicking()
+    public void A030_Clicking()
     {
         var textBox = new TextBoxTester("myTextBox", CurrentForm);
         textBox.Properties.Click += OnClick;
@@ -229,7 +229,7 @@ public class MouseControllerTest : NUnitFormTest
     }
 
     [Test]
-    public void Disposing()
+    public void A040_Disposing()
     {
         Point originalPosition = Control.MousePosition;
 
@@ -256,7 +256,7 @@ public class MouseControllerTest : NUnitFormTest
     }
 
     [Test]
-    public void DoubleClicking()
+    public void A050_DoubleClicking()
     {
         var textBox = new TextBoxTester("myTextBox", CurrentForm);
         textBox.Properties.DoubleClick += OnDoubleClick;
@@ -268,14 +268,14 @@ public class MouseControllerTest : NUnitFormTest
     }
 
     [Test]
-    public void DragEmpty()
+    public void A060_DragEmpty()
     {
         using var formTester = new FormTester(CurrentForm.Name);
         Assert.Throws<ArgumentException>(() => Mouse.Drag(new PointF(0, 0)));
     }
 
     [Test]
-    public void Dragging()
+    public void A070_Dragging()
     {
         using var formTester = new FormTester(CurrentForm.Name);
         CurrentForm.MouseMove += OnDrag;
@@ -295,21 +295,21 @@ public class MouseControllerTest : NUnitFormTest
     }
 
     [Test]
-    public void DragNull()
+    public void A080_DragNull()
     {
         using var formTester = new FormTester(CurrentForm.Name);
         Assert.Throws<ArgumentNullException>(() => Mouse.Drag(new PointF(0, 0), null));
     }
 
     [Test]
-    public void DragOdd()
+    public void A090_DragOdd()
     {
         using var formTester = new FormTester(CurrentForm.Name);
         Assert.Throws<ArgumentException>(() => Mouse.Drag(0, 0, 100, 100, 200));
     }
 
     [Test]
-    public void Hovering()
+    public void A100_Hovering()
     {
         var textBox = new TextBoxTester("myTextBox", CurrentForm);
         Mouse.UseOn(textBox);
@@ -332,13 +332,13 @@ public class MouseControllerTest : NUnitFormTest
     }
 
     [Test]
-    public void MissingControl()
+    public void A110_MissingControl()
     {
         Assert.Throws<NoSuchControlException>(() => Mouse.UseOn(new ControlTester("unknownTextBox")));
     }
 
     [Test]
-    public void Modifiers()
+    public void A120_Modifiers()
     {
         using var formTester = new FormTester(CurrentForm.Name);
 
@@ -393,21 +393,21 @@ public class MouseControllerTest : NUnitFormTest
     }
 
     [Test]
-    public void ModifiersInvalid1()
+    public void A130_ModifiersInvalid1()
     {
         using var formTester = new FormTester(CurrentForm.Name);
         Assert.Throws<ArgumentOutOfRangeException>(() => Mouse.Press(Keys.A));
     }
 
     [Test]
-    public void ModifiersInvalid2()
+    public void A140_ModifiersInvalid2()
     {
         using var formTester = new FormTester(CurrentForm.Name);
         Assert.Throws<ArgumentOutOfRangeException>(() => Mouse.Release(Keys.A));
     }
 
     [Test]
-    public void PositioningEvents()
+    public void A150_PositioningEvents()
     {
         var textBox = new TextBoxTester("myTextBox", CurrentForm);
         Mouse.UseOn(textBox);
@@ -436,7 +436,7 @@ public class MouseControllerTest : NUnitFormTest
     }
 
     [Test]
-    public void PositioningInControl()
+    public void A160_PositioningInControl()
     {
         var textBox = new TextBoxTester("myTextBox", CurrentForm);
         Mouse.UseOn(textBox);
@@ -448,7 +448,7 @@ public class MouseControllerTest : NUnitFormTest
     }
 
     [Test]
-    public void PositioningInForm()
+    public void A170_PositioningInForm()
     {
         using var formTester = new FormTester(CurrentForm.Name);
         Mouse.UseOn(formTester);
@@ -458,7 +458,7 @@ public class MouseControllerTest : NUnitFormTest
     }
 
     [Test]
-    public void PositioningUnits()
+    public void A180_PositioningUnits()
     {
         using var formTester = new FormTester(CurrentForm.Name);
         Mouse.UseOn(formTester);
@@ -502,7 +502,7 @@ public class MouseControllerTest : NUnitFormTest
     }
 
     [Test]
-    public void PositioningUnitsWorld()
+    public void A190_PositioningUnitsWorld()
     {
         using var formTester = new FormTester(CurrentForm.Name);
         Mouse.UseOn(formTester);
@@ -510,7 +510,7 @@ public class MouseControllerTest : NUnitFormTest
     }
 
     [Test]
-    public void XButtonEvents()
+    public void A200_XButtonEvents()
     {
         using var formTester = new FormTester(CurrentForm.Name);
         Mouse.UseOn(formTester);
@@ -546,7 +546,7 @@ public class MouseControllerTest : NUnitFormTest
     }
 
     [Test]
-    public void XButtons()
+    public void A210_XButtons()
     {
         using var formTester = new FormTester(CurrentForm.Name);
         Mouse.UseOn(formTester);
