@@ -182,11 +182,31 @@ internal class Desktop : IDisposable
 
     private void Destroy()
     {
-        Win32.SetThreadDesktop(realDesktopHandle);
+        RestoreDesktop(
+            realDesktopHandle,
+            testDesktopHandle,
+            shouldDisplayDesktop,
+            desktopHandle => Win32.SetThreadDesktop(desktopHandle),
+            desktopHandle => Win32.SwitchDesktop(desktopHandle),
+            desktopHandle => Win32.CloseDesktop(desktopHandle));
+    }
 
-        Switch(shouldDisplayDesktop);
+    internal static void RestoreDesktop(
+        IntPtr realDesktopHandle,
+        IntPtr testDesktopHandle,
+        bool shouldDisplayDesktop,
+        Action<IntPtr> setThreadDesktop,
+        Action<IntPtr> switchDesktop,
+        Action<IntPtr> closeDesktop)
+    {
+        setThreadDesktop(realDesktopHandle);
 
-        Win32.CloseDesktop(testDesktopHandle);
+        if (shouldDisplayDesktop)
+        {
+            switchDesktop(realDesktopHandle);
+        }
+
+        closeDesktop(testDesktopHandle);
     }
 
     private static void Switch(bool shouldSwitch)
