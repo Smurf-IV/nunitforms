@@ -106,12 +106,25 @@ public class ModalFormTester : IDisposable
     ///</summary>
     public void Dispose()
     {
+        Dispose(true);
+        GC.SuppressFinalize(this);
+    }
+
+    /// <summary>
+    /// Removes the CBT hook used to listen for modal windows.
+    /// </summary>
+    /// <param name="disposing">
+    /// <see langword="true"/> to release both managed and unmanaged resources;
+    /// <see langword="false"/> to release only unmanaged resources.
+    /// </param>
+    protected virtual void Dispose(bool disposing)
+    {
+        // The windows hook is a native resource, so it is released from both Dispose() and the finalizer.
         if (handleToHook != IntPtr.Zero)
         {
             Win32.UnhookWindowsHookEx(handleToHook);
             handleToHook = IntPtr.Zero;
         }
-        GC.SuppressFinalize(this);
     }
 
     #endregion
@@ -131,7 +144,7 @@ public class ModalFormTester : IDisposable
     /// </summary>
     ~ModalFormTester()
     {
-        Dispose();
+        Dispose(false);
     }
 
     /// <summary>

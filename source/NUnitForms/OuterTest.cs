@@ -56,6 +56,22 @@ public class OuterTest : NUnitFormTest, IDisposable
     /// </summary>
     public void Dispose()
     {
-        Verify();
+        Dispose(true);
+        GC.SuppressFinalize(this);
+    }
+
+    /// <summary>
+    /// Verifies the test and releases its resources.
+    /// </summary>
+    /// <param name="disposing">
+    /// <see langword="true"/> to release both managed and unmanaged resources;
+    /// <see langword="false"/> to release only unmanaged resources.
+    /// </param>
+    protected virtual void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            Verify();
+        }
     }
 }

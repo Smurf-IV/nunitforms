@@ -252,6 +252,22 @@ public class AlternateSendKeys : ISendKeys, IDisposable
     /// </summary>
     public void Dispose()
     {
-        ReleaseAllHeldKeys();
+        Dispose(true);
+        GC.SuppressFinalize(this);
+    }
+
+    /// <summary>
+    /// Releases any keys that remain pressed by this sender.
+    /// </summary>
+    /// <param name="disposing">
+    /// <see langword="true"/> to release both managed and unmanaged resources;
+    /// <see langword="false"/> to release only unmanaged resources.
+    /// </param>
+    protected virtual void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            ReleaseAllHeldKeys();
+        }
     }
 }

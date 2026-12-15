@@ -46,7 +46,7 @@ namespace NUnit.WinForms.Testers;
 /// Abstract base class for control and component testers that
 /// handles getting and setting properties and fields via reflection.
 ///</summary>
-public abstract class ReflectionTester
+public abstract class ReflectionTester // https://github.com/Smurf-IV/nunitforms/issues/17
 {
     private static readonly ConditionalWeakTable<Control, object> _readiedControls = new();
 

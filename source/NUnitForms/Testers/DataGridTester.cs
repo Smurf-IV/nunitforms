@@ -33,7 +33,6 @@
 #if NETFRAMEWORK
 
 using System.Windows.Forms;
-using NUnit.WinForms.Testers;
 
 #pragma warning disable IDE0130
 

@@ -34,10 +34,10 @@
 using System;
 using System.Windows.Forms;
 
-using NUnit.WinForms.Test.TestForms;
 using NUnit.Framework;
-using NUnit.WinForms;
+using NUnit.WinForms.Test.TestForms;
 using NUnit.WinForms.Testers;
+
 using CheckBoxTester = NUnit.WinForms.Testers.CheckBoxTester;
 using TextBoxTester = NUnit.WinForms.Testers.TextBoxTester;
 

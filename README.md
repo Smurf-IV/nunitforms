@@ -127,7 +127,7 @@
     - `ContainerControlTester`
     - `ContextMenuStripTester`
     - `DataGridTester`
-    - `DataGridViewTester`
+    - `DataGridViewTester` #20
     - `DateTimePickerTester`
     - `DomainUpDownTester`
     - `FlowLayoutPanelTester`

@@ -32,13 +32,14 @@
 #endregion
 
 using System;
-using System.Collections.Specialized;
 using System.Linq;
 using System.Windows.Forms;
-using NUnit.WinForms.Test.TestForms;
+
 using NUnit.Framework;
 using NUnit.WinForms.Exceptions;
+using NUnit.WinForms.Test.TestForms;
 using NUnit.WinForms.Testers;
+
 using ListBoxTester = NUnit.WinForms.Testers.ListBoxTester;
 
 

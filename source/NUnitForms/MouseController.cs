@@ -111,7 +111,7 @@ public class MouseController : IDisposable
 
     static MouseController()
     {
-        Win32.SystemParametersInfo(Win32.SPI_GETMOUSEHOVERTIME, 0, out s_hoverTime, 0);
+        _ = Win32.SystemParametersInfo(Win32.SPI_GETMOUSEHOVERTIME, 0, out s_hoverTime, 0);
         s_hoverTime += s_hoverTime / 2;
     }
 
@@ -155,7 +155,7 @@ public class MouseController : IDisposable
         ThrowHelper.ThrowIfNull(control);
         if (_mouseControl == null)
         {
-            Win32.GetCursorPos(out _originalPosition);
+            _ = Win32.GetCursorPos(out _originalPosition);
             _originalForegroundWindow = Win32.GetForegroundWindow();
         }
 
@@ -211,47 +211,62 @@ public class MouseController : IDisposable
     /// </remarks>
     public void Dispose()
     {
-        if (_mouseControl != null)
-        {
-            try
-            {
-                // Release any pressed mouse buttons.
-                MouseButtons pressedButtons = Control.MouseButtons;
-                if (pressedButtons != MouseButtons.None)
-                {
-                    Release(pressedButtons);
-                }
-            }
-            catch (AmbiguousNameException)
-            {
-            }
-            catch (NoSuchControlException)
-            {
-            }
+        Dispose(true);
+        GC.SuppressFinalize(this);
+    }
 
-            try
+    /// <summary>
+    ///   Releases the unmanaged resources used by the <see cref="MouseController"/> and optionally releases the managed resources.
+    /// </summary>
+    /// <param name="disposing">
+    ///   <see langword="true"/> to release both managed and unmanaged resources;
+    ///   <see langword="false"/> to release only unmanaged resources.
+    /// </param>
+    protected virtual void Dispose(bool disposing)
+    {
+        if (!disposing || _mouseControl == null)
+        {
+            return;
+        }
+
+        try
+        {
+            // Release any pressed mouse buttons.
+            MouseButtons pressedButtons = Control.MouseButtons;
+            if (pressedButtons != MouseButtons.None)
             {
-                if (_pressedModifiers != Keys.None)
-                {
-                    Release(_pressedModifiers);
-                }
+                Release(pressedButtons);
             }
-            catch (AmbiguousNameException)
+        }
+        catch (AmbiguousNameException)
+        {
+        }
+        catch (NoSuchControlException)
+        {
+        }
+
+        try
+        {
+            if (_pressedModifiers != Keys.None)
             {
+                Release(_pressedModifiers);
             }
-            catch (NoSuchControlException)
+        }
+        catch (AmbiguousNameException)
+        {
+        }
+        catch (NoSuchControlException)
+        {
+        }
+        finally
+        {
+            // Restore the desktop state changed while tests were using the controller.
+            Win32.SetCursorPos(_originalPosition.x, _originalPosition.y);
+            if (_originalForegroundWindow != IntPtr.Zero)
             {
+                Win32.SetForegroundWindow(_originalForegroundWindow);
             }
-            finally
-            {
-                // Restore the desktop state changed while tests were using the controller.
-                Win32.SetCursorPos(_originalPosition.x, _originalPosition.y);
-                if (_originalForegroundWindow != IntPtr.Zero)
-                {
-                    Win32.SetForegroundWindow(_originalForegroundWindow);
-                }
-                _mouseControl = null;
-            }
+            _mouseControl = null;
         }
     }
 

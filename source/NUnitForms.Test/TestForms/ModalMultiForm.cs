@@ -69,12 +69,6 @@ public class ModalMultiForm : Form
         Text = "Form";
     }
 
-    ~ModalMultiForm()
-    {
-        Dispose(false);
-    }
-
-
     /// <summary>
     /// Clean up any resources being used.
     /// </summary>
