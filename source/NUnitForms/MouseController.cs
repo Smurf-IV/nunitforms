@@ -261,7 +261,7 @@ public class MouseController : IDisposable
         finally
         {
             // Restore the desktop state changed while tests were using the controller.
-            Win32.SetCursorPos(_originalPosition.x, _originalPosition.y);
+            _ = Win32.SetCursorPos(_originalPosition.x, _originalPosition.y);
             if (_originalForegroundWindow != IntPtr.Zero)
             {
                 Win32.SetForegroundWindow(_originalForegroundWindow);
@@ -286,14 +286,14 @@ public class MouseController : IDisposable
     {
         get
         {
-            Win32.GetCursorPos(out Win32.Point p);
+            _ = Win32.GetCursorPos(out Win32.Point p);
             return _mouseControl.Convert(p, _scale);
         }
         set
         {
             _mouseControl.Focus();
             Win32.Point p = _mouseControl.Convert(value, _scale);
-            Win32.SetCursorPos(p.x, p.y);
+            _ = Win32.SetCursorPos(p.x, p.y);
             Application.DoEvents();
         }
     }
@@ -819,8 +819,12 @@ public class MouseController : IDisposable
 
         if ((buttons & MouseButtons.Left) != 0)
         {
-            int lParam = MouseControl.MakeLParam(point, _scale);
-            Win32.SendMessage(_mouseControl.Handle, Win32.WM_LBUTTONUP, IntPtr.Zero, (IntPtr)lParam);
+            IntPtr targetHandle = GetWindowUnderPoint(point, out int lParam);
+            if (targetHandle != _mouseControl.Handle)
+            {
+                Win32.ReleaseCapture();
+            }
+            Win32.SendMessage(targetHandle, Win32.WM_LBUTTONUP, IntPtr.Zero, (IntPtr)lParam);
             Application.DoEvents();
             return;
         }
@@ -1032,9 +1036,50 @@ public class MouseController : IDisposable
     private void MoveWhilePressed(PointF point)
     {
         Position = point;
-        int lParam = MouseControl.MakeLParam(point, _scale);
-        Win32.SendMessage(_mouseControl.Handle, Win32.WM_MOUSEMOVE, (IntPtr)Win32.MK_LBUTTON, (IntPtr)lParam);
+        IntPtr targetHandle = GetWindowUnderPoint(point, out int lParam);
+        Win32.SendMessage(targetHandle, Win32.WM_MOUSEMOVE, (IntPtr)Win32.MK_LBUTTON, (IntPtr)lParam);
         Application.DoEvents();
+    }
+
+    private IntPtr GetWindowUnderPoint(PointF point, out int lParam)
+    {
+        Win32.Point screenPoint = _mouseControl.Convert(point, _scale);
+        Point screenLocation = new(screenPoint.x, screenPoint.y);
+        Control? originalControl = Control.FromHandle(_mouseControl.Handle);
+        Control? targetControl = Control.FromHandle(_mouseControl.FormHandle);
+        if (targetControl != null)
+        {
+            Point clientLocation = targetControl.PointToClient(screenLocation);
+            while (targetControl.GetChildAtPoint(clientLocation) is Control child)
+            {
+                targetControl = child;
+                clientLocation = targetControl.PointToClient(screenLocation);
+            }
+
+            for (Control? ancestor = targetControl; ancestor != null; ancestor = ancestor.Parent)
+            {
+                if (ReferenceEquals(ancestor, originalControl))
+                {
+                    targetControl = originalControl;
+                    clientLocation = targetControl.PointToClient(screenLocation);
+                    break;
+                }
+            }
+
+            lParam = (clientLocation.Y << 16) | (clientLocation.X & 0xFFFF);
+            return targetControl.Handle;
+        }
+
+        targetControl = Control.FromHandle(_mouseControl.Handle);
+        if (targetControl != null)
+        {
+            Point clientLocation = targetControl.PointToClient(screenLocation);
+            lParam = (clientLocation.Y << 16) | (clientLocation.X & 0xFFFF);
+            return targetControl.Handle;
+        }
+
+        lParam = MouseControl.MakeLParam(point, _scale);
+        return _mouseControl.Handle;
     }
 
     #endregion

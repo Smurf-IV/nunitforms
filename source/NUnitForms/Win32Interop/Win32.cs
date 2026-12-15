@@ -37,6 +37,7 @@ using System.Text;
 using System.Windows.Forms;
 
 using NUnit.WinForms.Win32Interop;
+// ReSharper disable InconsistentNaming
 
 namespace NUnit.WinForms.Util;
 

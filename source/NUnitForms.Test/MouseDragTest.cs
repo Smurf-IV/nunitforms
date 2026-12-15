@@ -32,6 +32,7 @@
 
 using System.Drawing;
 using System.Threading;
+using System.Windows.Forms;
 
 using NUnit.Framework;
 using NUnit.WinForms.Test.TestForms;
@@ -56,10 +57,10 @@ public class MouseDragTest : NUnitFormTest
         using var form = new MouseDragTestForm();
         form.Show();
         var splitContainerTester = new SplitContainerTester("splitContainer", form);
-        var splitContainer = splitContainerTester.Properties;
+        SplitContainer splitContainer = splitContainerTester.Properties;
         splitContainer.PerformLayout();
 
-        var startDistance = splitContainer.SplitterDistance;
+        int startDistance = splitContainer.SplitterDistance;
         Rectangle splitter = splitContainer.SplitterRectangle;
         var startPoint = new PointF(splitter.Left + splitter.Width / 2f, splitter.Top + splitter.Height / 2f);
         var endPoint = new PointF(startPoint.X + 50, startPoint.Y);
