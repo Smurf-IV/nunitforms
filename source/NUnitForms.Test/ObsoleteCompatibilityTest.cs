@@ -388,6 +388,49 @@ public class ObsoleteCompatibilityTest : NUnitFormTest
     }
 
     [Test]
+    public void A145_LegacyModalHandlerIsNotReenteredAfterNestedMessageBox()
+    {
+        using var loginForm = new Form { Name = "LogonBoxForm", Text = "LogonBoxForm" };
+        var okButton = new Button { Name = "btnOK", Text = "OK" };
+        loginForm.Controls.Add(okButton);
+        okButton.Click += (_, _) =>
+        {
+            MessageBox.Show(loginForm, "Wrong password", "Wrong password", MessageBoxButtons.OK);
+            loginForm.DialogResult = DialogResult.OK;
+        };
+
+        var loginHandlerCalls = 0;
+        var messageBoxHandlerCalls = 0;
+#pragma warning disable CS0612, CS0618
+        ExpectModal(loginForm.Name, new ModalFormActivated(() =>
+        {
+            loginHandlerCalls++;
+            if (loginHandlerCalls == 1)
+            {
+                new ButtonTester("btnOK", loginForm).Click();
+            }
+            else
+            {
+                loginForm.Close();
+            }
+        }));
+        ExpectModal("Wrong password", new ModalFormActivated(() =>
+        {
+            messageBoxHandlerCalls++;
+            new MessageBoxTester("Wrong password").ClickOk();
+        }));
+#pragma warning restore CS0612, CS0618
+
+        Assert.That(loginForm.ShowDialog(), Is.EqualTo(DialogResult.OK));
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(loginHandlerCalls, Is.EqualTo(1));
+            Assert.That(messageBoxHandlerCalls, Is.EqualTo(1));
+        }
+    }
+
+    [Test]
     public void A150_ModernOneShotHandlerCanRegisterTheNextModalHandler()
     {
         using var firstForm = CreateModalForm("ModernFirst");
