@@ -131,22 +131,25 @@ public class ObsoleteCompatibilityTest : NUnitFormTest
     }
 
     [Test]
-    public void A050_LegacyModalHandlerPrefersFormNameWhenBothMatch()
+    public void A050_LegacyModalHandlerPrefersFormCaptionWhenBothMatch()
     {
-        using var tester = new ModalFormTester();
         using var form = new Form { Name = "FormName", Text = "FormCaption" };
         string? matched = null;
 #pragma warning disable CS0612, CS0618
-        tester.ExpectModal(form.Name, () => matched = "name");
-        tester.ExpectModal(form.Text, () => matched = "caption", expected: false);
+        ExpectModal(form.Name, () => matched = "name", expected: false);
+        ExpectModal(form.Text, () =>
+        {
+            matched = "caption";
+            form.Close();
+        });
 #pragma warning restore CS0612, CS0618
 
-        InvokeModal(tester, form.Name, form);
+        form.ShowDialog();
 
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(matched, Is.EqualTo("name"));
-            Assert.That(tester.Verify().AllModalsShown, Is.True);
+            Assert.That(matched, Is.EqualTo("caption"));
+            Assert.DoesNotThrow(Verify);
         }
     }
 
@@ -431,7 +434,23 @@ public class ObsoleteCompatibilityTest : NUnitFormTest
     }
 
     [Test]
-    public void A150_ModernOneShotHandlerCanRegisterTheNextModalHandler()
+    public void A150_ModalListenerPassesManagedFormCaptionToHandler()
+    {
+        using var form = new Form { Name = "FormName", Text = "FormCaption" };
+        string? activatedName = null;
+        ModalFormHandler = (name, _, activatedForm) =>
+        {
+            activatedName = name;
+            activatedForm.Close();
+        };
+
+        form.ShowDialog();
+
+        Assert.That(activatedName, Is.EqualTo(form.Text));
+    }
+
+    [Test]
+    public void A160_ModernOneShotHandlerCanRegisterTheNextModalHandler()
     {
         using var firstForm = CreateModalForm("ModernFirst");
         using var secondForm = CreateModalForm("ModernSecond");

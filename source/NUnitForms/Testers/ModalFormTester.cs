@@ -309,9 +309,7 @@ public class ModalFormTester : IDisposable
         var form = Form.FromHandle(hwnd) as Form;
         if (form is { Modal: true })
         {
-
-            name = form.Name;
-
+            name = form.Text;
         }
         else if (WindowHandle.IsDialog(hwnd))
         {

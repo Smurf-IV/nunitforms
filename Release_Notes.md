@@ -5,6 +5,7 @@
 - Move to NUnit 4.6.1
 - Change namepace from `NUnit.Extensions.Forms` to `NUnit.Winforms`
 - `SendKeysParser` now return a `IReadOnlyList<ISendKeysParserGroup>` for the `Groups` property
+- Changed the modal listener to report a managed form’s caption (Form.Text) rather than its class name (Form.Name).
 
 ### Work done
 
