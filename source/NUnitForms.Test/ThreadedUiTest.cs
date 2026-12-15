@@ -34,8 +34,10 @@ using System;
 using System.Diagnostics;
 using System.Threading;
 using System.Windows.Forms;
+
 using NUnit.Framework;
 using NUnit.WinForms.Testers;
+
 
 namespace NUnit.WinForms.Test;
 
@@ -79,7 +81,8 @@ public class ThreadedUiTest : NUnitFormTest
                     workerException = exception;
                     workerFailed.Set();
                 }
-            }) { IsBackground = true, Name = "NUnitForms test worker" };
+            })
+            { IsBackground = true, Name = "NUnitForms test worker" };
             worker.Start();
         };
         cancelButton.Click += (_, _) => cancelRequested.Set();

@@ -33,6 +33,7 @@
 
 using System;
 using System.Runtime.CompilerServices;
+
 using NUnit.WinForms.Util;
 
 [assembly: InternalsVisibleTo("NUnit.WinForms.Test")]
@@ -157,7 +158,7 @@ internal class Desktop : IDisposable
         realDesktopHandle = CurrentHandle();
         testDesktopHandle = Win32.CreateDesktop(name, IntPtr.Zero, IntPtr.Zero, 0, Win32.GENERIC_ALL, IntPtr.Zero);
 
-        Win32.SetThreadDesktop(testDesktopHandle);
+        _ = Win32.SetThreadDesktop(testDesktopHandle);
 
         Switch(shouldDisplayDesktop);
     }

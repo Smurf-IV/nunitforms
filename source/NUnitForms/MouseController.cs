@@ -968,9 +968,9 @@ public class MouseController : IDisposable
         }
 
         Press(MouseButtons.Left, startPoint);
-        for (var i = 0; i < points.Length - 1; ++i)
+        foreach (PointF point in points)
         {
-            Position = points[i];
+            MoveWhilePressed(point);
         }
         Release(MouseButtons.Left, points[points.Length - 1]);
     }
@@ -1022,11 +1022,19 @@ public class MouseController : IDisposable
         }
 
         Press(MouseButtons.Left, new PointF(startX, startY));
-        for (var i = 0; i < points.Length - 2; i += 2)
+        for (var i = 0; i < points.Length; i += 2)
         {
-            Position = new PointF(points[i], points[i + 1]);
+            MoveWhilePressed(new PointF(points[i], points[i + 1]));
         }
         Release(MouseButtons.Left, new PointF(points[points.Length - 2], points[points.Length - 1]));
+    }
+
+    private void MoveWhilePressed(PointF point)
+    {
+        Position = point;
+        int lParam = MouseControl.MakeLParam(point, _scale);
+        Win32.SendMessage(_mouseControl.Handle, Win32.WM_MOUSEMOVE, (IntPtr)Win32.MK_LBUTTON, (IntPtr)lParam);
+        Application.DoEvents();
     }
 
     #endregion
