@@ -34,6 +34,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Runtime.CompilerServices;
 using System.Windows.Forms;
 using NUnit.WinForms.Util;
 
@@ -138,9 +139,10 @@ public class Finder<T>
     {
         var found = new List<object>();
         List<object> allFound = FindAll();
+        var seen = new HashSet<object>(ObjectReferenceComparer.Instance);
         foreach (object o in allFound)
         {
-            if (type.IsAssignableFrom(o.GetType()))
+            if (type.IsAssignableFrom(o.GetType()) && seen.Add(o))
             {
                 found.Add(o);
             }
@@ -313,5 +315,16 @@ public class Finder<T>
             Component component => component.Site.Name,
             _ => ThrowHelper.KeyNotFoundException<string>("Object name not defined")
         };
+    }
+
+    private sealed class ObjectReferenceComparer : IEqualityComparer<object>
+    {
+        public static readonly ObjectReferenceComparer Instance = new();
+
+        public new bool Equals(object? x, object? y)
+            => ReferenceEquals(x, y);
+
+        public int GetHashCode(object obj)
+            => RuntimeHelpers.GetHashCode(obj);
     }
 }
