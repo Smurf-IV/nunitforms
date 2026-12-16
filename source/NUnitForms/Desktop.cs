@@ -33,6 +33,7 @@
 
 using System;
 using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 
 using NUnit.WinForms.Util;
 
@@ -156,7 +157,9 @@ internal class Desktop : IDisposable
         shouldDisplayDesktop = display;
 
         realDesktopHandle = CurrentHandle();
-        testDesktopHandle = Win32.CreateDesktop(name, IntPtr.Zero, IntPtr.Zero, 0, Win32.GENERIC_ALL, IntPtr.Zero);
+        testDesktopHandle = CreateDesktopHandle(
+            () => Win32.CreateDesktop(name, IntPtr.Zero, IntPtr.Zero, 0, Win32.GENERIC_ALL, IntPtr.Zero),
+            Marshal.GetLastWin32Error);
 
         _ = Win32.SetThreadDesktop(testDesktopHandle);
 
@@ -190,6 +193,17 @@ internal class Desktop : IDisposable
             desktopHandle => Win32.SetThreadDesktop(desktopHandle),
             desktopHandle => Win32.SwitchDesktop(desktopHandle),
             desktopHandle => Win32.CloseDesktop(desktopHandle));
+    }
+
+    internal static IntPtr CreateDesktopHandle(Func<IntPtr> createDesktop, Func<int> getLastError)
+    {
+        IntPtr desktopHandle = createDesktop();
+        if (desktopHandle == IntPtr.Zero)
+        {
+            ThrowHelper.ThrowWin32Exception(getLastError());
+        }
+
+        return desktopHandle;
     }
 
     internal static void RestoreDesktop(

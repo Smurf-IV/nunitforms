@@ -32,6 +32,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 
 using NUnit.Framework;
 
@@ -41,6 +42,32 @@ namespace NUnit.WinForms.Test;
 [TestFixture]
 public class DesktopTest
 {
+    [Test]
+    public void A005_CreateDesktopFailureThrowsWin32ExceptionWithNativeError()
+    {
+        var createCalls = 0;
+        var getLastErrorCalls = 0;
+
+        Win32Exception exception = Assert.Throws<Win32Exception>(() => Desktop.CreateDesktopHandle(
+            () =>
+            {
+                createCalls++;
+                return IntPtr.Zero;
+            },
+            () =>
+            {
+                getLastErrorCalls++;
+                return 8;
+            }))!;
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(exception.NativeErrorCode, Is.EqualTo(8));
+            Assert.That(createCalls, Is.EqualTo(1));
+            Assert.That(getLastErrorCalls, Is.EqualTo(1));
+        }
+    }
+
     [TestCase(true)]
     [TestCase(false)]
     public void A010_RestoringDesktopSwitchesToRealDesktopBeforeClosingTestDesktop(bool shouldDisplayDesktop)
