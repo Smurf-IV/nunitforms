@@ -33,7 +33,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Reflection;
 using System.Windows.Forms;
 using NUnit.Framework;
@@ -236,11 +235,7 @@ public class NUnitFormTest
                 mouse?.Dispose();
                 keyboard?.Dispose();
 
-                foreach (Form form in allForms.Where(form => !KeepAlive.ShouldKeepAlive(form)))
-                {
-                    form.Dispose();
-                    form.Hide();
-                }
+                CleanupForms(allForms);
 
                 ModalFormTester.Result modalResult = modal.Verify();
                 if (!modalResult.AllModalsShown)
@@ -265,6 +260,18 @@ public class NUnitFormTest
             modal.Dispose();
             mouse?.Dispose();
             keyboard?.Dispose();
+        }
+    }
+
+    internal static void CleanupForms(IEnumerable<Form> forms)
+    {
+        foreach (Form form in forms)
+        {
+            if (!KeepAlive.ShouldKeepAlive(form))
+            {
+                form.Dispose();
+                form.Hide();
+            }
         }
     }
 
