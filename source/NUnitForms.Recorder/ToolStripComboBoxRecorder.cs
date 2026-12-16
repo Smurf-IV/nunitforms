@@ -76,4 +76,22 @@ public class ToolStripComboBoxRecorder : ToolStripRecorder
         action.Comment = ((ToolStripComboBox) sender).Text;
         Listener.FireEvent(TesterType, sender, action);
     }
+
+    /// <summary>
+    /// Records when the combo box drop-down is opened.
+    /// </summary>
+    public void DropDown(object sender, EventArgs e)
+    {
+        ThrowHelper.ThrowIfNull(sender);
+        Listener.FireEvent(TesterType, sender, "ShowDropDown");
+    }
+
+    /// <summary>
+    /// Records when the combo box drop-down is closed.
+    /// </summary>
+    public void DropDownClosed(object sender, EventArgs e)
+    {
+        ThrowHelper.ThrowIfNull(sender);
+        Listener.FireEvent(TesterType, sender, "HideDropDown");
+    }
 }

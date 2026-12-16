@@ -124,4 +124,31 @@ public void Test()
 }",
             writer.Test);
     }
+
+    [Test]
+    public void A040_MenuToolStripComboBoxDropDown()
+    {
+        using var form = new TestForms.ToolStripComboBoxTestForm();
+        form.Show();
+        var writer = new TestWriter(form);
+
+        var comboBox = new ToolStripComboBoxTester("toolStripComboBox2", form);
+        comboBox.ShowDropDown();
+        comboBox.Select(1);
+        comboBox.HideDropDown();
+
+        Assert.AreEqual(
+            @"[Test]
+public void Test()
+{
+
+	ToolStripComboBoxTester toolStripComboBox2 = new ToolStripComboBoxTester(""toolStripComboBox2"");
+
+	toolStripComboBox2.ShowDropDown();
+	toolStripComboBox2.Select(1); //Two
+	toolStripComboBox2.HideDropDown();
+
+}",
+            writer.Test);
+    }
 }

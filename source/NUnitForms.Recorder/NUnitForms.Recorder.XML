@@ -924,6 +924,16 @@
             Records the newly selected combo box item.
             </summary>
         </member>
+        <member name="M:NUnitForms.Recorder.ToolStripComboBoxRecorder.DropDown(System.Object,System.EventArgs)">
+            <summary>
+            Records when the combo box drop-down is opened.
+            </summary>
+        </member>
+        <member name="M:NUnitForms.Recorder.ToolStripComboBoxRecorder.DropDownClosed(System.Object,System.EventArgs)">
+            <summary>
+            Records when the combo box drop-down is closed.
+            </summary>
+        </member>
         <member name="T:NUnitForms.Recorder.ToolStripDropDownButtonRecorder">
             <summary>
             Records click events from tool strip drop-down buttons.

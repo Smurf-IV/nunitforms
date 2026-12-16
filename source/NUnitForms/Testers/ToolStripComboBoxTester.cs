@@ -103,6 +103,22 @@ public partial class ToolStripComboBoxTester : ToolStripItemTester<ToolStripComb
     }
 
     /// <summary>
+    /// Opens the drop-down list of the ToolStripComboBox.
+    /// </summary>
+    public void ShowDropDown()
+    {
+        Properties.ComboBox.DroppedDown = true;
+    }
+
+    /// <summary>
+    /// Closes the drop-down list of the ToolStripComboBox.
+    /// </summary>
+    public void HideDropDown()
+    {
+        Properties.ComboBox.DroppedDown = false;
+    }
+
+    /// <summary>
     /// Selects an entry in the ToolStripComboBox according to its string value.
     /// </summary>
     /// <remarks>
