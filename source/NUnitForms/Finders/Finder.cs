@@ -257,7 +257,9 @@ public class Finder<T>
     private bool Matches(string? name, object? control, object? src)
     {
         object? c = control;
-        string[] names = name?.Split('.') ?? [];
+        string[] names = name?.EndsWith("...", StringComparison.Ordinal) == true
+            ? name.Substring(0, name.Length - 3).Split('.')
+            : name?.Split('.') ?? [];
         for (int i = names.Length - 1; i >= 0; i--)
         {
             if (names[i] != Name(c))

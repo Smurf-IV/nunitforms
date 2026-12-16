@@ -64,9 +64,9 @@ public class MainMenuTest : NUnitFormTest
     }
 
     [Test]
-    public void A020_CantUseDotInName()
+    public void A020_TrailingEllipsisIsPartOfMenuItemName()
     {
-        Assert.Throws<NoSuchControlException>(() => ClickAndTest("Main.With Dots..."));
+        ClickAndTest("Main.With Dots...");
     }
 
     [Test]
