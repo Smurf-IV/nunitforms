@@ -32,6 +32,7 @@
 #endregion
 
 using System;
+using System.Collections.Generic;
 using System.Windows.Forms;
 
 using NUnit.WinForms.Test.TestForms;
@@ -101,5 +102,21 @@ public class TextBoxTest : NUnitFormTest
         box.Enter("Text");
         Assert.AreEqual("Text", box.Text);
         f.Close();
+    }
+
+    [Test]
+    public void A040_EnteringTextRaisesTextChangedBetweenEnterAndLeave()
+    {
+        using var form = new TextBoxTestForm();
+        form.Show();
+        var tester = new TextBoxTester("myTextBox", form);
+        var events = new List<string>();
+        tester.Properties.Enter += (_, _) => events.Add("Enter");
+        tester.Properties.TextChanged += (_, _) => events.Add("TextChanged");
+        tester.Properties.Leave += (_, _) => events.Add("Leave");
+
+        tester.Enter("Text");
+
+        Assert.That(events, Is.EqualTo(new[] { "Enter", "TextChanged", "Leave" }));
     }
 }
