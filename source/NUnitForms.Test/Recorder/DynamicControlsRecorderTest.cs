@@ -44,12 +44,12 @@ namespace NUnit.WinForms.Test.Recorder;
 public class DynamicControlsRecorderTest : NUnitFormTest
 {
     [Test]
-    public void DynamicControlRecorded()
+    public void A010_DynamicControlRecorded()
     {
         var form = new DynamicControlsTestForm();
         form.Show();
         var writer = new TestWriter(form);
-        Assert.AreEqual("", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
 
         var button = new ButtonTester("addButton", form);
         var button0 = new ButtonTester("button0", form);

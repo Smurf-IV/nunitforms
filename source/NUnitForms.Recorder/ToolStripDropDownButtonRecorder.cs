@@ -37,17 +37,28 @@ using NUnit.WinForms.Testers;
 
 namespace NUnitForms.Recorder;
 
+/// <summary>
+/// Records click events from tool strip drop-down buttons.
+/// </summary>
 public class ToolStripDropDownButtonRecorder : ToolStripRecorder
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripDropDownButtonRecorder"/> class.
+    /// </summary>
     public ToolStripDropDownButtonRecorder(Listener listener)
         : base(listener)
     {
     }
 
+    /// <inheritdoc />
     public override Type RecorderType => typeof (ToolStripDropDownButton);
 
+    /// <inheritdoc />
     public override Type TesterType => typeof (ToolStripDropDownButtonTester);
 
+    /// <summary>
+    /// Records a drop-down button click.
+    /// </summary>
     public void Click(object sender, EventArgs args)
     {
         Listener.FireEvent(TesterType, sender, "Click");

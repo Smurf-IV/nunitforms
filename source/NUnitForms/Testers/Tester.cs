@@ -41,6 +41,9 @@ using NUnit.WinForms.Util;
 
 namespace NUnit.WinForms.Testers;
 
+/// <summary>
+/// Provides common behavior for strongly typed testers that locate and enumerate Windows Forms objects.
+/// </summary>
 public class Tester<T, TThis> : ReflectionTester, IEnumerable<TThis>
     where TThis : Tester<T, TThis>, new()
 {
@@ -53,23 +56,35 @@ public class Tester<T, TThis> : ReflectionTester, IEnumerable<TThis>
     /// </summary>
     protected string? Name;
 
+    /// <summary>
+    /// Initializes a tester for a named object on a form identified by name.
+    /// </summary>
     public Tester(string name, string formName)
     {
         _formName = formName;
         Name = name;
     }
 
-    public Tester(string name, Form form)
+    /// <summary>
+    /// Initializes a tester for a named object on a specific form.
+    /// </summary>
+    public Tester(string name, Form? form)
     {
         _form = form;
         Name = name;
     }
 
+    /// <summary>
+    /// Initializes a tester for a named object on the current form.
+    /// </summary>
     public Tester(string? name)
     {
         Name = name;
     }
 
+    /// <summary>
+    /// Initializes a tester for an object at the specified index in another tester's collection.
+    /// </summary>
     public Tester(Tester<T, TThis> tester, int index)
     {
         InitFromTester(tester, index);
@@ -82,6 +97,9 @@ public class Tester<T, TThis> : ReflectionTester, IEnumerable<TThis>
     {
     }
 
+    /// <summary>
+    /// Gets the number of matching objects available to this tester.
+    /// </summary>
     public int Count => GetFinder().Count;
 
     /// <summary>
@@ -94,6 +112,9 @@ public class Tester<T, TThis> : ReflectionTester, IEnumerable<TThis>
     /// </summary>
     public override object? TheObject => Properties;
 
+    /// <summary>
+    /// Gets a tester for the object at the specified index.
+    /// </summary>
     public virtual TThis this[int index]
     {
         get
@@ -126,8 +147,12 @@ public class Tester<T, TThis> : ReflectionTester, IEnumerable<TThis>
 
     #endregion
 
+    /// <summary>
+    /// Initializes this tester from another tester and selects the specified object.
+    /// </summary>
     protected void InitFromTester(Tester<T, TThis> tester, int controlIndex)
     {
+        ThrowHelper.ThrowIfNull(tester);
         if (controlIndex < 0)
         {
             ThrowHelper.ThrowArgumentOutOfRangeException(nameof(controlIndex), controlIndex, @"Should not have index < 0");
@@ -155,29 +180,47 @@ public class Tester<T, TThis> : ReflectionTester, IEnumerable<TThis>
     }
 }
 
+/// <summary>
+/// Provides common test operations for Windows Forms controls of a specific type.
+/// </summary>
 public class ControlTester<T, TThis> : Tester<T, TThis>
     where T : Control
     where TThis : Tester<T, TThis>, new()
 {
+    /// <summary>
+    /// Initializes an empty control tester.
+    /// </summary>
     public ControlTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a tester for a named control on a form identified by name.
+    /// </summary>
     public ControlTester(string name, string formName)
         : base(name, formName)
     {
     }
 
-    public ControlTester(string name, Form form)
+    /// <summary>
+    /// Initializes a tester for a named control on a specific form.
+    /// </summary>
+    public ControlTester(string name, Form? form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a tester for a named control on the current form.
+    /// </summary>
     public ControlTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a tester for a control at the specified index in another tester's collection.
+    /// </summary>
     public ControlTester(ControlTester<T, TThis> tester, int index)
         : base(tester, index)
     {
@@ -243,11 +286,8 @@ public class ControlTester<T, TThis> : Tester<T, TThis>
     /// </summary>
     public void EndCurrentEdit(string propertyName)
     {
-        Binding? propertiesDataBinding = Properties?.DataBindings[propertyName];
-        if (propertiesDataBinding != null)
-        {
-            propertiesDataBinding.BindingManagerBase.EndCurrentEdit();
-        }
+        Binding? propertiesDataBinding = Properties.DataBindings[propertyName];
+        propertiesDataBinding?.BindingManagerBase.EndCurrentEdit();
     }
 
     /// <summary>
@@ -255,7 +295,5 @@ public class ControlTester<T, TThis> : Tester<T, TThis>
     /// </summary>
     /// <param name="propertyName"></param>
     protected override void DoAfterSetProperty(string propertyName)
-    {
-        EndCurrentEdit(propertyName);
-    }
+        => EndCurrentEdit(propertyName);
 }

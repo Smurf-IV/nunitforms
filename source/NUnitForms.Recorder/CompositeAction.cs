@@ -36,24 +36,39 @@ using System.Text;
 
 namespace NUnitForms.Recorder;
 
+/// <summary>
+/// Represents a sequence of actions that is emitted as one recorded operation.
+/// </summary>
 public class CompositeAction : EventAction
 {
     private readonly List<Action> actions = [];
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="CompositeAction"/> class.
+    /// </summary>
     public CompositeAction(string name) : base(name)
     {
     }
 
+    /// <summary>
+    /// Adds an action to the sequence.
+    /// </summary>
     public void Add(Action action)
     {
         actions.Add(action);
     }
 
+    /// <summary>
+    /// Creates and adds a named event action to the sequence.
+    /// </summary>
     public void Add(string name, params object[] args)
     {
         actions.Add(new EventAction(name, args));
     }
 
+    /// <summary>
+    /// Returns the sequence as generated test code.
+    /// </summary>
     public override string ToString()
     {
         var sb = new StringBuilder();

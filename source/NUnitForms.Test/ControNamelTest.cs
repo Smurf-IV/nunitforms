@@ -48,14 +48,14 @@ public class ControlNameTest : NUnitFormTest
     }
 
     [Test]
-    public void AmbiguousName()
+    public void A010_AmbiguousName()
     {
         var button = new ButtonTester("myButton");
         Assert.Throws<AmbiguousNameException>(button.Click);
     }
 
     [Test]
-    public void FindNestedControl()
+    public void A020_FindNestedControl()
     {
         var label = new LabelTester("mySecondLabel");
         var button = new ButtonTester("myControl2.myButton");
@@ -64,14 +64,14 @@ public class ControlNameTest : NUnitFormTest
     }
 
     [Test]
-    public void NoSuchName()
+    public void A030_NoSuchName()
     {
         var button = new ButtonTester("junkData");
         Assert.Throws<NoSuchControlException>(button.Click);
     }
 
     [Test]
-    public void UseAUserControlCustomTester()
+    public void A040_UseAUserControlCustomTester()
     {
         var label = new LabelTester("mySecondLabel");
         var buttonControl = new ButtonControlTester("myControl2");

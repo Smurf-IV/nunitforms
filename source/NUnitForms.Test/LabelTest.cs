@@ -50,7 +50,7 @@ public class LabelTest : NUnitFormTest
     }
 
     [Test]
-    public void LabelClick()
+    public void A010_LabelClick()
     {
         //TODO: actually implement something on label.click!!
         label.Click();
@@ -58,7 +58,7 @@ public class LabelTest : NUnitFormTest
     }
 
     [Test]
-    public void LabelText()
+    public void A020_LabelText()
     {
         Assert.AreEqual("myValue", label.Text);
     }

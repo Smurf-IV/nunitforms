@@ -33,10 +33,13 @@
 
 using System;
 using System.CodeDom;
+using System.Collections.Generic;
 using System.IO;
 using System.Text;
 
 using Microsoft.CSharp;
+
+using NUnit.WinForms.Util;
 
 
 namespace NUnitForms.Recorder;
@@ -47,65 +50,75 @@ namespace NUnitForms.Recorder;
 public class EventAction : Action
 {
     private string comment;
+    private object[] _args;
 
     ///<summary>
     /// Constructs a new EventAction.
     ///</summary>
     public EventAction(string methodName, params object[] args)
     {
+        ThrowHelper.ThrowIfNull(args);
         MethodName = methodName;
 
         if (args.Length > 0 && args[0] is Array)
         {
-            Args = (object[])args[0];
+            _args = (object[])args[0];
         }
         else
         {
-            Args = args;
+            _args = args;
         }
 
         comment = string.Empty;
     }
 
+    /// <summary>
+    /// Gets the name of the recorded method.
+    /// </summary>
     public string MethodName { get; }
 
-    public object[] Args { get; }
+    /// <summary>
+    /// Gets the arguments supplied to the recorded method.
+    /// </summary>
+    public IReadOnlyList<object> Args => _args;
 
+    /// <summary>
+    /// Gets or sets the comment appended to the generated action.
+    /// </summary>
     public string Comment
     {
         set => comment = $" //{value}";
     }
 
-    private string NoSpace(string name)
-    {
-        return name.Replace(" ", "");
-    }
+    private static string NoSpace(string name)
+        => name.Replace(" ", string.Empty);
 
+    /// <summary>
+    /// Returns the action as generated test code.
+    /// </summary>
     public override string ToString()
     {
-        return $"{NoSpace(Definition.VarName)}.{MethodName}({GetArgs(Args)});{comment}";
+        return $"{NoSpace(Definition.VarName)}.{MethodName}({GetArgsString()});{comment}";
     }
 
-    private static string GetArgs(object[] newArgs)
+    private string GetArgsString()
     {
-        var sb = new StringBuilder();
-        var first = true;
-        foreach (object arg in newArgs)
+        if(_args.Length <= 0)
         {
-            if (!first)
-            {
-                sb.Append(", ");
-            }
-            first = false;
-            sb.Append(FormatArgument(arg));
+            return string.Empty;
+        }
+        using var provider = new CSharpCodeProvider();
+        var sb = new StringBuilder(FormatArgument(_args[0], provider));
+        for (var i = 1; i < _args.Length; i++)
+        {
+            sb.Append(", ").Append(FormatArgument(_args[i], provider));
         }
         return sb.ToString();
     }
 
-    private static string FormatArgument(object arg)
+    private static string FormatArgument(object arg, CSharpCodeProvider provider)
     {
         using var sw = new StringWriter();
-        var provider = new CSharpCodeProvider();
         provider.GenerateCodeFromExpression(new CodePrimitiveExpression(arg), sw, null);
         return sw.ToString();
     }

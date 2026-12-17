@@ -36,27 +36,45 @@ using System.Windows.Forms;
 
 namespace NUnit.WinForms.Testers;
 
+/// <summary>
+/// Provides test operations for a Windows Forms table layout panel.
+/// </summary>
 public class TableLayoutPanelTester : ControlTester<TableLayoutPanel, TableLayoutPanelTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="TableLayoutPanelTester"/> class.
+    /// </summary>
     public TableLayoutPanelTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="TableLayoutPanelTester"/> class.
+    /// </summary>
     public TableLayoutPanelTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="TableLayoutPanelTester"/> class.
+    /// </summary>
     public TableLayoutPanelTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="TableLayoutPanelTester"/> class.
+    /// </summary>
     public TableLayoutPanelTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="TableLayoutPanelTester"/> class.
+    /// </summary>
     public TableLayoutPanelTester(TableLayoutPanelTester tester, int index)
         : base(tester, index)
     {

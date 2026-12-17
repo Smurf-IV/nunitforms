@@ -52,14 +52,14 @@ public class DateTimePickerTest : NUnitFormTest
     }
 
     [Test]
-    public void InitialDateValue()
+    public void A010_InitialDateValue()
     {
         Assert.AreEqual(new DateTime(2026, 1, 1), datePicker.Properties.Value);
         Assert.AreEqual(new DateTime(2026, 1, 1).ToShortDateString(), label.Text);
     }
 
     [Test]
-    public void ChangeDateFiresEvent()
+    public void A020_ChangeDateFiresEvent()
     {
         var newDate = new DateTime(2026, 11, 19);
         datePicker.Properties.Value = newDate;

@@ -3,6 +3,7 @@ using System.Windows.Forms;
 
 
 namespace NUnit.WinForms.Test.TestForms;
+#nullable enable annotations
 
 partial class RichTextBoxTestForm
 {
@@ -50,7 +51,7 @@ partial class RichTextBoxTestForm
         this.anotherTextBox.Name = "anotherTextBox";
         this.anotherTextBox.Size = new System.Drawing.Size(138, 26);
         this.anotherTextBox.TabIndex = 1;
-        this.anotherTextBox.Text = "";
+        this.anotherTextBox.Text = string.Empty;
         // 
         // RichTextBoxTestForm
         // 

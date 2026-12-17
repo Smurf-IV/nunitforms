@@ -34,6 +34,7 @@
 using System.ComponentModel;
 using System.Windows.Forms;
 
+
 namespace NUnit.WinForms.Test.TestForms;
 
 public class CheckedListBoxTestForm : Form
@@ -51,10 +52,7 @@ public class CheckedListBoxTestForm : Form
     {
         if (disposing)
         {
-            if (components != null)
-            {
-                components.Dispose();
-            }
+            components?.Dispose();
         }
         base.Dispose(disposing);
     }

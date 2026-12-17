@@ -38,6 +38,7 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
 
+
 namespace NUnit.WinForms.Test.TestForms;
 
 /// <summary>
@@ -90,10 +91,7 @@ public class ContextMenuTestForm : Form
     {
         if (disposing)
         {
-            if (components != null)
-            {
-                components.Dispose();
-            }
+            components?.Dispose();
         }
         base.Dispose(disposing);
     }

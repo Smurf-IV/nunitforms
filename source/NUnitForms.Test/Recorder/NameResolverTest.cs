@@ -43,13 +43,13 @@ namespace NUnit.WinForms.Test.Recorder;
 public class NameResolverTest : NUnitFormTest
 {
     [Test]
-    public void AmbiguousButton()
+    public void A010_AmbiguousButton()
     {
         using var form = new TestForms.AmbiguousNameForm();
         form.Show();
         Censor.Add("NunitFormsTestApplicationsCustomTesters");
         var writer = new TestWriter(form);
-        Assert.AreEqual("", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
 
         var button = new ButtonTester("myControl2.myButton", form);
 
@@ -70,7 +70,7 @@ public void Test()
     }
 
     [Test]
-    public void UnderscoreButton()
+    public void A020_UnderscoreButton()
     {
         using var form = new TestForms.UnderscoreNameForm();
         form.Show();

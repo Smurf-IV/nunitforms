@@ -42,25 +42,40 @@ namespace NUnit.WinForms.Testers;
 /// There is a convenience method for entering text into a text box.</remarks>
 public partial class TextBoxTester : ControlTester<TextBox, TextBoxTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="TextBoxTester"/> class.
+    /// </summary>
     public TextBoxTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="TextBoxTester"/> class.
+    /// </summary>
     public TextBoxTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="TextBoxTester"/> class.
+    /// </summary>
     public TextBoxTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="TextBoxTester"/> class.
+    /// </summary>
     public TextBoxTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="TextBoxTester"/> class.
+    /// </summary>
     public TextBoxTester(TextBoxTester tester, int index)
         : base((ControlTester<TextBox, TextBoxTester>)tester, index)
     {

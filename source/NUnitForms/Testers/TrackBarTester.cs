@@ -36,27 +36,45 @@ using System.Windows.Forms;
 
 namespace NUnit.WinForms.Testers;
 
+/// <summary>
+/// Provides test operations for a Windows Forms track bar.
+/// </summary>
 public class TrackBarTester : ControlTester<TrackBar, TrackBarTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="TrackBarTester"/> class.
+    /// </summary>
     public TrackBarTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="TrackBarTester"/> class.
+    /// </summary>
     public TrackBarTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="TrackBarTester"/> class.
+    /// </summary>
     public TrackBarTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="TrackBarTester"/> class.
+    /// </summary>
     public TrackBarTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="TrackBarTester"/> class.
+    /// </summary>
     public TrackBarTester(TrackBarTester tester, int index)
         : base(tester, index)
     {

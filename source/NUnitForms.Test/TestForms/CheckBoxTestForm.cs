@@ -36,6 +36,7 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
 
+
 namespace NUnit.WinForms.Test.TestForms;
 
 /// <summary>
@@ -71,15 +72,12 @@ public class CheckBoxTestForm : Form
     {
         if (disposing)
         {
-            if (components != null)
-            {
-                components.Dispose();
-            }
+            components?.Dispose();
         }
         base.Dispose(disposing);
     }
 
-    private void myCheckBox_CheckedChanged(object sender, EventArgs e)
+    private void myCheckBox_CheckedChanged(object? sender, EventArgs e)
     {
         myLabel.Text = myCheckBox.Checked ? "on" : "off";
     }

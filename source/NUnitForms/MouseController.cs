@@ -37,9 +37,11 @@ using System.Drawing;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows.Forms;
+
 using NUnit.WinForms.Exceptions;
 using NUnit.WinForms.Testers;
 using NUnit.WinForms.Util;
+
 
 namespace NUnit.WinForms;
 
@@ -92,6 +94,8 @@ namespace NUnit.WinForms;
 ///  }
 /// </code>
 /// </example>
+// Cleanup restores interactive desktop state and is not safe to run on the finalizer thread.
+#pragma warning disable CA2216 // This type owns no unmanaged handles that require finalization.
 public class MouseController : IDisposable
 {
     private static readonly int s_hoverTime;
@@ -107,7 +111,7 @@ public class MouseController : IDisposable
 
     static MouseController()
     {
-        Win32.SystemParametersInfo(Win32.SPI_GETMOUSEHOVERTIME, 0, out s_hoverTime, 0);
+        _ = Win32.SystemParametersInfo(Win32.SPI_GETMOUSEHOVERTIME, 0, out s_hoverTime, 0);
         s_hoverTime += s_hoverTime / 2;
     }
 
@@ -148,13 +152,12 @@ public class MouseController : IDisposable
     /// </summary>
     public void UseOn(ReflectionTester control)
     {
+        ThrowHelper.ThrowIfNull(control);
         if (_mouseControl == null)
         {
-            Win32.GetCursorPos(out _originalPosition);
+            _ = Win32.GetCursorPos(out _originalPosition);
             _originalForegroundWindow = Win32.GetForegroundWindow();
         }
-
-        ThrowHelper.ThrowIfNull(control, nameof(control));
 
         control.EnsureHandleReady();
 
@@ -208,47 +211,62 @@ public class MouseController : IDisposable
     /// </remarks>
     public void Dispose()
     {
-        if (_mouseControl != null)
-        {
-            try
-            {
-                // Release any pressed mouse buttons.
-                MouseButtons pressedButtons = Control.MouseButtons;
-                if (pressedButtons != MouseButtons.None)
-                {
-                    Release(pressedButtons);
-                }
-            }
-            catch (AmbiguousNameException)
-            {
-            }
-            catch (NoSuchControlException)
-            {
-            }
+        Dispose(true);
+        GC.SuppressFinalize(this);
+    }
 
-            try
+    /// <summary>
+    ///   Releases the unmanaged resources used by the <see cref="MouseController"/> and optionally releases the managed resources.
+    /// </summary>
+    /// <param name="disposing">
+    ///   <see langword="true"/> to release both managed and unmanaged resources;
+    ///   <see langword="false"/> to release only unmanaged resources.
+    /// </param>
+    protected virtual void Dispose(bool disposing)
+    {
+        if (!disposing || _mouseControl == null)
+        {
+            return;
+        }
+
+        try
+        {
+            // Release any pressed mouse buttons.
+            MouseButtons pressedButtons = Control.MouseButtons;
+            if (pressedButtons != MouseButtons.None)
             {
-                if (_pressedModifiers != Keys.None)
-                {
-                    Release(_pressedModifiers);
-                }
+                Release(pressedButtons);
             }
-            catch (AmbiguousNameException)
+        }
+        catch (AmbiguousNameException)
+        {
+        }
+        catch (NoSuchControlException)
+        {
+        }
+
+        try
+        {
+            if (_pressedModifiers != Keys.None)
             {
+                Release(_pressedModifiers);
             }
-            catch (NoSuchControlException)
+        }
+        catch (AmbiguousNameException)
+        {
+        }
+        catch (NoSuchControlException)
+        {
+        }
+        finally
+        {
+            // Restore the desktop state changed while tests were using the controller.
+            _ = Win32.SetCursorPos(_originalPosition.x, _originalPosition.y);
+            if (_originalForegroundWindow != IntPtr.Zero)
             {
+                Win32.SetForegroundWindow(_originalForegroundWindow);
             }
-            finally
-            {
-                // Restore the desktop state changed while tests were using the controller.
-                Win32.SetCursorPos(_originalPosition.x, _originalPosition.y);
-                if (_originalForegroundWindow != IntPtr.Zero)
-                {
-                    Win32.SetForegroundWindow(_originalForegroundWindow);
-                }
-                _mouseControl = null;
-            }
+            _mouseControl = null;
         }
     }
 
@@ -268,14 +286,14 @@ public class MouseController : IDisposable
     {
         get
         {
-            Win32.GetCursorPos(out Win32.Point p);
+            _ = Win32.GetCursorPos(out Win32.Point p);
             return _mouseControl.Convert(p, _scale);
         }
         set
         {
             _mouseControl.Focus();
             Win32.Point p = _mouseControl.Convert(value, _scale);
-            Win32.SetCursorPos(p.x, p.y);
+            _ = Win32.SetCursorPos(p.x, p.y);
             Application.DoEvents();
         }
     }
@@ -472,10 +490,13 @@ public class MouseController : IDisposable
     ///   relative to the control under test,
     ///   to <see cref="Position">move</see> the mouse to.
     /// </param>
+    /// <param name="buttons">
+    ///   The mouse button to use for both clicks.
+    /// </param>
     /// <remarks>
     ///   <b>Click</b> positions the mouse over the control under test 
     ///   at the specified point (<paramref name="x"/>, <paramref name="y"/>)
-    ///   and then presses and releases the left mouse button twice.
+    ///   and then presses and releases the specified mouse button twice.
     /// </remarks>
     public void DoubleClick(float x, float y, MouseButtons buttons = MouseButtons.Left)
     {
@@ -489,10 +510,13 @@ public class MouseController : IDisposable
     ///   A <see cref="PointF"/>, relative to the control under test,
     ///   to <see cref="Position">move</see> the mouse to.
     /// </param>
+    /// <param name="buttons">
+    ///   The mouse button to use for both clicks.
+    /// </param>
     /// <remarks>
     ///   <b>Click</b> positions the mouse over the control under test 
     ///   at the specified <paramref name="point"/>
-    ///   and then presses and releases the left mouse button twice.
+    ///   and then presses and releases the specified mouse button twice.
     /// </remarks>
     public void DoubleClick(PointF point, MouseButtons buttons = MouseButtons.Left)
     {
@@ -583,7 +607,7 @@ public class MouseController : IDisposable
         // Prefer targeted client messages for left-button to avoid foreground/focus issues after modals
         if ((buttons & MouseButtons.Left) != 0)
         {
-            int lParam = _mouseControl.MakeLParam(point, _scale);
+            int lParam = MouseControl.MakeLParam(point, _scale);
             // If the form isn't active, emulate mouse-activate handshake so the child can receive the click
             IntPtr formHandle = _mouseControl.FormHandle;
             try
@@ -795,8 +819,12 @@ public class MouseController : IDisposable
 
         if ((buttons & MouseButtons.Left) != 0)
         {
-            int lParam = _mouseControl.MakeLParam(point, _scale);
-            Win32.SendMessage(_mouseControl.Handle, Win32.WM_LBUTTONUP, IntPtr.Zero, (IntPtr)lParam);
+            IntPtr targetHandle = GetWindowUnderPoint(point, out int lParam);
+            if (targetHandle != _mouseControl.Handle)
+            {
+                Win32.ReleaseCapture();
+            }
+            Win32.SendMessage(targetHandle, Win32.WM_LBUTTONUP, IntPtr.Zero, (IntPtr)lParam);
             Application.DoEvents();
             return;
         }
@@ -937,19 +965,16 @@ public class MouseController : IDisposable
     /// </example>
     public void Drag(PointF startPoint, params PointF[] points)
     {
-        if (points == null!)
-        {
-            ThrowHelper.ThrowArgumentNullException(nameof(points));
-        }
+        ThrowHelper.ThrowIfNull(points);
         if (points.Length < 1)
         {
             ThrowHelper.ThrowArgumentException("At lease one point must be specified.", nameof(points));
         }
 
         Press(MouseButtons.Left, startPoint);
-        for (var i = 0; i < points.Length - 1; ++i)
+        foreach (PointF point in points)
         {
-            Position = points[i];
+            MoveWhilePressed(point);
         }
         Release(MouseButtons.Left, points[points.Length - 1]);
     }
@@ -990,10 +1015,7 @@ public class MouseController : IDisposable
     /// </example>
     public void Drag(float startX, float startY, params float[] points)
     {
-        if (points == null!)
-        {
-            ThrowHelper.ThrowArgumentNullException(nameof(points));
-        }
+        ThrowHelper.ThrowIfNull(points);
         if (points.Length < 2)
         {
             ThrowHelper.ThrowArgumentException("At lease one point must be specified.", nameof(points));
@@ -1004,14 +1026,64 @@ public class MouseController : IDisposable
         }
 
         Press(MouseButtons.Left, new PointF(startX, startY));
-        for (var i = 0; i < points.Length - 2; i += 2)
+        for (var i = 0; i < points.Length; i += 2)
         {
-            Position = new PointF(points[i], points[i + 1]);
+            MoveWhilePressed(new PointF(points[i], points[i + 1]));
         }
         Release(MouseButtons.Left, new PointF(points[points.Length - 2], points[points.Length - 1]));
+    }
+
+    private void MoveWhilePressed(PointF point)
+    {
+        Position = point;
+        IntPtr targetHandle = GetWindowUnderPoint(point, out int lParam);
+        Win32.SendMessage(targetHandle, Win32.WM_MOUSEMOVE, (IntPtr)Win32.MK_LBUTTON, (IntPtr)lParam);
+        Application.DoEvents();
+    }
+
+    private IntPtr GetWindowUnderPoint(PointF point, out int lParam)
+    {
+        Win32.Point screenPoint = _mouseControl.Convert(point, _scale);
+        Point screenLocation = new(screenPoint.x, screenPoint.y);
+        Control? originalControl = Control.FromHandle(_mouseControl.Handle);
+        Control? targetControl = Control.FromHandle(_mouseControl.FormHandle);
+        if (targetControl != null)
+        {
+            Point clientLocation = targetControl.PointToClient(screenLocation);
+            while (targetControl.GetChildAtPoint(clientLocation) is Control child)
+            {
+                targetControl = child;
+                clientLocation = targetControl.PointToClient(screenLocation);
+            }
+
+            for (Control? ancestor = targetControl; ancestor != null; ancestor = ancestor.Parent)
+            {
+                if (ReferenceEquals(ancestor, originalControl))
+                {
+                    targetControl = originalControl;
+                    clientLocation = targetControl.PointToClient(screenLocation);
+                    break;
+                }
+            }
+
+            lParam = (clientLocation.Y << 16) | (clientLocation.X & 0xFFFF);
+            return targetControl.Handle;
+        }
+
+        targetControl = Control.FromHandle(_mouseControl.Handle);
+        if (targetControl != null)
+        {
+            Point clientLocation = targetControl.PointToClient(screenLocation);
+            lParam = (clientLocation.Y << 16) | (clientLocation.X & 0xFFFF);
+            return targetControl.Handle;
+        }
+
+        lParam = MouseControl.MakeLParam(point, _scale);
+        return _mouseControl.Handle;
     }
 
     #endregion
 
     #endregion
 }
+#pragma warning restore CA2216

@@ -42,12 +42,38 @@ namespace NUnit.WinForms.Test;
 public class ToolStripComboBoxTest : NUnitFormTest
 {
     [Test]
-    public void MainToolbar()
+    public void A010_MainToolbar()
     {
         using var form = new TestForms.ToolStripComboBoxTestForm();
         form.Show();
         var tester = new ToolStripComboBoxTester("toolStripComboBox1", form);
         tester.Select(1);
         Assert.IsTrue(new LabelTester("label1", form).Text == "two clicked");
+    }
+
+    [Test]
+    public void A020_MenuComboBoxCanShowAndHideDropDown()
+    {
+        using var form = new TestForms.ToolStripComboBoxTestForm();
+        form.Show();
+        var tester = new ToolStripComboBoxTester("toolStripComboBox2", form);
+
+        tester.ShowDropDown();
+        Assert.That(tester.Properties.ComboBox.DroppedDown, Is.True);
+
+        tester.HideDropDown();
+        Assert.That(tester.Properties.ComboBox.DroppedDown, Is.False);
+    }
+
+    [Test]
+    public void A030_MenuComboBoxCanEnterText()
+    {
+        using var form = new TestForms.ToolStripComboBoxTestForm();
+        form.Show();
+        var tester = new ToolStripComboBoxTester("toolStripComboBox2", form);
+
+        tester.Enter("Two");
+
+        Assert.That(tester.Text, Is.EqualTo("Two"));
     }
 }

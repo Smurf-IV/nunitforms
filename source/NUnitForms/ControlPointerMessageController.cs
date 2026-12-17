@@ -1,3 +1,35 @@
+#region Copyright (c) 2026-2026 Smurf.IV
+
+/********************************************************************************************************************
+'
+' Copyright (c) 2026-2026 Smurf.IV
+' All rights reserved.
+'
+' Redistribution and use in source and binary forms, with or without modification, are permitted provided
+' that the following conditions are met:
+'
+' * Redistributions of source code must retain the above copyright notice, this list of conditions and the
+' 	following disclaimer.
+'
+' * Redistributions in binary form must reproduce the above copyright notice, this list of conditions and
+' 	the following disclaimer in the documentation and/or other materials provided with the distribution.
+'
+' * Neither the name of the author nor the names of its contributors may be used to endorse or
+' 	promote products derived from this software without specific prior written permission.
+'
+' THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED
+' WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+' PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR
+' ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+' LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+' INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+' OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN
+' IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+'
+' ******************************************************************************************************************/
+
+#endregion
+
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -6,6 +38,7 @@ using System.Windows.Forms;
 
 using NUnit.WinForms.Testers;
 using NUnit.WinForms.Util;
+
 
 namespace NUnit.WinForms;
 
@@ -95,7 +128,7 @@ public sealed class ControlPointerMessageController : IDisposable
         {
             while (watch.Elapsed < duration)
             {
-                int remaining = (int)Math.Min(50, Math.Max(1, (duration - watch.Elapsed).TotalMilliseconds));
+                var remaining = (int)Math.Min(50, Math.Max(1, (duration - watch.Elapsed).TotalMilliseconds));
                 Thread.Sleep(remaining);
                 Move(pointerId, controlPoint);
             }
@@ -117,7 +150,7 @@ public sealed class ControlPointerMessageController : IDisposable
         int pointerId = Down(start);
         try
         {
-            for (int step = 1; step <= steps; step++)
+            for (var step = 1; step <= steps; step++)
             {
                 Move(pointerId, Interpolate(start, end, step, steps));
             }
@@ -144,7 +177,7 @@ public sealed class ControlPointerMessageController : IDisposable
         int[] pointerIds = DownPair(Offset(center, -startDistance / 2.0, 0), Offset(center, startDistance / 2.0, 0));
         try
         {
-            for (int step = 1; step <= steps; step++)
+            for (var step = 1; step <= steps; step++)
             {
                 double distance = startDistance + ((endDistance - startDistance) * (double)step / steps);
                 Move(pointerIds[0], Offset(center, -distance / 2.0, 0));
@@ -177,7 +210,7 @@ public sealed class ControlPointerMessageController : IDisposable
         int[] pointerIds = DownPair(RotatePoint(center, radius, startAngleDeg), RotatePoint(center, radius, startAngleDeg + 180));
         try
         {
-            for (int step = 1; step <= steps; step++)
+            for (var step = 1; step <= steps; step++)
             {
                 double angle = startAngleDeg + ((endAngleDeg - startAngleDeg) * step / steps);
                 Move(pointerIds[0], RotatePoint(center, radius, angle));
@@ -281,7 +314,7 @@ public sealed class ControlPointerMessageController : IDisposable
     private int[] DownPair(Point first, Point second)
     {
         int firstPointer = Down(first);
-        int secondPointer = 0;
+        var secondPointer = 0;
         try
         {
             secondPointer = Down(second);

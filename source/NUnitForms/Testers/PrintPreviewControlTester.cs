@@ -36,27 +36,45 @@ using System.Windows.Forms;
 
 namespace NUnit.WinForms.Testers;
 
+/// <summary>
+/// Provides test operations for a Windows Forms print preview control.
+/// </summary>
 public class PrintPreviewControlTester : ControlTester<PrintPreviewControl, PrintPreviewControlTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="PrintPreviewControlTester"/> class.
+    /// </summary>
     public PrintPreviewControlTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="PrintPreviewControlTester"/> class.
+    /// </summary>
     public PrintPreviewControlTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="PrintPreviewControlTester"/> class.
+    /// </summary>
     public PrintPreviewControlTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="PrintPreviewControlTester"/> class.
+    /// </summary>
     public PrintPreviewControlTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="PrintPreviewControlTester"/> class.
+    /// </summary>
     public PrintPreviewControlTester(PrintPreviewControlTester tester, int index)
         : base(tester, index)
     {

@@ -50,7 +50,7 @@ public class SimpleAPIKeyboardTest : NUnitFormTest
     public override bool DisplayHidden => true;
 
     [Test]
-    public void PressEnterClicksButton()
+    public void A010_PressEnterClicksButton()
     {
         Form form = new ButtonTestForm();
         form.Show();
@@ -66,7 +66,7 @@ public class SimpleAPIKeyboardTest : NUnitFormTest
     }
 
     [Test]
-    public void TextBox()
+    public void A020_TextBox()
     {
         Form form = new TextBoxTestForm();
         form.Show();
@@ -85,7 +85,7 @@ public class SimpleAPIKeyboardTest : NUnitFormTest
     }
 
     [Test]
-    public void TypeShiftAB()
+    public void A030_TypeShiftAB()
     {
         new TextBoxTestForm().Show();
         var box = new TextBoxTester("myTextBox");
@@ -99,7 +99,7 @@ public class SimpleAPIKeyboardTest : NUnitFormTest
     }
 
     [Test]
-    public void TypeSpecialKey()
+    public void A040_TypeSpecialKey()
     {
         new TextBoxTestForm().Show();
         var box = new TextBoxTester("myTextBox");
@@ -113,7 +113,7 @@ public class SimpleAPIKeyboardTest : NUnitFormTest
     }
 
     [Test]
-    public void ReplaceOneWithDIGIT_1WhenNotInBraces()
+    public void A050_ReplaceOneWithDIGIT_1WhenNotInBraces()
     {
         new TextBoxTestForm().Show();
         var box = new TextBoxTester("myTextBox");
@@ -127,7 +127,7 @@ public class SimpleAPIKeyboardTest : NUnitFormTest
     }
 
     [Test]
-    public void ToUpper()
+    public void A060_ToUpper()
     {
         new TextBoxTestForm().Show();
         var box = new TextBoxTester("myTextBox");
@@ -141,7 +141,7 @@ public class SimpleAPIKeyboardTest : NUnitFormTest
     }
 
     [Test]
-    public void TypeShiftAGroup()
+    public void A070_TypeShiftAGroup()
     {
         new TextBoxTestForm().Show();
         var box = new TextBoxTester("myTextBox");
@@ -155,7 +155,7 @@ public class SimpleAPIKeyboardTest : NUnitFormTest
     }
 
     [Test]
-    public void UnbalancedGroupDelimitersThrowsException()
+    public void A080_UnbalancedGroupDelimitersThrowsException()
     {
         new TextBoxTestForm().Show();
         var box = new TextBoxTester("myTextBox");
@@ -168,7 +168,7 @@ public class SimpleAPIKeyboardTest : NUnitFormTest
     }
 
     [Test]
-    public void KeyDefinitions_ShiftAndRelease()
+    public void A090_KeyDefinitions_ShiftAndRelease()
     {
         new TextBoxTestForm().Show();
         var box = new TextBoxTester("myTextBox");

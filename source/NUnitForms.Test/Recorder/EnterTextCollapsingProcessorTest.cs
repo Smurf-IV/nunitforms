@@ -85,7 +85,7 @@ public class EnterTextCollapsingProcessorTest
     }
 
     [Test]
-    public void CanCollapse()
+    public void A010_CanCollapse()
     {
         Add(control1, enter, "test");
         Add(control1, enter, "test2");
@@ -95,7 +95,7 @@ public class EnterTextCollapsingProcessorTest
     }
 
     [Test]
-    public void CanCollapseMoreComplex()
+    public void A020_CanCollapseMoreComplex()
     {
         Add(control1, enter, "test");
         Add(control1, enter, "test2");
@@ -114,7 +114,7 @@ public class EnterTextCollapsingProcessorTest
     }
 
     [Test]
-    public void DontCollapseDifferentControls()
+    public void A030_DontCollapseDifferentControls()
     {
         Add(control1, enter, "test");
         Add(control2, enter, "test2");
@@ -123,7 +123,7 @@ public class EnterTextCollapsingProcessorTest
     }
 
     [Test]
-    public void DontCollapseDifferentMethods()
+    public void A040_DontCollapseDifferentMethods()
     {
         Add(control1, enter, "test");
         Add(control1, notenter, "test2");

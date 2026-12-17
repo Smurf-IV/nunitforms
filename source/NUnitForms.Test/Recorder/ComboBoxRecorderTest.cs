@@ -44,13 +44,13 @@ namespace NUnit.WinForms.Test.Recorder;
 public class ComboBoxRecorderTest : NUnitFormTest
 {
     [Test]
-    public void ComboBoxEnter()
+    public void A010_ComboBoxEnter()
     {
         using Form f = new ComboBoxTestForm();
         f.Show();
 
         var writer = new TestWriter(f);
-        Assert.AreEqual("", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
 
         var comboBox = new ComboBoxTester("myComboBox");
         //doing 2 of these tests the collapsing processor.
@@ -71,7 +71,7 @@ public void Test()
     }
 
     [Test]
-    public void ComboBoxEnterAndSelect()
+    public void A020_ComboBoxEnterAndSelect()
     {
         using Form f = new ComboBoxTestForm();
         f.Show();
@@ -79,7 +79,7 @@ public void Test()
         Application.DoEvents();
 
         var writer = new TestWriter(f);
-        Assert.AreEqual("", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
 
         var comboBox = new ComboBoxTester("myComboBox");
         //doing 2 of these tests the collapsing processor.
@@ -104,13 +104,13 @@ public void Test()
     }
 
     [Test]
-    public void ComboBoxSelect()
+    public void A030_ComboBoxSelect()
     {
         using Form f = new ComboBoxTestForm();
         f.Show();
 
         var writer = new TestWriter(f);
-        Assert.AreEqual("", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
 
         var comboBox = new ComboBoxTester("myComboBox");
         //doing 2 of these tests the collapsing processor.

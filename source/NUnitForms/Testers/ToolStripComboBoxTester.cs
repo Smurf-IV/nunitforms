@@ -41,25 +41,40 @@ namespace NUnit.WinForms.Testers;
 /// </summary>
 public partial class ToolStripComboBoxTester : ToolStripItemTester<ToolStripComboBox, ToolStripComboBoxTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripComboBoxTester"/> class.
+    /// </summary>
     public ToolStripComboBoxTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripComboBoxTester"/> class.
+    /// </summary>
     public ToolStripComboBoxTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripComboBoxTester"/> class.
+    /// </summary>
     public ToolStripComboBoxTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripComboBoxTester"/> class.
+    /// </summary>
     public ToolStripComboBoxTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripComboBoxTester"/> class.
+    /// </summary>
     public ToolStripComboBoxTester(ToolStripComboBoxTester tester, int index)
         : base((ToolStripItemTester<ToolStripComboBox, ToolStripComboBoxTester>)tester, index)
     {
@@ -85,6 +100,22 @@ public partial class ToolStripComboBoxTester : ToolStripItemTester<ToolStripComb
     {
         Properties.Text = text;
         // EndCurrentEdit("Text");
+    }
+
+    /// <summary>
+    /// Opens the drop-down list of the ToolStripComboBox.
+    /// </summary>
+    public void ShowDropDown()
+    {
+        Properties.ComboBox.DroppedDown = true;
+    }
+
+    /// <summary>
+    /// Closes the drop-down list of the ToolStripComboBox.
+    /// </summary>
+    public void HideDropDown()
+    {
+        Properties.ComboBox.DroppedDown = false;
     }
 
     /// <summary>

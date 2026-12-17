@@ -52,8 +52,6 @@ namespace NUnit.WinForms.Util;
 /// Prefer <see cref="ThrowIfNull"/> for statements and
 /// <c>value ?? ThrowHelper.ThrowArgumentNullException(value)</c> for assignments
 /// (<see cref="CallerArgumentExpressionAttribute"/> supplies the parameter name).
-/// Use <see cref="ThrowNullReferenceException(string?)"/> only when preserving an existing
-/// <see cref="NullReferenceException"/> contract.
 /// Generic <c>T</c> overloads exist for expression contexts (<c>??</c>, switch expression arms).
 /// Visible to sibling assemblies via <c>InternalsVisibleTo</c>; not part of the public API surface.
 /// </remarks>
@@ -61,6 +59,24 @@ namespace NUnit.WinForms.Util;
 internal static class ThrowHelper
 {
     #region Null checks
+    /// <summary>
+    /// Throws <see cref="ArgumentNullException"/> when <paramref name="argument"/> is <see langword="null"/>.
+    /// </summary>
+    /// <typeparam name="T">The reference type of the argument.</typeparam>
+    /// <param name="argument">The argument to validate.</param>
+    /// <param name="paramName">The parameter name; captured from the call site when omitted.</param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static void ThrowIfNull<T>(
+        [NotNull] T? argument,
+        [CallerArgumentExpression(nameof(argument))] string? paramName = null)
+        where T : class
+    {
+        if (argument is null)
+        {
+            ThrowArgumentNull(paramName);
+        }
+    }
+
     /// <summary>
     /// Throws <see cref="ArgumentNullException"/> when <paramref name="argument"/> is <see langword="null"/>.
     /// </summary>
@@ -304,32 +320,6 @@ internal static class ThrowHelper
         => throw new InvalidOperationException(message);
     #endregion
 
-    #region Null reference (legacy contracts)
-    /// <summary>
-    /// Throws <see cref="NullReferenceException"/> with the specified message.
-    /// </summary>
-    /// <param name="message">The error message.</param>
-    /// <remarks>
-    /// Prefer <see cref="ThrowArgumentNullException(string?)"/> for new parameter validation.
-    /// Use this only to preserve existing NRE behaviour at legacy call sites.
-    /// </remarks>
-    [DoesNotReturn]
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    public static void ThrowNullReferenceException(string? message)
-        => throw new NullReferenceException(message);
-
-    /// <summary>
-    /// Throws <see cref="NullReferenceException"/> for use in expressions that require a typed result.
-    /// </summary>
-    /// <typeparam name="T">The expected non-null type of the expression.</typeparam>
-    /// <param name="message">The error message.</param>
-    /// <returns>Never returns; the return type exists only for use in expressions.</returns>
-    [DoesNotReturn]
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    public static T ThrowNullReferenceException<T>(string? message)
-        => throw new NullReferenceException(message);
-    #endregion
-
     #region Not supported
     /// <summary>
     /// Throws <see cref="NotSupportedException"/> with no message.
@@ -565,11 +555,6 @@ internal static class ThrowHelper
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static void ThrowKeyboardSequenceException()
         => throw new KeyboardSequenceException();
-
-    [DoesNotReturn]
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    public static void ThrowIndexOutOfRangeException(string s)
-        => throw new IndexOutOfRangeException(s);
 
     [DoesNotReturn]
     [MethodImpl(MethodImplOptions.NoInlining)]

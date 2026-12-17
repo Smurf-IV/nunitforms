@@ -36,6 +36,7 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
 
+
 namespace NUnit.WinForms.Test.TestForms;
 
 /// <summary>
@@ -79,25 +80,22 @@ public class TabControlTestForm : Form
     {
         if (disposing)
         {
-            if (components != null)
-            {
-                components.Dispose();
-            }
+            components?.Dispose();
         }
         base.Dispose(disposing);
     }
 
-    private void button2_Click(object sender, EventArgs e)
+    private void button2_Click(object? sender, EventArgs e)
     {
         IncrementLabel(label2);
     }
 
-    private void button1_Click(object sender, EventArgs e)
+    private void button1_Click(object? sender, EventArgs e)
     {
         IncrementLabel(label1);
     }
 
-    private void IncrementLabel(Label label)
+    private static void IncrementLabel(Label label)
     {
         int i = int.Parse(label.Text) + 1;
         label.Text = i.ToString();

@@ -43,12 +43,12 @@ namespace NUnit.WinForms.Test.Recorder;
 public class RadioButtonRecorderTest : NUnitFormTest
 {
     [Test]
-    public void Click()
+    public void A010_Click()
     {
         var form = new RadioButtonTestForm();
         form.Show();
         var writer = new TestWriter(form);
-        Assert.AreEqual("", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
 
         var red = new RadioButtonTester("rbRed", form);
         var orange = new RadioButtonTester("rbOrange", form);

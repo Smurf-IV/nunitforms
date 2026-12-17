@@ -55,6 +55,12 @@ public class AlternateSendKeys : ISendKeys, IDisposable
 
     private readonly Dictionary<char, Keys> _modifierKeyMap = new();
 
+    /// <summary>
+    /// Initializes a sender for the specified window.
+    /// </summary>
+    /// <param name="keyboardInput">Sends key events to the target window.</param>
+    /// <param name="parserFactory">Parses SendKeys-formatted sequences.</param>
+    /// <param name="window">The handle of the window that will receive input.</param>
     public AlternateSendKeys(ISendKeyboardInput keyboardInput, ISendKeysParserFactory parserFactory, IntPtr window)
     {
         _keyboardInput = keyboardInput;
@@ -76,7 +82,7 @@ public class AlternateSendKeys : ISendKeys, IDisposable
     /// Send text to keyboard parsing text using .Net SendKeys.SendWait(...) method formatting.
     /// See: http://msdn2.microsoft.com/en-us/library/system.windows.forms.sendkeys.sendwait(VS.90).aspx
     /// </summary>
-    /// <param name="text"></param>
+    /// <param name="text">The SendKeys-formatted text and key sequence to send.</param>
     public void SendWait(string text)
     {
         ISendKeysParser parser = _parserFactory.Create(text);
@@ -85,7 +91,7 @@ public class AlternateSendKeys : ISendKeys, IDisposable
         {
             string modifierCharacters = group.ModifierCharacters;
             // Explicitly ensure Alt (Menu) is pressed when '%' is present so tests observe the KeyDown
-            bool altPresent = modifierCharacters.IndexOf('%') >= 0;
+            bool altPresent = modifierCharacters.Contains('%');
             var altPressedManually = false;
             if (altPresent)
             {
@@ -167,8 +173,13 @@ public class AlternateSendKeys : ISendKeys, IDisposable
         }
     }
 
+    /// <summary>
+    /// Presses the specified keys without releasing them.
+    /// </summary>
+    /// <param name="keyCodes">The keys to press.</param>
     public void PressKeysDown(params Keys[] keyCodes)
     {
+        ThrowHelper.ThrowIfNull(keyCodes);
         foreach (Keys key in keyCodes)
         {
             SendKeyDown(key);
@@ -236,8 +247,27 @@ public class AlternateSendKeys : ISendKeys, IDisposable
         }
     }
 
+    /// <summary>
+    /// Releases any keys that remain pressed by this sender.
+    /// </summary>
     public void Dispose()
     {
-        ReleaseAllHeldKeys();
+        Dispose(true);
+        GC.SuppressFinalize(this);
+    }
+
+    /// <summary>
+    /// Releases any keys that remain pressed by this sender.
+    /// </summary>
+    /// <param name="disposing">
+    /// <see langword="true"/> to release both managed and unmanaged resources;
+    /// <see langword="false"/> to release only unmanaged resources.
+    /// </param>
+    protected virtual void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            ReleaseAllHeldKeys();
+        }
     }
 }

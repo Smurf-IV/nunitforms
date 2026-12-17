@@ -41,25 +41,40 @@ namespace NUnit.WinForms.Testers;
 public partial class ToolStripSplitButtonTester :
     ToolStripItemTester<ToolStripSplitButton, ToolStripSplitButtonTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripSplitButtonTester"/> class.
+    /// </summary>
     public ToolStripSplitButtonTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripSplitButtonTester"/> class.
+    /// </summary>
     public ToolStripSplitButtonTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripSplitButtonTester"/> class.
+    /// </summary>
     public ToolStripSplitButtonTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripSplitButtonTester"/> class.
+    /// </summary>
     public ToolStripSplitButtonTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripSplitButtonTester"/> class.
+    /// </summary>
     public ToolStripSplitButtonTester(ToolStripSplitButtonTester tester, int index)
         : base((ToolStripItemTester<ToolStripSplitButton, ToolStripSplitButtonTester>)tester, index)
     {

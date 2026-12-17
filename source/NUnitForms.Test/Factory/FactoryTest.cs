@@ -42,7 +42,7 @@ namespace NUnit.WinForms.Test.Factory;
 public class FactoryTest
 {
     [Test]
-    public void New()
+    public void A010_New()
     {
         Form form = new FormFactory().New(typeof(Form));
         Assert.IsNotNull(form);
@@ -50,14 +50,20 @@ public class FactoryTest
     }
 
     [Test]
-    public void NewException()
+    public void A020_NewException()
     {
-        var ex = Assert.Throws<Exception>(() => { new FormFactory().New(typeof(string)); });
+        var ex = Assert.Throws<ArgumentException>(() => { new FormFactory().New(typeof(string)); });
         Assert.That(ex.Message, Does.Contain("Your type is not a form!  -->System.String"));
     }
 
     [Test]
-    public void MultiConstructor()
+    public void A030_NewWithUnresolvedInterfaceThrowsInvalidOperationException()
+    {
+        Assert.Throws<InvalidOperationException>(() => new FormFactory().New(typeof(FormWithUnresolvedDependency)));
+    }
+
+    [Test]
+    public void A040_MultiConstructor()
     {
         Form form = new FormFactory().New(typeof(MultiConstructorForm));
         Assert.IsNotNull(form);
@@ -74,6 +80,17 @@ public class FactoryTest
         public MultiConstructorForm(string message)
         {
             throw new InvalidOperationException(message);
+        }
+    }
+
+    private interface IUnresolvedDependency
+    {
+    }
+
+    private class FormWithUnresolvedDependency : Form
+    {
+        private FormWithUnresolvedDependency(IUnresolvedDependency dependency)
+        {
         }
     }
 }

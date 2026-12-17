@@ -33,6 +33,8 @@
 
 using System;
 
+using NUnit.WinForms.Util;
+
 namespace NUnitForms.Recorder;
 
 ///<summary>
@@ -60,13 +62,13 @@ public abstract class Action
             }
             else
             {
-                throw new ArgumentNullException();
+                ThrowHelper.ThrowArgumentNullException(nameof(value));
             }
         }
     }
 
     /// <summary>
-    /// 
+    /// Gets the name of the control associated with this action, with spaces removed.
     /// </summary>
     public string Control => RemoveSpaces(Definition.Name);
 
@@ -86,7 +88,7 @@ public abstract class Action
     {
         if (name != null)
         {
-            return name.Replace(" ", "");
+            return name.Replace(" ", string.Empty);
         }
 
         return string.Empty;

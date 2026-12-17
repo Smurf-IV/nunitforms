@@ -35,7 +35,15 @@ using System;
 
 namespace NUnit.WinForms.SendKey;
 
+/// <summary>
+/// Creates keyboard input senders for target windows.
+/// </summary>
 public interface ISendKeysFactory
 {
+    /// <summary>
+    /// Creates a keyboard input sender for the specified window.
+    /// </summary>
+    /// <param name="window">The handle of the window that will receive input.</param>
+    /// <returns>A keyboard input sender bound to <paramref name="window"/>.</returns>
     ISendKeys Create(IntPtr window);
 }

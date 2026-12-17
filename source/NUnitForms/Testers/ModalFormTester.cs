@@ -58,9 +58,6 @@ public delegate void DialogBoxHandler(string name, IntPtr hWnd);
 [Obsolete]
 public delegate void ModalFormActivated();
 
-[Obsolete]
-internal delegate void ModalFormActivatedHwnd(IntPtr hWnd);
-
 ///<summary>
 /// A class for testing Modal Forms.
 ///</summary>
@@ -109,12 +106,25 @@ public class ModalFormTester : IDisposable
     ///</summary>
     public void Dispose()
     {
+        Dispose(true);
+        GC.SuppressFinalize(this);
+    }
+
+    /// <summary>
+    /// Removes the CBT hook used to listen for modal windows.
+    /// </summary>
+    /// <param name="disposing">
+    /// <see langword="true"/> to release both managed and unmanaged resources;
+    /// <see langword="false"/> to release only unmanaged resources.
+    /// </param>
+    protected virtual void Dispose(bool disposing)
+    {
+        // The windows hook is a native resource, so it is released from both Dispose() and the finalizer.
         if (handleToHook != IntPtr.Zero)
         {
             Win32.UnhookWindowsHookEx(handleToHook);
             handleToHook = IntPtr.Zero;
         }
-        GC.SuppressFinalize(this);
     }
 
     #endregion
@@ -129,9 +139,12 @@ public class ModalFormTester : IDisposable
         hwndList.Clear();
     }
 
+    /// <summary>
+    /// Releases the resources used by the modal form tester.
+    /// </summary>
     ~ModalFormTester()
     {
-        Dispose();
+        Dispose(false);
     }
 
     /// <summary>
@@ -179,7 +192,11 @@ public class ModalFormTester : IDisposable
         bool allModalsShown = !HasPendingModernHandler;
         foreach (string name in handlers.Keys)
         {
-            var h = (Handler)handlers[name];
+            Handler? h = handlers[name] as Handler;
+            if (h is null)
+            {
+                ThrowHelper.ThrowFormsTestAssertionException($"No modal handler is registered for '{name}'.");
+            }
             if (!h.Verify())
             {
                 allModalsShown = false;
@@ -211,7 +228,7 @@ public class ModalFormTester : IDisposable
             return;
         }
 
-        if (name == string.Empty)
+        if (name.Length == 0)
         {
             name = "Unnamed";
         }
@@ -271,7 +288,7 @@ public class ModalFormTester : IDisposable
         return Win32.CallNextHookEx(handleToHook, code, wParam, lParam);
     }
 
-    private void RemoveModal(IntPtr hwnd)
+    private static void RemoveModal(IntPtr hwnd)
     {
         string? name = null;
 
@@ -292,9 +309,7 @@ public class ModalFormTester : IDisposable
         var form = Form.FromHandle(hwnd) as Form;
         if (form is { Modal: true })
         {
-
-            name = form.Name;
-
+            name = form.Text;
         }
         else if (WindowHandle.IsDialog(hwnd))
         {
@@ -328,7 +343,7 @@ public class ModalFormTester : IDisposable
     public void ExpectModal(string name, ModalFormActivated handler, bool expected)
     {
         FormHandler = Adapter;
-        handlers[name] = new Handler(handler, (expected ? 1 : 0), name);
+        handlers[name] = new Handler(_ => ((Delegate)handler).DynamicInvoke(), (expected ? 1 : 0), name);
     }
 
     private void Adapter(string? name, IntPtr hWnd, Form? f)
@@ -338,7 +353,7 @@ public class ModalFormTester : IDisposable
             return;
         }
 
-        if (name == string.Empty)
+        if (name.Length == 0)
         {
             name = "Unnamed";
         }
@@ -357,9 +372,7 @@ public class ModalFormTester : IDisposable
 
         if (handlers[name] is not Handler namedHandler)
         {
-            namedHandler = Add(name, (ModalFormActivatedHwnd)
-                Delegate.CreateDelegate(typeof(ModalFormActivatedHwnd), this,
-                    "UnexpectedModal"), 0);
+            namedHandler = Add(name, UnexpectedModal, 0);
         }
         namedHandler.Invoke(hWnd);
     }
@@ -370,7 +383,7 @@ public class ModalFormTester : IDisposable
     ///<param name="name">The caption of the form to handle.</param>
     ///<param name="handler">The handler.</param>
     ///<param name="expectedCount">number of times this handler is expected</param>
-    internal Handler Add(string name, ModalFormActivatedHwnd handler, int expectedCount)
+    internal Handler Add(string name, Action<IntPtr> handler, int expectedCount)
     {
         var handlerObject = new Handler(handler, expectedCount, name);
         handlers[name] = handlerObject;
@@ -379,13 +392,15 @@ public class ModalFormTester : IDisposable
 
 
     /// <summary>
-    /// A <see cref="ModalFormActivatedHwnd"/> that tries to click the OK button of the modal form.
+    /// Tries to click the OK button of the modal form.
     ///</summary>
+#pragma warning disable CA1822 // This callback is registered as an instance-bound modal handler.
     public void UnexpectedModal(IntPtr hWnd)
     {
         var messageBox = new MessageBoxTester(hWnd);
         messageBox.ClickOk();
     }
+#pragma warning restore CA1822
 
     private readonly Hashtable handlers = new();
 
@@ -397,14 +412,14 @@ public class ModalFormTester : IDisposable
     internal class Handler
     {
         private readonly int expectedCount;
-        private readonly Delegate? handler;
+        private readonly Action<IntPtr> handler;
         private readonly string name;
         private int invokedCount;
 
         /// <summary>
         /// Constructs a new <see cref="Handler"/>.
         /// </summary>
-        public Handler(Delegate handler, int expectedTimes, string name)
+        public Handler(Action<IntPtr> handler, int expectedTimes, string name)
         {
             this.handler = handler;
             expectedCount = expectedTimes;
@@ -431,14 +446,7 @@ public class ModalFormTester : IDisposable
             invokedCount++;
             try
             {
-                if (handler is ModalFormActivated)
-                {
-                    handler.DynamicInvoke();
-                }
-                else if (handler is ModalFormActivatedHwnd)
-                {
-                    handler.DynamicInvoke(hWnd);
-                }
+                handler(hWnd);
             }
             catch (TargetInvocationException ex)
             {

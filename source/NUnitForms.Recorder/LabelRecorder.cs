@@ -38,13 +38,21 @@ using NUnit.WinForms.Testers;
 
 namespace NUnitForms.Recorder;
 
+/// <summary>
+/// Records events from Windows Forms labels.
+/// </summary>
 public class LabelRecorder : ControlRecorder
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="LabelRecorder"/> class.
+    /// </summary>
     public LabelRecorder(Listener listener) : base(listener)
     {
     }
 
+    /// <inheritdoc />
     public override Type RecorderType => typeof (Label);
 
+    /// <inheritdoc />
     public override Type TesterType => typeof (LabelTester);
 }

@@ -36,27 +36,45 @@ using System.Windows.Forms;
 
 namespace NUnit.WinForms.Testers;
 
+/// <summary>
+/// Provides test operations for a Windows Forms user control.
+/// </summary>
 public class UserControlTester : ControlTester<UserControl, UserControlTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="UserControlTester"/> class.
+    /// </summary>
     public UserControlTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="UserControlTester"/> class.
+    /// </summary>
     public UserControlTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="UserControlTester"/> class.
+    /// </summary>
     public UserControlTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="UserControlTester"/> class.
+    /// </summary>
     public UserControlTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="UserControlTester"/> class.
+    /// </summary>
     public UserControlTester(UserControlTester tester, int index)
         : base(tester, index)
     {

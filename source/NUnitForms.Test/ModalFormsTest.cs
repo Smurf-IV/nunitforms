@@ -42,19 +42,18 @@ using NUnit.WinForms.Testers;
 
 namespace NUnit.WinForms.Test;
 
-[TestFixture]
-public class ModalFormsTest : NUnitFormTest
+public abstract class ModalFormsTest : NUnitFormTest
 {
     public override bool UseHidden => false;
 
-    public void handler(string name, IntPtr hWnd, Form form)
+    public static void handler(string name, IntPtr hWnd, Form form)
     {
         var btnClose = new ButtonTester("btnClose", "Form-0");
         btnClose.Click();
     }
 
     [Test]
-    public void ModalFormDoesntShow()
+    public void A010_ModalFormDoesntShow()
     {
         var f = new ModalMultiForm();
         f.Show();
@@ -65,7 +64,7 @@ public class ModalFormsTest : NUnitFormTest
     }
 
     [Test]
-    public void TestModalForm()
+    public void A020_TestModalForm()
     {
         var form = new ModalMultiForm();
         form.Show();
@@ -76,4 +75,10 @@ public class ModalFormsTest : NUnitFormTest
         form.Close();
         Verify();
     }
+}
+
+[TestFixture]
+public class ModalFormsDesktopTest : ModalFormsTest
+{
+    // Keep the inherited modal tests discoverable as a concrete desktop fixture.
 }

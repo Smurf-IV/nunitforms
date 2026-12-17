@@ -32,12 +32,14 @@
 #endregion
 
 using System;
-using System.Collections.Specialized;
+using System.Linq;
 using System.Windows.Forms;
-using NUnit.WinForms.Test.TestForms;
+
 using NUnit.Framework;
 using NUnit.WinForms.Exceptions;
+using NUnit.WinForms.Test.TestForms;
 using NUnit.WinForms.Testers;
+
 using ListBoxTester = NUnit.WinForms.Testers.ListBoxTester;
 
 
@@ -54,17 +56,15 @@ public class ListBoxTest : NUnitFormTest
     private readonly string[] rainbowArray = ["Red", "Orange", "Yellow", "Green", "Blue", "Indigo", "Violet"];
 
     [Test]
-    public void ListBoxMultiSelection()
+    public void A010_ListBoxMultiSelection()
     {
         var myListBox = new ListBoxTester("myListBox");
 
         string[] alternateColors = ["Red", "Yellow", "Blue", "Violet"];
-        var alternates = new StringCollection();
-        alternates.AddRange(alternateColors);
 
         myListBox.ClearSelected();
 
-        foreach (string color in alternates)
+        foreach (string color in alternateColors)
         {
             myListBox.SetSelected(color, true);
         }
@@ -73,12 +73,14 @@ public class ListBoxTest : NUnitFormTest
 
         foreach (object selectedItem in myListBox.Properties.SelectedItems)
         {
-            Assert.IsTrue(alternates.Contains(Convert.ToString(selectedItem)));
+            Assert.IsTrue(alternateColors.Contains(
+                selectedItem.ToString(),
+                StringComparer.OrdinalIgnoreCase));
         }
     }
 
     [Test]
-    public void ListBoxPropertyAsserts()
+    public void A020_ListBoxPropertyAsserts()
     {
         var myListBox = new ListBoxTester("myListBox");
         Assert.AreEqual(true, myListBox.Properties.Visible);
@@ -87,7 +89,7 @@ public class ListBoxTest : NUnitFormTest
     }
 
     [Test]
-    public void ListBoxSelection()
+    public void A030_ListBoxSelection()
     {
         var myLabel = new LabelTester("myLabel");
         var myListBox = new ListBoxTester("myListBox");
@@ -99,14 +101,14 @@ public class ListBoxTest : NUnitFormTest
     }
 
     [Test]
-    public void ListBoxSelectionBad()
+    public void A040_ListBoxSelectionBad()
     {
         var ex = Assert.Throws<FormsTestAssertionException>(() => { new ListBoxTester("myListBox").Select("NotFound"); });
         Assert.That(ex.Message, Does.Contain("Could not find text 'NotFound' in ListBox 'myListBox'"));
     }
 
     [Test]
-    public void SelectDoesNotExist()
+    public void A050_SelectDoesNotExist()
     {
         var myListBox = new ListBoxTester("myListBox");
         var ex = Assert.Throws<ArgumentOutOfRangeException>(() => myListBox.SetSelected("blah", true));

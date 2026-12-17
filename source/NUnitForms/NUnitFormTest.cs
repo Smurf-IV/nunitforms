@@ -33,7 +33,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Reflection;
 using System.Windows.Forms;
 using NUnit.Framework;
@@ -117,7 +116,7 @@ public class NUnitFormTest
     /// mouse input to test them properly.  In most other cases there is a better way to test
     /// the form's logic.
     /// </summary>
-    public MouseController? Mouse => mouse;
+    public MouseController Mouse => mouse!;
 
     /// <summary>
     /// Returns a reference to the current KeyboardController for doing Keyboard tests.  I recommend
@@ -125,7 +124,7 @@ public class NUnitFormTest
     /// keyboard input to test them properly.  In most other cases there is a better way to test
     /// for the form's logic.
     /// </summary>
-    public KeyboardController? Keyboard => keyboard;
+    public KeyboardController Keyboard => keyboard!;
 
     /// <summary>
     /// Records a single shot modal form handler. The handler receives as arguments the title of the window,
@@ -135,6 +134,10 @@ public class NUnitFormTest
     /// a message box tester or file dialog tester, passing the handle of the box (its second argument) to the
     /// tester's constructor. The tester constructors taking as argument the box title are unreliable and deprecated.
     /// </summary>
+    /// <remarks>
+    /// https://github.com/Smurf-IV/nunitforms/issues/13
+    /// https://github.com/Smurf-IV/nunitforms/issues/14
+    /// </remarks>
     public ModalFormHandler? ModalFormHandler
     {
         get => modal.FormHandler;
@@ -232,11 +235,7 @@ public class NUnitFormTest
                 mouse?.Dispose();
                 keyboard?.Dispose();
 
-                foreach (Form form in allForms.Where(form => !KeepAlive.ShouldKeepAlive(form)))
-                {
-                    form.Dispose();
-                    form.Hide();
-                }
+                CleanupForms(allForms);
 
                 ModalFormTester.Result modalResult = modal.Verify();
                 if (!modalResult.AllModalsShown)
@@ -264,13 +263,25 @@ public class NUnitFormTest
         }
     }
 
+    internal static void CleanupForms(IEnumerable<Form> forms)
+    {
+        foreach (Form form in forms)
+        {
+            if (!KeepAlive.ShouldKeepAlive(form))
+            {
+                form.Dispose();
+                form.Hide();
+            }
+        }
+    }
+
     /// <summary>
     /// Override this TearDown method if you have custom behavior to execute after each test
     /// in your fixture.
     /// </summary>
     public virtual void TearDown()
     {
-        // ??
+        // https://github.com/Smurf-IV/nunitforms/issues/3
     }
 
     // Deprecated modal handling interface

@@ -1,8 +1,8 @@
 /*----------------------------------------------------------------------------------------
 
-    A-Soft Ingenieurbüro
+    A-Soft Ingenieurbï¿½ro
 
-    Copyright © 1994 - 2007. All Righsts reserved.
+    Copyright ï¿½ 1994 - 2007. All Righsts reserved.
     Modernisation 2026-2026 Smurf.IV
 
     Related Copyrights :
@@ -31,6 +31,7 @@
 using System;
 using System.Windows.Forms;
 
+
 namespace NUnit.WinForms.ScreenCapture;
 
 internal static class Program
@@ -43,6 +44,7 @@ internal static class Program
     {
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
-        Application.Run(new MainForm());
+        using var mainForm = new MainForm();
+        Application.Run(mainForm);
     }
 }

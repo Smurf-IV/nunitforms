@@ -35,24 +35,37 @@ using System;
 using System.Collections;
 using System.Windows.Forms;
 using NUnit.WinForms.Testers;
+using NUnit.WinForms.Util;
 
 namespace NUnitForms.Recorder;
 
+/// <summary>
+/// Records text entry and focus events from Windows Forms rich text boxes.
+/// </summary>
 public class RichTextBoxRecorder : ControlRecorder
 {
     private readonly Hashtable table = new();
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="RichTextBoxRecorder"/> class.
+    /// </summary>
     public RichTextBoxRecorder(Listener listener)
         : base(listener)
     {
     }
 
+    /// <inheritdoc />
     public override Type RecorderType => typeof (RichTextBox);
 
+    /// <inheritdoc />
     public override Type TesterType => typeof (RichTextBoxTester);
 
+    /// <summary>
+    /// Records text changes while the control has focus.
+    /// </summary>
     public void TextChanged(object sender, EventArgs e)
     {
+        ThrowHelper.ThrowIfNull(sender);
         if (HasFocus(sender))
         {
             Listener.FireEvent(TesterType, sender, new EventAction("Enter", ((RichTextBox) sender).Text));
@@ -64,11 +77,17 @@ public class RichTextBoxRecorder : ControlRecorder
         return (true.Equals(table[sender]));
     }
 
+    /// <summary>
+    /// Records that the control received focus.
+    /// </summary>
     public void Enter(object sender, EventArgs e)
     {
         table[sender] = true;
     }
 
+    /// <summary>
+    /// Records that the control lost focus.
+    /// </summary>
     public void Leave(object sender, EventArgs e)
     {
         table[sender] = false;

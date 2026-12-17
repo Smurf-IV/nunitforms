@@ -36,27 +36,45 @@ using System.Windows.Forms;
 
 namespace NUnit.WinForms.Testers;
 
+/// <summary>
+/// Provides test operations for a Windows Forms horizontal scroll bar.
+/// </summary>
 public class HScrollBarTester : ControlTester<HScrollBar, HScrollBarTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="HScrollBarTester"/> class.
+    /// </summary>
     public HScrollBarTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="HScrollBarTester"/> class.
+    /// </summary>
     public HScrollBarTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="HScrollBarTester"/> class.
+    /// </summary>
     public HScrollBarTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="HScrollBarTester"/> class.
+    /// </summary>
     public HScrollBarTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="HScrollBarTester"/> class.
+    /// </summary>
     public HScrollBarTester(HScrollBarTester tester, int index)
         : base(tester, index)
     {

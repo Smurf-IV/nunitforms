@@ -66,15 +66,15 @@ public class CheckedListBoxTest : NUnitFormTest
     }
 
     [Test]
-    public void CheckItem()
+    public void A010_CheckItem()
     {
         checkedListForm.Show();
-        var ex = Assert.Throws<IndexOutOfRangeException>(() => checkedListBox.CheckItem("Ultra-Violet"));
+        var ex = Assert.Throws<ArgumentException>(() => checkedListBox.CheckItem("Ultra-Violet"));
         Assert.That(ex.Message, Does.Contain("Ultra-Violet not in list"));
     }
 
     [Test]
-    public void CheckItems()
+    public void A020_CheckItems()
     {
         checkedListForm.Show();
         FillListBox();
@@ -87,7 +87,7 @@ public class CheckedListBoxTest : NUnitFormTest
     }
 
     [Test]
-    public void ClearItems()
+    public void A030_ClearItems()
     {
         checkedListForm.Show();
         FillListBox();
@@ -102,7 +102,7 @@ public class CheckedListBoxTest : NUnitFormTest
     }
 
     [Test]
-    public void HookupTestForm()
+    public void A040_HookupTestForm()
     {
         checkedListForm.Show();
         Assert.IsTrue(checkedListBox.Properties.Visible);

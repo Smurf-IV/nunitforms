@@ -48,7 +48,7 @@ public class RadioButtonTest : NUnitFormTest
     }
 
     [Test]
-    public void SelectOption()
+    public void A010_SelectOption()
     {
         var rbRed = new RadioButtonTester("rbRed");
         var lblSelectedColor = new LabelTester("lblSelectedColor");

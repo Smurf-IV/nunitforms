@@ -33,9 +33,12 @@
 
 using System;
 using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+
 using NUnit.WinForms.Util;
 
 [assembly: InternalsVisibleTo("NUnit.WinForms.Test")]
+[assembly: InternalsVisibleTo("NUnitForms.Recorder")]
 
 namespace NUnit.WinForms;
 
@@ -154,9 +157,11 @@ internal class Desktop : IDisposable
         shouldDisplayDesktop = display;
 
         realDesktopHandle = CurrentHandle();
-        testDesktopHandle = Win32.CreateDesktop(name, IntPtr.Zero, IntPtr.Zero, 0, Win32.GENERIC_ALL, IntPtr.Zero);
+        testDesktopHandle = CreateDesktopHandle(
+            () => Win32.CreateDesktop(name, IntPtr.Zero, IntPtr.Zero, 0, Win32.GENERIC_ALL, IntPtr.Zero),
+            Marshal.GetLastWin32Error);
 
-        Win32.SetThreadDesktop(testDesktopHandle);
+        _ = Win32.SetThreadDesktop(testDesktopHandle);
 
         Switch(shouldDisplayDesktop);
     }
@@ -181,11 +186,42 @@ internal class Desktop : IDisposable
 
     private void Destroy()
     {
-        Win32.SetThreadDesktop(realDesktopHandle);
+        RestoreDesktop(
+            realDesktopHandle,
+            testDesktopHandle,
+            shouldDisplayDesktop,
+            desktopHandle => Win32.SetThreadDesktop(desktopHandle),
+            desktopHandle => Win32.SwitchDesktop(desktopHandle),
+            desktopHandle => Win32.CloseDesktop(desktopHandle));
+    }
 
-        Switch(shouldDisplayDesktop);
+    internal static IntPtr CreateDesktopHandle(Func<IntPtr> createDesktop, Func<int> getLastError)
+    {
+        IntPtr desktopHandle = createDesktop();
+        if (desktopHandle == IntPtr.Zero)
+        {
+            ThrowHelper.ThrowWin32Exception(getLastError());
+        }
 
-        Win32.CloseDesktop(testDesktopHandle);
+        return desktopHandle;
+    }
+
+    internal static void RestoreDesktop(
+        IntPtr realDesktopHandle,
+        IntPtr testDesktopHandle,
+        bool shouldDisplayDesktop,
+        Action<IntPtr> setThreadDesktop,
+        Action<IntPtr> switchDesktop,
+        Action<IntPtr> closeDesktop)
+    {
+        setThreadDesktop(realDesktopHandle);
+
+        if (shouldDisplayDesktop)
+        {
+            switchDesktop(realDesktopHandle);
+        }
+
+        closeDesktop(testDesktopHandle);
     }
 
     private static void Switch(bool shouldSwitch)

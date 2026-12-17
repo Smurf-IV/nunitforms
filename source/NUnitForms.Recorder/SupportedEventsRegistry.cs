@@ -89,7 +89,7 @@ internal class SupportedEventsRegistry
 
     public MulticastDelegate? EventHandler(Type type, string eventName)
     {
-        EventMap events;
+        EventMap? events;
         Type thisType = type;
         bool found;
         do
@@ -156,7 +156,7 @@ internal class SupportedEventsRegistry
     {
         ParameterInfo[] parms = info.GetParameters();
 
-        if (parms.Length == 2 && mapArgsToHandler.TryGetValue(parms[1].ParameterType, out Type handlerType))
+        if (parms.Length == 2 && mapArgsToHandler.TryGetValue(parms[1].ParameterType, out Type? handlerType))
         {
             return handlerType;
         }

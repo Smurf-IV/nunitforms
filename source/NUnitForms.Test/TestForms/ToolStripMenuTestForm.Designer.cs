@@ -36,6 +36,7 @@ using System.Windows.Forms;
 
 
 namespace NUnit.WinForms.Test.TestForms;
+#nullable enable annotations
 
 partial class ToolStripMenuTestForm
 {

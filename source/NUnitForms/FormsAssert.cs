@@ -39,7 +39,7 @@ namespace NUnit.WinForms;
 ///<summary>
 /// Additional assertion methods for NUnitForms.
 ///</summary>
-public class FormsAssert
+public static class FormsAssert
 {
     ///<summary>
     /// Asserts that the given objects are equal.
@@ -48,9 +48,15 @@ public class FormsAssert
     ///<param name="o2"></param>
     ///<param name="error"></param>
     ///<exception cref="FormsTestAssertionException"></exception>
-    public static void AreEqual(object o, object o2, string error)
+    public static void AreEqual(object? o, object? o2, string error)
     {
-        if (!o.Equals(o2))
+        if(o == null && o2 == null)
+        {
+            return;
+        }
+        if(o == null
+           ||!o.Equals(o2)
+           )
         {
             ThrowHelper.ThrowFormsTestAssertionException($"should be equal {o} : {o2} , {error}");
         }

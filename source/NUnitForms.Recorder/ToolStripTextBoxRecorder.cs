@@ -35,24 +35,37 @@ using System;
 using System.Collections;
 using System.Windows.Forms;
 using NUnit.WinForms.Testers;
+using NUnit.WinForms.Util;
 
 namespace NUnitForms.Recorder;
 
+/// <summary>
+/// Records text entry and focus events from tool strip text boxes.
+/// </summary>
 public class ToolStripTextBoxRecorder : ToolStripRecorder
 {
     private readonly Hashtable table = new();
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripTextBoxRecorder"/> class.
+    /// </summary>
     public ToolStripTextBoxRecorder(Listener listener)
         : base(listener)
     {
     }
 
+    /// <inheritdoc />
     public override Type RecorderType => typeof (ToolStripTextBox);
 
+    /// <inheritdoc />
     public override Type TesterType => typeof (ToolStripTextBoxTester);
 
+    /// <summary>
+    /// Records text changes while the control has focus.
+    /// </summary>
     public void TextChanged(object sender, EventArgs e)
     {
+        ThrowHelper.ThrowIfNull(sender);
         if (HasFocus(sender))
         {
             Listener.FireEvent(TesterType, sender, new EventAction("Enter", ((ToolStripTextBox) sender).Text));
@@ -64,11 +77,17 @@ public class ToolStripTextBoxRecorder : ToolStripRecorder
         return (true.Equals(table[sender]));
     }
 
+    /// <summary>
+    /// Records that the control received focus.
+    /// </summary>
     public void Enter(object sender, EventArgs e)
     {
         table[sender] = true;
     }
 
+    /// <summary>
+    /// Records that the control lost focus.
+    /// </summary>
     public void Leave(object sender, EventArgs e)
     {
         table[sender] = false;

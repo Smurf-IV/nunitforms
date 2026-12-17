@@ -63,7 +63,7 @@ public class ControlTest : NUnitFormTest
     /// <param name="testerType">The <see cref="Type"/> to test.</param>
     private static bool HasIntIndexer(Type testerType)
     {
-        PropertyInfo propIndexer = testerType.GetProperty("Item", testerType);
+        PropertyInfo? propIndexer = testerType.GetProperty("Item", testerType);
         if (propIndexer != null)
         {
             ParameterInfo[] indexParams = propIndexer.GetIndexParameters();
@@ -142,7 +142,7 @@ public class ControlTest : NUnitFormTest
     /// Test finding a control with an invalid index.
     ///</summary>
     [Test]
-    public void BadIndex()
+    public void A010_BadIndex()
     {
         Assert.Throws<ArgumentOutOfRangeException>(() =>
         {
@@ -151,7 +151,7 @@ public class ControlTest : NUnitFormTest
     }
 
     [Test]
-    public void ControlClick()
+    public void A020_ControlClick()
     {
         Assert.AreEqual("myValue", label.Text);
     }
@@ -169,7 +169,7 @@ public class ControlTest : NUnitFormTest
     /// </para>
     /// </remarks>
     [Test]
-    public void ControlTestersHaveFourConstructorsAndIndexer()
+    public void A030_ControlTestersHaveFourConstructorsAndIndexer()
     {
         IList<Type> typesToSkip = [typeof(MessageBoxTester), typeof(FormTester), typeof(ModalFormTester), typeof(FileDialogTester), typeof(SaveFileDialogTester)];
 
@@ -214,7 +214,7 @@ public class ControlTest : NUnitFormTest
     /// Verifies that all ToolStrip item testers have the expected constructors and indexer.
     /// </summary>
     [Test]
-    public void ToolStripItemTestersHaveConstructorsAndIndexer()
+    public void A040_ToolStripItemTestersHaveConstructorsAndIndexer()
     {
         Type[] types = typeof(ControlTester).Assembly.GetTypes();
         foreach (Type type in types)
@@ -247,13 +247,13 @@ public class ControlTest : NUnitFormTest
     }
 
     [Test]
-    public void ControlText()
+    public void A050_ControlText()
     {
         Assert.AreEqual("myValue", label.Text);
     }
 
     [Test]
-    public void Property()
+    public void A060_Property()
     {
         Assert.AreEqual("myValue", label["Text"]);
         label["Text"] = "try to change it";

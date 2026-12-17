@@ -44,12 +44,12 @@ namespace NUnit.WinForms.Test.Recorder;
 public class ListBoxRecorderTest : NUnitFormTest
 {
     [Test]
-    public void MutlipleSelection()
+    public void A010_MutlipleSelection()
     {
         Form form = new ListBoxTestForm();
         form.Show();
         var writer = new TestWriter(form);
-        Assert.AreEqual("", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
 
         var myListBox = new ListBoxTester("myListBox", form);
 
@@ -86,12 +86,12 @@ public void Test()
     }
 
     [Test]
-    public void SelectItem()
+    public void A020_SelectItem()
     {
         Form form = new ListBoxTestForm();
         form.Show();
         var writer = new TestWriter(form);
-        Assert.AreEqual("", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
 
         var myListBox = new ListBoxTester("myListBox", form);
 
@@ -112,12 +112,12 @@ public void Test()
     }
 
     [Test]
-    public void SingleSelectBox()
+    public void A030_SingleSelectBox()
     {
         Form form = new ListBoxTestForm();
         form.Show();
         var writer = new TestWriter(form);
-        Assert.AreEqual("", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
 
         var myListBox = new ListBoxTester("mySingleSelectBox", form);
 

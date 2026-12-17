@@ -40,12 +40,15 @@ using NUnit.WinForms.Testers;
 
 namespace NUnit.WinForms.Test;
 
+// This legacy fixture intentionally covers the obsolete title-based dialog API.
+#pragma warning disable CS0618
+
 [TestFixture]
 [Apartment(ApartmentState.STA)]
 public class SaveFileDialogTestOld : NUnitFormTest
 {
     private readonly LabelTester label1 = new("lblFileName");
-    private string _fileName = "";
+    private string _fileName = string.Empty;
     private TestForms.SaveFileDialogTestForm form;
 
     public override void Setup()
@@ -76,11 +79,13 @@ public class SaveFileDialogTestOld : NUnitFormTest
         dlg_tester.SaveFile(_fileName);
     }
 
+#pragma warning disable CA1822 // This handler is resolved by the legacy name-based dialog API.
     public void CancelFileHandler()
     {
         var dlg_tester = new SaveFileDialogTester("Save As");
         dlg_tester.ClickCancel();
     }
+#pragma warning restore CA1822
 
     public void SaveDefaultFileHandler()
     {
@@ -90,7 +95,7 @@ public class SaveFileDialogTestOld : NUnitFormTest
 
 
     [Test]
-    public void CancelTest()
+    public void A010_CancelTest()
     {
         ExpectFileDialog("CancelFileHandler");
         ClickSaveButton();
@@ -98,7 +103,7 @@ public class SaveFileDialogTestOld : NUnitFormTest
     }
 
     [Test]
-    public void SaveTest()
+    public void A020_SaveTest()
     {
         ExpectFileDialog("SaveFileHandler");
 
@@ -111,7 +116,7 @@ public class SaveFileDialogTestOld : NUnitFormTest
 
 
     [Test]
-    public void SaveWithDefaultFile()
+    public void A030_SaveWithDefaultFile()
     {
         ExpectFileDialog("SaveDefaultFileHandler");
 
@@ -122,3 +127,5 @@ public class SaveFileDialogTestOld : NUnitFormTest
         Assert.AreEqual(label1.Text.ToLowerInvariant(), _fileName.ToLowerInvariant());
     }
 }
+
+#pragma warning restore CS0618

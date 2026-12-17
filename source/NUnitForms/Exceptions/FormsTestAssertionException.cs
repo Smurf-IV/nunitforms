@@ -40,9 +40,17 @@ namespace NUnit.WinForms.Exceptions;
 /// </summary>
 public class FormsTestAssertionException : Exception
 {
+    /// <summary>
+    /// Constructs a new <see cref="FormsTestAssertionException"/>.
+    /// </summary>
+    public FormsTestAssertionException()
+    {
+    }
+
     ///<summary>
     /// Constructs a new <see cref="FormsTestAssertionException"/> with the given message.
     ///</summary>
+    ///<param name="message">The error message that explains the reason for the exception.</param>
     public FormsTestAssertionException(string message)
         : base(message)
     {
@@ -52,6 +60,8 @@ public class FormsTestAssertionException : Exception
     /// Constructs a new <see cref="FormsTestAssertionException"/> with the given message
     /// and inner exception.
     ///</summary>
+    ///<param name="message">The error message that explains the reason for the exception.</param>
+    ///<param name="ex">The exception that is the cause of the current exception.</param>
     public FormsTestAssertionException(string message, Exception ex)
         : base(message, ex)
     {

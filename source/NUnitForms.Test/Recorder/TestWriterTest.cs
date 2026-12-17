@@ -46,12 +46,12 @@ namespace NUnit.WinForms.Test.Recorder;
 public class TestWriterTest : NUnitFormTest
 {
     [Test]
-    public void SimpleButton()
+    public void A010_SimpleButton()
     {
         var form = new ButtonTestForm();
         form.Show();
         var writer = new TestWriter(form);
-        Assert.AreEqual("", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
 
         var button = new ButtonTester("myButton", form);
         button.Click();
@@ -70,7 +70,21 @@ public void Test()
     }
 
     [Test]
-    public void UnnamedToolStripButtonDoesNotCrashOrGenerateAnUnusableTester()
+    public void A020_TestChangedIsRaisedWhenActionIsRecorded()
+    {
+        using var form = new ButtonTestForm();
+        form.Show();
+        var writer = new TestWriter(form);
+        bool changed = false;
+        writer.TestChanged += (_, _) => changed = true;
+
+        new ButtonTester("myButton", form).Click();
+
+        Assert.That(changed, Is.True);
+    }
+
+    [Test]
+    public void A030_UnnamedToolStripButtonDoesNotCrashOrGenerateAnUnusableTester()
     {
         using var form = new Form { Name = "form" };
         var toolStrip = new ToolStrip { Name = "toolStrip" };

@@ -35,6 +35,7 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
 
+
 namespace NUnit.WinForms.Test.TestForms;
 
 /// <summary>
@@ -70,15 +71,12 @@ public class TreeViewTestForm : Form
     {
         if (disposing)
         {
-            if (components != null)
-            {
-                components.Dispose();
-            }
+            components?.Dispose();
         }
         base.Dispose(disposing);
     }
 
-    private void treeView1_AfterSelect(object sender, TreeViewEventArgs e)
+    private void treeView1_AfterSelect(object? sender, TreeViewEventArgs e)
     {
         myLabel.Text = e.Node.Text;
     }

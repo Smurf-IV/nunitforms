@@ -21,7 +21,7 @@ public partial class SaveFileDialogTestForm : Form
     private void btSave_Click(object sender, EventArgs e)
     {
         var save_dlg = new SaveFileDialog { AutoUpgradeEnabled = false };
-        if (defaultFilename != string.Empty)
+        if (defaultFilename.Length != 0)
         {
             save_dlg.FileName = defaultFilename;
         }

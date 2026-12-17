@@ -35,7 +35,6 @@
 
 using NUnit.Framework;
 using NUnit.WinForms.Testers;
-using NUnit.WinForms.Testers;
 using TextBoxTester = NUnit.WinForms.Testers.TextBoxTester;
 
 

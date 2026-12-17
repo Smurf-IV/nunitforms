@@ -35,6 +35,8 @@ using NUnit.Framework;
 
 namespace NUnit.WinForms;
 
+#pragma warning disable CA1822 // These instance assertion helpers are part of the test-base API.
+
 /// <summary>
 /// One of three base classes for your NUnitForms tests.  This one can be
 /// used by people who want "built-in" Assert functionality and prefer
@@ -43,113 +45,228 @@ namespace NUnit.WinForms;
 [TestFixture]
 public class NUnitFormsAssertTest : NUnitFormTest
 {
+    /// <summary>
+    /// Asserts that two floating-point values are equal within a specified tolerance.
+    /// </summary>
+    /// <param name="expected">The expected value.</param>
+    /// <param name="actual">The actual value.</param>
+    /// <param name="delta">The allowed difference between the values.</param>
     public void AreEqual(double expected, double actual, double delta)
     {
         Assert.AreEqual(expected, actual, delta);
     }
 
+    /// <summary>
+    /// Asserts that two floating-point values are equal within a specified tolerance.
+    /// </summary>
+    /// <param name="expected">The expected value.</param>
+    /// <param name="actual">The actual value.</param>
+    /// <param name="delta">The allowed difference between the values.</param>
     public void AreEqual(float expected, float actual, float delta)
     {
         Assert.AreEqual(expected, actual, delta);
     }
 
+    /// <summary>
+    /// Asserts that two values are equal.
+    /// </summary>
+    /// <param name="expected">The expected value.</param>
+    /// <param name="actual">The actual value.</param>
     public void AreEqual(object expected, object actual)
     {
         Assert.AreEqual(expected, actual);
     }
 
+    /// <summary>
+    /// Asserts that two integers are equal.
+    /// </summary>
+    /// <param name="expected">The expected value.</param>
+    /// <param name="actual">The actual value.</param>
     public void AreEqual(int expected, int actual)
     {
         Assert.AreEqual(expected, actual);
     }
 
+    /// <summary>
+    /// Asserts that two decimal values are equal.
+    /// </summary>
+    /// <param name="expected">The expected value.</param>
+    /// <param name="actual">The actual value.</param>
     public void AreEqual(decimal expected, decimal actual)
     {
         Assert.AreEqual(expected, actual);
     }
 
+    /// <summary>
+    /// Asserts that two floating-point values are equal within a specified tolerance.
+    /// </summary>
+    /// <param name="expected">The expected value.</param>
+    /// <param name="actual">The actual value.</param>
+    /// <param name="delta">The allowed difference between the values.</param>
+    /// <param name="message">The message to include if the assertion fails.</param>
     public void AreEqual(double expected, double actual, double delta, string message)
     {
         Assert.AreEqual(expected, actual, delta, message);
     }
 
+    /// <summary>
+    /// Asserts that two floating-point values are equal within a specified tolerance.
+    /// </summary>
+    /// <param name="expected">The expected value.</param>
+    /// <param name="actual">The actual value.</param>
+    /// <param name="delta">The allowed difference between the values.</param>
+    /// <param name="message">The message to include if the assertion fails.</param>
     public void AreEqual(float expected, float actual, float delta, string message)
     {
         Assert.AreEqual(expected, actual, delta, message);
     }
 
+    /// <summary>
+    /// Asserts that two values are equal.
+    /// </summary>
+    /// <param name="expected">The expected value.</param>
+    /// <param name="actual">The actual value.</param>
+    /// <param name="message">The message to include if the assertion fails.</param>
     public void AreEqual(object expected, object actual, string message)
     {
         Assert.AreEqual(expected, actual, message);
     }
 
+    /// <summary>
+    /// Asserts that two integers are equal.
+    /// </summary>
+    /// <param name="expected">The expected value.</param>
+    /// <param name="actual">The actual value.</param>
+    /// <param name="message">The message to include if the assertion fails.</param>
     public void AreEqual(int expected, int actual, string message)
     {
         Assert.AreEqual(expected, actual, message);
     }
 
+    /// <summary>
+    /// Asserts that two decimal values are equal.
+    /// </summary>
+    /// <param name="expected">The expected value.</param>
+    /// <param name="actual">The actual value.</param>
+    /// <param name="message">The message to include if the assertion fails.</param>
     public void AreEqual(decimal expected, decimal actual, string message)
     {
         Assert.AreEqual(expected, actual, message);
     }
 
+    /// <summary>
+    /// Asserts that two references point to the same object.
+    /// </summary>
+    /// <param name="expected">The expected reference.</param>
+    /// <param name="actual">The actual reference.</param>
     public void AreSame(object expected, object actual)
     {
         Assert.AreSame(expected, actual);
     }
 
+    /// <summary>
+    /// Asserts that two references point to the same object.
+    /// </summary>
+    /// <param name="expected">The expected reference.</param>
+    /// <param name="actual">The actual reference.</param>
+    /// <param name="message">The message to include if the assertion fails.</param>
     public void AreSame(object expected, object actual, string message)
     {
         Assert.AreSame(expected, actual, message);
     }
 
+    /// <summary>
+    /// Fails the current assertion.
+    /// </summary>
     public void Fail()
     {
         Assert.Fail();
     }
 
+    /// <summary>
+    /// Fails the current assertion with the specified message.
+    /// </summary>
+    /// <param name="message">The message to include with the failure.</param>
     public void Fail(string message)
     {
         Assert.Fail(message);
     }
 
+    /// <summary>
+    /// Asserts that a condition is true.
+    /// </summary>
+    /// <param name="condition">The condition to test.</param>
     public void IsTrue(bool condition)
     {
         Assert.IsTrue(condition);
     }
 
+    /// <summary>
+    /// Asserts that a condition is true.
+    /// </summary>
+    /// <param name="condition">The condition to test.</param>
+    /// <param name="message">The message to include if the assertion fails.</param>
     public void IsTrue(bool condition, string message)
     {
         Assert.IsTrue(condition, message);
     }
 
+    /// <summary>
+    /// Asserts that a condition is false.
+    /// </summary>
+    /// <param name="condition">The condition to test.</param>
     public void IsFalse(bool condition)
     {
         Assert.IsFalse(condition);
     }
 
+    /// <summary>
+    /// Asserts that a condition is false.
+    /// </summary>
+    /// <param name="condition">The condition to test.</param>
+    /// <param name="message">The message to include if the assertion fails.</param>
     public void IsFalse(bool condition, string message)
     {
         Assert.IsFalse(condition, message);
     }
 
+    /// <summary>
+    /// Asserts that the specified value is null.
+    /// </summary>
+    /// <param name="anObject">The value to test.</param>
     public void IsNull(object anObject)
     {
         Assert.IsNull(anObject);
     }
 
+    /// <summary>
+    /// Asserts that the specified value is null.
+    /// </summary>
+    /// <param name="anObject">The value to test.</param>
+    /// <param name="message">The message to include if the assertion fails.</param>
     public void IsNull(object anObject, string message)
     {
         Assert.IsNull(anObject, message);
     }
 
+    /// <summary>
+    /// Asserts that the specified value is not null.
+    /// </summary>
+    /// <param name="anObject">The value to test.</param>
     public void IsNotNull(object anObject)
     {
         Assert.IsNotNull(anObject);
     }
 
+    /// <summary>
+    /// Asserts that the specified value is not null.
+    /// </summary>
+    /// <param name="anObject">The value to test.</param>
+    /// <param name="message">The message to include if the assertion fails.</param>
     public void IsNotNull(object anObject, string message)
     {
         Assert.IsNotNull(anObject, message);
     }
 }
+
+#pragma warning restore CA1822

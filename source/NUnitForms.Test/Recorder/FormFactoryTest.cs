@@ -43,12 +43,15 @@ namespace NUnit.WinForms.Test.Recorder;
 public class FormFactoryTest
 {
     [Test]
-    public void NewPassesCreatedConstructorDependenciesToForm()
+    public void A010_NewPassesCreatedConstructorDependenciesToForm()
     {
         using Form form = new FormFactory().New(typeof(FormWithDependency));
 
-        Assert.That(form, Is.TypeOf<FormWithDependency>());
-        Assert.That(((FormWithDependency)form).Dependency, Is.Not.Null);
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(form, Is.TypeOf<FormWithDependency>());
+            Assert.That(((FormWithDependency)form).Dependency, Is.Not.Null);
+        }
     }
 
     private sealed class FormWithDependency : Form

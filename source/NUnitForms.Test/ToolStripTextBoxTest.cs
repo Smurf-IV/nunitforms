@@ -58,7 +58,7 @@ public class ToolStripTextBoxTest : NUnitFormTest
     /// Test is ok if the ToolStripTextBox text is clicked.
     /// </summary>
     [Test]
-    public void ToolStripTextBoxOnToolBar()
+    public void A010_ToolStripTextBoxOnToolBar()
     {
         var button_tester = new ToolStripButtonTester("toolStripButton1");
 

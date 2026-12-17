@@ -32,6 +32,7 @@
 #endregion
 
 using System.Windows.Forms;
+using NUnit.WinForms.Util;
 
 namespace NUnit.WinForms.Testers;
 
@@ -42,25 +43,40 @@ namespace NUnit.WinForms.Testers;
 /// There is a convenience method for selecting a node in the tree.</remarks>
 public partial class TreeViewTester : ControlTester<TreeView, TreeViewTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="TreeViewTester"/> class.
+    /// </summary>
     public TreeViewTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="TreeViewTester"/> class.
+    /// </summary>
     public TreeViewTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="TreeViewTester"/> class.
+    /// </summary>
     public TreeViewTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="TreeViewTester"/> class.
+    /// </summary>
     public TreeViewTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="TreeViewTester"/> class.
+    /// </summary>
     public TreeViewTester(TreeViewTester tester, int index)
         : base((ControlTester<TreeView, TreeViewTester>)tester, index)
     {
@@ -72,6 +88,7 @@ public partial class TreeViewTester : ControlTester<TreeView, TreeViewTester>
          /// <param name="indices">an array of the indexes of the node to select</param>
     public void SelectNode(params int[] indices)
     {
+        ThrowHelper.ThrowIfNull(indices);
         TreeNode? currentNode = null;
         foreach (int index in indices)
         {

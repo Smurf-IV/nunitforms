@@ -36,27 +36,45 @@ using System.Windows.Forms;
 #pragma warning disable IDE0130
 namespace NUnit.WinForms.Testers;
 
+/// <summary>
+/// Provides test operations for a Windows Forms tool strip button.
+/// </summary>
 public class ToolStripButtonTester : ToolStripItemTester<ToolStripButton, ToolStripButtonTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripButtonTester"/> class.
+    /// </summary>
     public ToolStripButtonTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripButtonTester"/> class.
+    /// </summary>
     public ToolStripButtonTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripButtonTester"/> class.
+    /// </summary>
     public ToolStripButtonTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripButtonTester"/> class.
+    /// </summary>
     public ToolStripButtonTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripButtonTester"/> class.
+    /// </summary>
     public ToolStripButtonTester(ToolStripButtonTester tester, int index)
         : base(tester, index)
     {

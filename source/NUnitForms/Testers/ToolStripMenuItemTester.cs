@@ -37,27 +37,45 @@ using System.Windows.Forms;
 namespace NUnit.WinForms.Testers;
 
 
+/// <summary>
+/// Provides test operations for a Windows Forms tool strip menu item.
+/// </summary>
 public class ToolStripMenuItemTester : ToolStripItemTester<ToolStripMenuItem, ToolStripMenuItemTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripMenuItemTester"/> class.
+    /// </summary>
     public ToolStripMenuItemTester()
     {
     }
 
-    public ToolStripMenuItemTester(string name, Form form)
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripMenuItemTester"/> class.
+    /// </summary>
+    public ToolStripMenuItemTester(string name, Form? form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripMenuItemTester"/> class.
+    /// </summary>
     public ToolStripMenuItemTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripMenuItemTester"/> class.
+    /// </summary>
     public ToolStripMenuItemTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripMenuItemTester"/> class.
+    /// </summary>
     public ToolStripMenuItemTester(ToolStripMenuItemTester tester, int index)
         : base(tester, index)
     {

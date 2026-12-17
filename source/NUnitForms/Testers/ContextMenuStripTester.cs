@@ -37,32 +37,53 @@ using System.Windows.Forms;
 namespace NUnit.WinForms.Testers;
 
 
+/// <summary>
+/// Provides test operations for a Windows Forms context menu strip.
+/// </summary>
 public class ContextMenuStripTester : ControlTester<ContextMenuStrip, ContextMenuStripTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ContextMenuStripTester"/> class.
+    /// </summary>
     public ContextMenuStripTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ContextMenuStripTester"/> class.
+    /// </summary>
     public ContextMenuStripTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ContextMenuStripTester"/> class.
+    /// </summary>
     public ContextMenuStripTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ContextMenuStripTester"/> class.
+    /// </summary>
     public ContextMenuStripTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ContextMenuStripTester"/> class.
+    /// </summary>
     public ContextMenuStripTester(ContextMenuStripTester tester, int index)
         : base((ControlTester<ContextMenuStrip, ContextMenuStripTester>)tester, index)
     {
     }
 
+    /// <summary>
+    /// Gets a tester for a menu item with the specified name.
+    /// </summary>
     public ToolStripMenuItemTester GetMenuItem(string itemName)
     {
         return new ToolStripMenuItemTester(itemName, Properties.FindForm());

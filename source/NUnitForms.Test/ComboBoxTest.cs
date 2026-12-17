@@ -50,35 +50,35 @@ public class ComboBoxTest : NUnitFormTest
     }
 
     [Test]
-    public void MethodInvokeOnControlTester()
+    public void A010_MethodInvokeOnControlTester()
     {
         object foundIndex = box.Invoke("FindStringExact", "three");
         Assert.AreEqual(2, foundIndex);
     }
 
     [Test]
-    public void Select()
+    public void A020_Select()
     {
         box.Select(2);
         Assert.AreEqual("three", box.Text);
     }
 
     [Test]
-    public void SelectByBadText()
+    public void A030_SelectByBadText()
     {
         var ex = Assert.Throws<FormsTestAssertionException>(() => box.Select("not-in-the-box"));
         Assert.That(ex.Message, Does.Contain("Could not find text 'not-in-the-box' in ComboBox 'myComboBox'"));
     }
 
     [Test]
-    public void SelectByText()
+    public void A040_SelectByText()
     {
         box.Select("three");
         Assert.AreEqual("three", box.Text);
     }
 
     [Test]
-    public void TextBox()
+    public void A050_TextBox()
     {
         Assert.AreEqual("None", box.Text);
         box.Enter("Text");

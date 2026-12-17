@@ -32,6 +32,7 @@
 #endregion
 
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Windows.Forms;
@@ -45,7 +46,7 @@ namespace NUnit.WinForms.Testers;
 /// Abstract base class for control and component testers that
 /// handles getting and setting properties and fields via reflection.
 ///</summary>
-public abstract class ReflectionTester
+public abstract class ReflectionTester // https://github.com/Smurf-IV/nunitforms/issues/17
 {
     private static readonly ConditionalWeakTable<Control, object> _readiedControls = new();
 
@@ -123,6 +124,7 @@ public abstract class ReflectionTester
     /// </summary>
     /// <param name="eventName">The name of the event to fire.</param>
     /// <param name="args">The optional arguments required to construct the EventArgs for the specified event.</param>
+    [SuppressMessage("Design", "CA1030:Use events where appropriate", Justification = "This tester simulates an event on the tested control by invoking its conventional On<Event> method; it does not replace an event notification API.")]
     public void FireEvent(string eventName, params object[] args)
     {
         EventHelper.RaiseEvent(TheObject, eventName, args);
@@ -133,6 +135,7 @@ public abstract class ReflectionTester
     /// </summary>
     /// <param name="eventName">The name of the event to fire.</param>
     /// <param name="arg">The EventArgs object to pass as a parameter on the event.</param>
+    [SuppressMessage("Design", "CA1030:Use events where appropriate", Justification = "This tester simulates an event on the tested control by invoking its conventional On<Event> method; it does not replace an event notification API.")]
     public void FireEvent(string eventName, EventArgs arg)
     {
         EventHelper.RaiseEvent(TheObject, eventName, arg);
@@ -142,6 +145,7 @@ public abstract class ReflectionTester
     /// Simulates firing of an event by the control being tested.
     /// </summary>
     /// <param name="eventName">The name of the event to fire.</param>
+    [SuppressMessage("Design", "CA1030:Use events where appropriate", Justification = "This tester simulates an event on the tested control by invoking its conventional On<Event> method; it does not replace an event notification API.")]
     public void FireEvent(string eventName)
     {
         EventHelper.RaiseEvent(TheObject, eventName);

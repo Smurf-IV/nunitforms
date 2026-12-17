@@ -43,54 +43,87 @@ namespace NUnit.WinForms.Testers;
 ///</summary>
 public class ToolStripItemTester : ToolStripItemTester<ToolStripItem, ToolStripItemTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripItemTester"/> class.
+    /// </summary>
     public ToolStripItemTester()
     {
     }
 
-    public ToolStripItemTester(string name, Form form)
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripItemTester"/> class.
+    /// </summary>
+    public ToolStripItemTester(string name, Form? form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripItemTester"/> class.
+    /// </summary>
     public ToolStripItemTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripItemTester"/> class.
+    /// </summary>
     public ToolStripItemTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripItemTester"/> class.
+    /// </summary>
     public ToolStripItemTester(ToolStripItemTester tester, int index)
         : base(tester, index)
     {
     }
 }
 
+/// <summary>
+/// Provides common test operations for strongly typed Windows Forms tool strip items.
+/// </summary>
 public class ToolStripItemTester<T, TThis> : Tester<T, TThis>
     where T : ToolStripItem
     where TThis : Tester<T, TThis>, new()
 {
+    /// <summary>
+    /// Initializes an empty tool strip item tester.
+    /// </summary>
     public ToolStripItemTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a tester for a named tool strip item on a form identified by name.
+    /// </summary>
     public ToolStripItemTester(string name, string formName)
         : base(name, formName)
     {
     }
 
-    public ToolStripItemTester(string name, Form form)
+    /// <summary>
+    /// Initializes a tester for a named tool strip item on a specific form.
+    /// </summary>
+    public ToolStripItemTester(string name, Form? form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a tester for a named tool strip item on the current form.
+    /// </summary>
     public ToolStripItemTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a tester for an item at the specified index in another tester's collection.
+    /// </summary>
     public ToolStripItemTester(ToolStripItemTester<T, TThis> tester, int index)
         : base(tester, index)
     {

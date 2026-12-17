@@ -47,26 +47,26 @@ namespace NUnit.WinForms.Test.Recorder;
 public class TextBoxRecorderTest : NUnitFormTest
 {
     [Test]
-    public void ProgrammaticallyChangeTextIsNotRecorded()
+    public void A010_ProgrammaticallyChangeTextIsNotRecorded()
     {
         Form form = new TextBoxTestForm();
         form.Show();
         var writer = new TestWriter(form);
-        Assert.AreEqual("", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
 
         var textBox = new TextBoxTester("myTextBox", form);
         textBox.Properties.Text = "abc";
 
-        Assert.AreEqual(@"", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
     }
 
     [Test]
-    public void ProgrammaticallyChangeTextIsNotRecordedTwoBoxes()
+    public void A020_ProgrammaticallyChangeTextIsNotRecordedTwoBoxes()
     {
         Form form = new TextBoxTestForm();
         form.Show();
         var writer = new TestWriter(form);
-        Assert.AreEqual("", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
 
         var anotherBox = new TextBoxTester("anotherTextBox", form);
         anotherBox.FireEvent("Enter");
@@ -76,19 +76,19 @@ public class TextBoxRecorderTest : NUnitFormTest
 
         anotherBox.FireEvent("Leave");
 
-        Assert.AreEqual(@"", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
     }
 
     ///<summary>
     /// Tests text entry events.
     ///</summary>
     [Test]
-    public void TextBoxEnter()
+    public void A030_TextBoxEnter()
     {
         Form form = new TextBoxTestForm();
         form.Show();
         var writer = new TestWriter(form);
-        Assert.AreEqual("", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
 
         var textBox = new TextBoxTester("myTextBox", form);
         //doing 2 of these tests the collapsing processor.
@@ -112,12 +112,12 @@ public void Test()
     /// Tests multiline text entry events.
     ///</summary>
     [Test]
-    public void TextBoxEnterMultiline()
+    public void A040_TextBoxEnterMultiline()
     {
         Form form = new TextBoxTestForm();
         form.Show();
         var writer = new TestWriter(form);
-        Assert.AreEqual("", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
 
         var textBox = new TextBoxTester("myTextBox", form);
         textBox.Properties.Multiline = true;

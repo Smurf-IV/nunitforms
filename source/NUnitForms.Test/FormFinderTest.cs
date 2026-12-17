@@ -50,7 +50,7 @@ public class FormFinderTest : NUnitFormTest
         finder = new FormFinder();
     }
 
-    private Form ShowNewForm(string name)
+    private static Form ShowNewForm(string name)
     {
         var form = new Form();
         form.Name = name;
@@ -59,7 +59,7 @@ public class FormFinderTest : NUnitFormTest
     }
 
     [Test]
-    public void FindAll()
+    public void A010_FindAll()
     {
         Form one = ShowNewForm("form");
         Form two = ShowNewForm("form2");
@@ -72,14 +72,14 @@ public class FormFinderTest : NUnitFormTest
     }
 
     [Test]
-    public void FinderWithBadObjectHasNoName()
+    public void A020_FinderWithBadObjectHasNoName()
     {
         var ex = Assert.Throws<KeyNotFoundException>(() => { new Finder<Control>().Name("a"); });
         Assert.That(ex.Message, Does.Contain("Object name not defined"));
     }
 
     [Test]
-    public void FindOneForm()
+    public void A030_FindOneForm()
     {
         Form form = ShowNewForm("form");
         Form found = finder.Find("form");
@@ -87,7 +87,7 @@ public class FormFinderTest : NUnitFormTest
     }
 
     [Test]
-    public void FindOneFormOutOfTwo()
+    public void A040_FindOneFormOutOfTwo()
     {
         Form one = ShowNewForm("form");
         Form two = ShowNewForm("form2");
@@ -100,14 +100,14 @@ public class FormFinderTest : NUnitFormTest
     }
 
     [Test]
-    public void FindOneFormWhenThereAreNone()
+    public void A050_FindOneFormWhenThereAreNone()
     {
         var ex = Assert.Throws<NoSuchControlException>(() => finder.Find("form"));
         Assert.That(ex.Message, Does.Contain("Could not find form with name 'form'"));
     }
 
     [Test]
-    public void FindOneFormWhenThereAreTwo()
+    public void A060_FindOneFormWhenThereAreTwo()
     {
         ShowNewForm("form");
         ShowNewForm("form");
@@ -116,7 +116,7 @@ public class FormFinderTest : NUnitFormTest
     }
 
     [Test]
-    public void FindTwoFormsWhenThereAreTwo()
+    public void A070_FindTwoFormsWhenThereAreTwo()
     {
         Form one = ShowNewForm("form");
         Form two = ShowNewForm("form");

@@ -49,7 +49,7 @@ internal class KeyboardControl
     {
         var c = tester.TheObject as Control;
         FormsAssert.IsTrue(c != null, "Keyboard control requires tester of Control");
-        c.FindForm().Activate();
+        c!.FindForm()!.Activate();
         c.Focus();
     }
 }

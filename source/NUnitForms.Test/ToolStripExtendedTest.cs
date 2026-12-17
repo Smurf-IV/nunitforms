@@ -74,7 +74,7 @@ public class ToolStripExtendedTest : NUnitFormTest
     }
 
     [Test]
-    public void ToolStripAndItemsTest()
+    public void A010_ToolStripAndItemsTest()
     {
         Assert.AreEqual("ToolLabel", toolLabel.Text);
         Assert.AreEqual(30, toolProgress.Properties.Value);
@@ -84,7 +84,7 @@ public class ToolStripExtendedTest : NUnitFormTest
     }
 
     [Test]
-    public void MenuStripAndSubItemClick()
+    public void A020_MenuStripAndSubItemClick()
     {
         Assert.AreEqual("Initial", outputLabel.Text);
         ToolStripMenuItemTester fileItem = menuStrip.GetMenuItem("myFileMenu");
@@ -96,7 +96,7 @@ public class ToolStripExtendedTest : NUnitFormTest
     }
 
     [Test]
-    public void ContextMenuAndStatusStripItem()
+    public void A030_ContextMenuAndStatusStripItem()
     {
         Assert.AreEqual("Initial", outputLabel.Text);
         ToolStripMenuItemTester contextItem = contextMenu.GetMenuItem("myContextItem");
@@ -108,7 +108,7 @@ public class ToolStripExtendedTest : NUnitFormTest
     }
 
     [Test]
-    public void ToolStripContainerPanels()
+    public void A040_ToolStripContainerPanels()
     {
         Assert.IsNotNull(container.Properties.TopToolStripPanel);
         Assert.IsNotNull(container.Properties.BottomToolStripPanel);

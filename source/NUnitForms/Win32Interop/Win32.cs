@@ -36,6 +36,9 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Windows.Forms;
 
+using NUnit.WinForms.Win32Interop;
+// ReSharper disable InconsistentNaming
+
 namespace NUnit.WinForms.Util;
 
 internal
@@ -57,6 +60,7 @@ internal
     internal const int MOUSEEVENTF_MIDDLEUP = 0x0040;
     internal const int MOUSEEVENTF_XDOWN = 0x0080;
     internal const int MOUSEEVENTF_XUP = 0x0100;
+    internal const int GWL_STYLE = -16;
     internal const byte VK_SHIFT = 0x10;
     internal const byte VK_CONTROL = 0x11;
     internal const byte VK_MENU = 0x12;
@@ -84,7 +88,18 @@ internal
     // The signature required for Windows message callbacks
     internal delegate IntPtr CBTCallback(int nCode, IntPtr wParam, IntPtr lParam);
 
-    // Native Windows message memory layout 
+    // Native Windows data layouts.
+    [StructLayout(LayoutKind.Sequential)]
+    internal struct RECT
+    {
+        public int bottom;
+        public int left;
+        public int right;
+        public int top;
+
+        public System.Drawing.Rectangle Rect => new(left, top, right - left, bottom - top);
+    }
+
     [StructLayout(LayoutKind.Sequential)]
     public struct MSG
     {
@@ -97,6 +112,17 @@ internal
         public int ptY;
         public uint lPrivate;
     }
+
+    [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+#if NET7_0_OR_GREATER
+    [LibraryImport(User32, EntryPoint = "GetWindowRect")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static partial bool GetWindowRect(IntPtr hwnd, out RECT rect);
+#else
+    [DllImport(User32, ExactSpelling = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static extern bool GetWindowRect(IntPtr hwnd, out RECT rect);
+#endif
 
     [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
 #if NET7_0_OR_GREATER
@@ -153,6 +179,24 @@ internal
 #else
     [DllImport(User32)]
     internal static extern IntPtr GetDlgItem(IntPtr handleToWindow, int controlId);
+#endif
+
+    [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+#if NET7_0_OR_GREATER
+    [LibraryImport(User32, EntryPoint = "GetWindowLongW")]
+    internal static partial int GetWindowLong(IntPtr handleToWindow, int index);
+#else
+    [DllImport(User32, EntryPoint = "GetWindowLongW")]
+    internal static extern int GetWindowLong(IntPtr handleToWindow, int index);
+#endif
+
+    [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+#if NET7_0_OR_GREATER
+    [LibraryImport(User32, EntryPoint = "LoadIconW")]
+    internal static partial IntPtr LoadIcon(IntPtr instance, IntPtr iconName);
+#else
+    [DllImport(User32, EntryPoint = "LoadIconW")]
+    internal static extern IntPtr LoadIcon(IntPtr instance, IntPtr iconName);
 #endif
 
     [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
@@ -637,6 +681,30 @@ internal
     [DllImport(User32)]
     [return: MarshalAs(UnmanagedType.Bool)]
     internal static extern bool BringWindowToTop(IntPtr hWnd);
+#endif
+
+    [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+#if NET7_0_OR_GREATER
+    [LibraryImport(User32, SetLastError = true, EntryPoint = "InitializeTouchInjection")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static partial bool InitializeTouchInjection(uint maxCount, uint feedbackMode);
+#else
+    [DllImport(User32, SetLastError = true, ExactSpelling = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static extern bool InitializeTouchInjection(uint maxCount, uint feedbackMode);
+#endif
+
+    [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+#if NET7_0_OR_GREATER
+    [LibraryImport(User32, SetLastError = true, EntryPoint = "InjectTouchInput")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static partial bool InjectTouchInput(
+        uint count,
+        [In, MarshalAs(UnmanagedType.LPArray, SizeParamIndex = 0)] PointerTouchInfo[] contacts);
+#else
+    [DllImport(User32, SetLastError = true, ExactSpelling = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static extern bool InjectTouchInput(uint count, [In] PointerTouchInfo[] contacts);
 #endif
 
     // Release any current mouse capture so subsequent clicks go to the intended control

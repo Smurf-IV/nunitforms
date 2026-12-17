@@ -40,6 +40,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Windows.Forms;
+using NUnit.WinForms.Util;
 
 namespace NUnitForms.Recorder;
 
@@ -64,9 +65,10 @@ public class FormFactory
     /// <returns>An instance of the form</returns>
     public Form New(Type type)
     {
+        ThrowHelper.ThrowIfNull(type);
         if (!typeof(Form).IsAssignableFrom(type))
         {
-            throw new Exception($"Your type is not a form!  -->{type}");
+            ThrowHelper.ThrowArgumentException($"Your type is not a form!  -->{type}", nameof(type));
         }
 
         return (Form)NewType(type);
@@ -113,7 +115,7 @@ public class FormFactory
         }
         if (candidates.Count != 1)
         {
-            throw new Exception("Implementing type not found or ambiguous");
+            ThrowHelper.ThrowInvalidOperationException("Implementing type not found or ambiguous");
         }
         return NewType(candidates[0]);
     }

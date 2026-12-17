@@ -1,8 +1,8 @@
 /*----------------------------------------------------------------------------------------
 
-    A-Soft Ingenieurbüro
+    A-Soft Ingenieurbï¿½ro
 
-    Copyright © 1994 - 2007. All Rights reserved.
+    Copyright ï¿½ 1994 - 2007. All Rights reserved.
     Modernisation 2026-2026 Smurf.IV
 
     Related Copyrights :
@@ -56,7 +56,7 @@ public partial class MainForm : Form
     public MainForm()
     {
         InitializeComponent();
-        _pathName = Path.Combine(Path.GetDirectoryName(Application.ExecutablePath), "Data");
+        _pathName = Path.Combine(Path.GetDirectoryName(Application.ExecutablePath) ?? Application.StartupPath, "Data");
         if (!Directory.Exists(_pathName))
         {
             Directory.CreateDirectory(_pathName);
@@ -130,10 +130,19 @@ public partial class MainForm : Form
     {
         try
         {
-            Process[] processes = Process.GetProcessesByName(listBoxProcesses.SelectedItem.ToString());
+            if (listBoxProcesses.SelectedItem is not string selectedProcess)
+            {
+                throw new InvalidOperationException("Select a process to capture.");
+            }
+
+            Process[] processes = Process.GetProcessesByName(selectedProcess);
+            if (processes.Length == 0)
+            {
+                throw new InvalidOperationException($"The process '{selectedProcess}' is no longer running.");
+            }
 
             var filename = Path.Combine(_pathName, "Captured Other Process.png");
-            Bitmap bitmap =
+            Bitmap? bitmap =
                 _capture.Capture(processes[0].MainWindowHandle, filename, ImageFormatHandler.ImageFormatTypes.imgPNG);
             pictureBox1.SizeMode = PictureBoxSizeMode.AutoSize;
             pictureBox1.Image = bitmap;

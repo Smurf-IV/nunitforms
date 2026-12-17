@@ -44,6 +44,7 @@ using System.Windows.Forms;
 using NUnit.Framework;
 using NUnit.WinForms.Exceptions;
 using NUnit.WinForms.Testers;
+using NUnit.WinForms.Util;
 
 
 namespace NUnit.WinForms.Test;
@@ -63,8 +64,9 @@ public class TesterContractTest : NUnitFormTest
     [Test]
     [TestCaseSource(nameof(ConcreteTesterTypes))]
     [Apartment(ApartmentState.STA)]
-    public void CommonTesterContract(Type testerType)
+    public void A010_CommonTesterContract(Type testerType)
     {
+        ThrowHelper.ThrowIfNull(testerType);
         Type targetType = GetTesterBase(testerType)!.GetGenericArguments()[0];
         var formName = $"TesterContractForm_{Guid.NewGuid():N}";
         var targetName = $"TesterContractTarget_{Guid.NewGuid():N}";
@@ -279,7 +281,10 @@ public class TesterContractTest : NUnitFormTest
 
     private static void AssertTesterFinds(object tester, object expected, Type testerType)
     {
-        Assert.That(((ReflectionTester)tester).TheObject, Is.SameAs(expected), testerType.Name);
-        Assert.That(GetPropertyValue(tester, "Properties"), Is.SameAs(expected), testerType.Name);
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(((ReflectionTester)tester).TheObject, Is.SameAs(expected), testerType.Name);
+            Assert.That(GetPropertyValue(tester, "Properties"), Is.SameAs(expected), testerType.Name);
+        }
     }
 }

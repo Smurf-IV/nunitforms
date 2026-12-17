@@ -49,13 +49,13 @@ namespace NUnit.WinForms.Test.Recorder;
 public class MenuItemRecorderTest : NUnitFormTest
 {
     [Test]
-    public void MenuItemClick()
+    public void A010_MenuItemClick()
     {
         var form = new ContextMenuTestForm();
         form.Show();
 
         var writer = new TestWriter(form);
-        Assert.AreEqual("", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
 
         var menuItem = new MenuItemTester("Click To Count");
         menuItem.Click();

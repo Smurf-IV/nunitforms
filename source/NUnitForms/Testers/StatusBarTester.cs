@@ -39,27 +39,45 @@ using NUnit.WinForms.Testers;
 
 namespace NUnit.WinForms.Testers;
 
+/// <summary>
+/// Provides test operations for a legacy Windows Forms status bar.
+/// </summary>
 public class StatusBarTester : ControlTester<StatusBar, StatusBarTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="StatusBarTester"/> class.
+    /// </summary>
     public StatusBarTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="StatusBarTester"/> class.
+    /// </summary>
     public StatusBarTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="StatusBarTester"/> class.
+    /// </summary>
     public StatusBarTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="StatusBarTester"/> class.
+    /// </summary>
     public StatusBarTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="StatusBarTester"/> class.
+    /// </summary>
     public StatusBarTester(StatusBarTester tester, int index)
         : base(tester, index)
     {

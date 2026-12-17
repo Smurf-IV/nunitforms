@@ -55,7 +55,7 @@ public class SupportsAssertExtensionTest : NUnitFormsAssertTest
     }
 
     [Test]
-    public void BaseClassAreEqual()
+    public void A010_BaseClassAreEqual()
     {
         AreEqual(1.0d, 1.0d, 0.0d);
         AreEqual(1.0f, 1.0f, 0.0f);
@@ -70,33 +70,33 @@ public class SupportsAssertExtensionTest : NUnitFormsAssertTest
     }
 
     [Test]
-    public void BaseClassAreSame()
+    public void A020_BaseClassAreSame()
     {
         AreSame("test", "test");
         AreSame("test", "test", "message");
     }
 
     [Test]
-    public void BaseClassAssertFail()
+    public void A030_BaseClassAssertFail()
     {
         Assert.Throws<AssertionException>(Fail);
     }
 
     [Test]
-    public void BaseClassAssertFailMessage()
+    public void A040_BaseClassAssertFailMessage()
     {
         Assert.Throws<AssertionException>(() => Fail("message"));
     }
 
     [Test]
-    public void BaseClassIsFalse()
+    public void A050_BaseClassIsFalse()
     {
         IsFalse(false);
         IsFalse(false, "message");
     }
 
     [Test]
-    public void BaseClassIsTrue()
+    public void A060_BaseClassIsTrue()
     {
         IsTrue(true);
         IsTrue(true, "message");

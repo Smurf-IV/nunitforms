@@ -36,6 +36,7 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
 
+
 namespace NUnit.WinForms.Test.TestForms;
 
 /// <summary>
@@ -71,15 +72,12 @@ public class ButtonTestForm : Form
     {
         if (disposing)
         {
-            if (components != null)
-            {
-                components.Dispose();
-            }
+            components?.Dispose();
         }
         base.Dispose(disposing);
     }
 
-    private void myButton_Click(object sender, EventArgs e)
+    private void myButton_Click(object? sender, EventArgs e)
     {
         int i = int.Parse(myLabel.Text) + 1;
         myLabel.Text = i.ToString();

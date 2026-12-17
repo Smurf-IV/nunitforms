@@ -33,7 +33,15 @@
 
 namespace NUnit.WinForms.SendKey;
 
+/// <summary>
+/// Creates parsers for SendKeys-formatted sequences.
+/// </summary>
 public interface ISendKeysParserFactory
 {
+    /// <summary>
+    /// Parses the specified SendKeys-formatted sequence.
+    /// </summary>
+    /// <param name="text">The sequence to parse.</param>
+    /// <returns>A parser containing the sequence's groups.</returns>
     ISendKeysParser Create(string text);
 }

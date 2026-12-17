@@ -36,6 +36,7 @@ using System.IO;
 using System.Text;
 using System.Threading;
 using System.Windows.Forms;
+
 using NUnit.Framework;
 using NUnit.WinForms.Testers;
 
@@ -47,7 +48,7 @@ namespace NUnit.WinForms.Test;
 public class SaveFileDialogTest : NUnitFormTest
 {
     private readonly LabelTester label1 = new("lblFileName");
-    private string _fileName = "";
+    private string _fileName = string.Empty;
     private string? _dialogFileName;
     private TestForms.SaveFileDialogTestForm form;
 
@@ -80,7 +81,7 @@ public class SaveFileDialogTest : NUnitFormTest
         dlg_tester.SaveFile(_fileName);
     }
 
-    public void CancelFileHandler(string name, IntPtr hWnd, Form form)
+    public static void CancelFileHandler(string name, IntPtr hWnd, Form form)
     {
         var dlg_tester = new SaveFileDialogTester(hWnd);
 
@@ -91,7 +92,7 @@ public class SaveFileDialogTest : NUnitFormTest
     public void SaveDefaultFileHandler(string name, IntPtr hWnd, Form form)
     {
         var dlg_tester = new SaveFileDialogTester(hWnd);
-        int attempts = 0;
+        var attempts = 0;
         var timer = new System.Windows.Forms.Timer { Interval = 50 };
         timer.Tick += (_, _) =>
         {
@@ -129,7 +130,7 @@ public class SaveFileDialogTest : NUnitFormTest
     }
 
     [Test]
-    public void CancelTest()
+    public void A010_CancelTest()
     {
         ModalFormHandler = CancelFileHandler;
         ClickSaveButton();
@@ -137,7 +138,7 @@ public class SaveFileDialogTest : NUnitFormTest
     }
 
     [Test]
-    public void SaveTest()
+    public void A020_SaveTest()
     {
         ModalFormHandler = SaveFileHandler;
 
@@ -150,7 +151,7 @@ public class SaveFileDialogTest : NUnitFormTest
 
 
     [Test]
-    public void SaveWithDefaultFile()
+    public void A030_SaveWithDefaultFile()
     {
         ModalFormHandler = SaveDefaultFileHandler;
 

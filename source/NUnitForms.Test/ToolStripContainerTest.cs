@@ -57,15 +57,15 @@ public class ToolStripContainerTest : NUnitFormTest
     }
 
     [Test]
-    public void ButtonClick()
+    public void A010_ButtonClick()
     {
-        Assert.AreEqual("", box.Text);
+        Assert.AreEqual(string.Empty, box.Text);
         button.Click();
         Assert.AreEqual("Clicked", box.Text);
     }
 
     [Test]
-    public void ToolStripButtonClick()
+    public void A020_ToolStripButtonClick()
     {
         Assert.AreEqual("toolStripLabel1", tsl.Text);
         tsb.Click();

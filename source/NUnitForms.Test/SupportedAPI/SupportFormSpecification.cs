@@ -42,7 +42,7 @@ namespace NUnit.WinForms.Test.SupportedAPI;
 public class SupportFormSpecificationTest : NUnitFormTest
 {
     [Test]
-    public void ButtonClick()
+    public void A010_ButtonClick()
     {
         using var form = new ButtonTestForm();
         form.Show();

@@ -37,27 +37,45 @@ using System.Windows.Forms;
 
 namespace NUnit.WinForms.Testers;
 
+/// <summary>
+/// Provides test operations for a Windows Forms component.
+/// </summary>
 public class ComponentTester : Tester<Component, ComponentTester>
 {
+    /// <summary>
+    /// Initializes an empty component tester.
+    /// </summary>
     public ComponentTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a tester for a named component on a form identified by name.
+    /// </summary>
     public ComponentTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a tester for a named component on a specific form.
+    /// </summary>
     public ComponentTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a tester for a named component on the current form.
+    /// </summary>
     public ComponentTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a tester for a component at the specified index in another tester's collection.
+    /// </summary>
     public ComponentTester(ComponentTester tester, int index)
         : base(tester, index)
     {

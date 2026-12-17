@@ -40,7 +40,7 @@ namespace NUnit.WinForms.Test;
 public class GetMessageHookTest
 {
     [Test]
-    public void Test000()
+    public void A010_Test000()
     {
         var i = 0;
         try

@@ -43,7 +43,7 @@ namespace NUnit.WinForms.Test;
 public class LinkLabelTest : NUnitFormTest
 {
     [Test]
-    public void LinkLabelClick()
+    public void A010_LinkLabelClick()
     {
         new LinkLabelTestForm().Show();
 

@@ -60,7 +60,7 @@ public class OpenFileDialogTest : NUnitFormTest
     ///<summary>
     /// Modal handler to click the open button.
     ///</summary>
-    public void OpenFileHandler(string name, IntPtr hWnd, Form form)
+    public static void OpenFileHandler(string name, IntPtr hWnd, Form form)
     {
         var dlg_tester = new OpenFileDialogTester(hWnd);
         string fileName = typeof(OpenFileDialogTester).Assembly.Location;
@@ -70,7 +70,7 @@ public class OpenFileDialogTest : NUnitFormTest
     ///<summary>
     /// Modal handler to click the cancel button.
     ///</summary>
-    public void CancelFileHandler(string name, IntPtr hWnd, Form form)
+    public static void CancelFileHandler(string name, IntPtr hWnd, Form form)
     {
         var dlg_tester = new OpenFileDialogTester(hWnd);
         dlg_tester.ClickCancel();
@@ -80,7 +80,7 @@ public class OpenFileDialogTest : NUnitFormTest
     /// Tests cancelling.
     ///</summary>
     [Test]
-    public void CancelTest()
+    public void A010_CancelTest()
     {
         var f = new TestForms.OpenFileDialogTestForm();
         f.Show();
@@ -104,7 +104,7 @@ public class OpenFileDialogTest : NUnitFormTest
     /// Tests opening a file.
     ///</summary>
     [Test]
-    public void OpenTest()
+    public void A020_OpenTest()
     {
         var f = new TestForms.OpenFileDialogTestForm();
         f.Show();
@@ -121,7 +121,7 @@ public class OpenFileDialogTest : NUnitFormTest
 
     [Test,
      Ignore("This test is used for debug confidence, not to prove the functionality of the OpenFileDialogTester.")]
-    public void OpenTest_ConfidenceOnManyOpens()
+    public void A030_OpenTest_ConfidenceOnManyOpens()
     {
         var f = new TestForms.OpenFileDialogTestForm();
         f.Show();

@@ -41,28 +41,28 @@ namespace NUnit.WinForms.Test;
 public class ExceptionsTest
 {
     [Test]
-    public void AmbiguousNameExceptionTest()
+    public void A010_AmbiguousNameExceptionTest()
     {
         var ex = new AmbiguousNameException("Multiple controls found");
         Assert.AreEqual("Multiple controls found", ex.Message);
     }
 
     [Test]
-    public void ControlNotEnabledExceptionTest()
+    public void A020_ControlNotEnabledExceptionTest()
     {
         var ex = new ControlNotEnabledException("Control disabled");
         Assert.AreEqual("Control disabled", ex.Message);
     }
 
     [Test]
-    public void ControlNotVisibleExceptionTest()
+    public void A030_ControlNotVisibleExceptionTest()
     {
         var ex = new ControlNotVisibleException("Control invisible");
         Assert.AreEqual("Control invisible", ex.Message);
     }
 
     [Test]
-    public void FormsTestAssertionExceptionTest()
+    public void A040_FormsTestAssertionExceptionTest()
     {
         var inner = new InvalidOperationException("Inner error");
         var ex = new FormsTestAssertionException("Assertion failed", inner);
@@ -71,16 +71,63 @@ public class ExceptionsTest
     }
 
     [Test]
-    public void KeyboardSequenceExceptionTest()
+    public void A050_KeyboardSequenceExceptionTest()
     {
         var ex = new KeyboardSequenceException();
         Assert.IsNotNull(ex);
     }
 
     [Test]
-    public void NoSuchControlExceptionTest()
+    public void A060_NoSuchControlExceptionTest()
     {
         var ex = new NoSuchControlException("Control not found");
         Assert.AreEqual("Control not found", ex.Message);
+    }
+
+    [Test]
+    public void A070_StandardExceptionConstructorsAreAvailableAndPreserveInnerException()
+    {
+        AssertStandardConstructors(
+            new AmbiguousNameException(),
+            message => new AmbiguousNameException(message),
+            (message, innerException) => new AmbiguousNameException(message, innerException));
+        AssertStandardConstructors(
+            new ControlNotEnabledException(),
+            message => new ControlNotEnabledException(message),
+            (message, innerException) => new ControlNotEnabledException(message, innerException));
+        AssertStandardConstructors(
+            new ControlNotVisibleException(),
+            message => new ControlNotVisibleException(message),
+            (message, innerException) => new ControlNotVisibleException(message, innerException));
+        AssertStandardConstructors(
+            new FormsTestAssertionException(),
+            message => new FormsTestAssertionException(message),
+            (message, innerException) => new FormsTestAssertionException(message, innerException));
+        AssertStandardConstructors(
+            new KeyboardSequenceException(),
+            message => new KeyboardSequenceException(message),
+            (message, innerException) => new KeyboardSequenceException(message, innerException));
+        AssertStandardConstructors(
+            new NoSuchControlException(),
+            message => new NoSuchControlException(message),
+            (message, innerException) => new NoSuchControlException(message, innerException));
+    }
+
+    private static void AssertStandardConstructors<TException>(
+        TException defaultException,
+        Func<string, TException> messageConstructor,
+        Func<string, Exception, TException> messageAndInnerExceptionConstructor)
+        where TException : Exception
+    {
+        Assert.IsNotNull(defaultException);
+
+        const string message = "Outer error";
+        var exceptionWithMessage = messageConstructor(message);
+        Assert.AreEqual(message, exceptionWithMessage.Message);
+
+        var innerException = new InvalidOperationException("Inner error");
+        var exceptionWithInnerException = messageAndInnerExceptionConstructor(message, innerException);
+        Assert.AreEqual(message, exceptionWithInnerException.Message);
+        Assert.AreSame(innerException, exceptionWithInnerException.InnerException);
     }
 }

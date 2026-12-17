@@ -1,3 +1,35 @@
+#region Copyright (c) 2026-2026 Smurf.IV
+
+/********************************************************************************************************************
+'
+' Copyright (c) 2026-2026 Smurf.IV
+' All rights reserved.
+'
+' Redistribution and use in source and binary forms, with or without modification, are permitted provided
+' that the following conditions are met:
+'
+' * Redistributions of source code must retain the above copyright notice, this list of conditions and the
+' 	following disclaimer.
+'
+' * Redistributions in binary form must reproduce the above copyright notice, this list of conditions and
+' 	the following disclaimer in the documentation and/or other materials provided with the distribution.
+'
+' * Neither the name of the author nor the names of its contributors may be used to endorse or
+' 	promote products derived from this software without specific prior written permission.
+'
+' THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED
+' WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+' PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR
+' ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+' LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+' INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+' OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN
+' IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+'
+' ******************************************************************************************************************/
+
+#endregion
+
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -7,6 +39,7 @@ using System.Windows.Forms;
 
 using NUnit.WinForms.Testers;
 using NUnit.WinForms.Util;
+using NUnit.WinForms.Win32Interop;
 
 
 namespace NUnit.WinForms;
@@ -50,7 +83,9 @@ public sealed class TouchController : IDisposable
     private static int s_nextPointerId;
     private bool _ownsDesktopContactMutex;
     private int _contactOwnershipThreadId;
+#pragma warning disable CA2213 // The form is borrowed; this controller only removes its event handlers.
     private Form? _diagnosticForm;
+#pragma warning restore CA2213
     private bool _disposed;
 
     /// <summary>Creates a controller for a control obtained through a tester.</summary>
@@ -95,7 +130,7 @@ public sealed class TouchController : IDisposable
                 }
                 try
                 {
-                    s_initialized = TouchInterop.InitializeTouchInjection(TouchInterop.MaximumTouchCount, TouchInterop.TouchFeedbackNone);
+                    s_initialized = Win32.InitializeTouchInjection(TouchInterop.MaximumTouchCount, TouchInterop.TouchFeedbackNone);
                 }
                 catch (EntryPointNotFoundException)
                 {
@@ -398,7 +433,7 @@ public sealed class TouchController : IDisposable
 
     private static string CreateDiagnosticsContext()
     {
-        using System.Diagnostics.Process process = System.Diagnostics.Process.GetCurrentProcess();
+        using var process = System.Diagnostics.Process.GetCurrentProcess();
         object[] attributes = typeof(TouchController).Assembly.GetCustomAttributes(typeof(System.Runtime.Versioning.TargetFrameworkAttribute), false);
         string targetFramework = attributes.Length == 0
             ? "unknown"
@@ -426,7 +461,7 @@ public sealed class TouchController : IDisposable
         int titleLength = Win32.GetWindowText(handle, title, title.Capacity);
         int classLength = Win32.GetClassName(handle, className, className.Capacity);
         uint threadId = Win32.GetWindowThreadProcessId(handle, out uint processId);
-        return $"hwnd=0x{handle.ToInt64():X} pid={processId} tid={threadId} class='{(classLength > 0 ? className.ToString() : "")}' title='{(titleLength > 0 ? title.ToString() : "")}'";
+        return $"hwnd=0x{handle.ToInt64():X} pid={processId} tid={threadId} class='{(classLength > 0 ? className.ToString() : string.Empty)}' title='{(titleLength > 0 ? title.ToString() : string.Empty)}'";
     }
 
     private void TargetFormActivated(object? sender, EventArgs e)
@@ -558,8 +593,8 @@ public sealed class TouchController : IDisposable
             : Win32.GetWindowThreadProcessId(foreground, out _);
         uint formThread = Win32.GetWindowThreadProcessId(formHandle, out _);
         var attached = false;
-        bool foregroundRequestAccepted = false;
-        bool bringToTopAccepted = false;
+        var foregroundRequestAccepted = false;
+        var bringToTopAccepted = false;
         try
         {
             if (foregroundThread != 0 && foregroundThread != formThread)
@@ -663,7 +698,7 @@ public sealed class TouchController : IDisposable
         }
 
         PointerTouchInfo[] contacts = frame.ToArray();
-        bool beginsContact = false;
+        var beginsContact = false;
         foreach (PointerTouchInfo contact in contacts)
         {
             var screenPoint = new Point(contact.PointerInfo.PixelLocation.X, contact.PointerInfo.PixelLocation.Y);
@@ -679,7 +714,7 @@ public sealed class TouchController : IDisposable
         {
             LogDiagnostic($"Inject begin count={contacts.Length} pointerSize={IntPtr.Size} pointerInfoSize={Marshal.SizeOf<PointerInfo>()} touchInfoSize={Marshal.SizeOf<PointerTouchInfo>()} contacts=[{string.Join("; ", Array.ConvertAll(contacts, DescribeContact))}]; {DescribeTargetState()}");
         }
-        if (!TouchInterop.InjectTouchInput((uint)contacts.Length, contacts))
+        if (!Win32.InjectTouchInput((uint)contacts.Length, contacts))
         {
             int errorCode = Marshal.GetLastWin32Error();
             if (s_diagnosticsEnabled)

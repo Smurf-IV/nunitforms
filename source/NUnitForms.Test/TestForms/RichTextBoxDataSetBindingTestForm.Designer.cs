@@ -4,6 +4,7 @@ using System.Windows.Forms;
 
 
 namespace NUnit.WinForms.Test.TestForms;
+#nullable enable annotations
 
 partial class RichTextBoxDataSetBindingTestForm
 {
@@ -45,7 +46,7 @@ partial class RichTextBoxDataSetBindingTestForm
         this.myRichTextBox.Name = "myRichTextBox";
         this.myRichTextBox.Size = new System.Drawing.Size(135, 33);
         this.myRichTextBox.TabIndex = 0;
-        this.myRichTextBox.Text = "";
+        this.myRichTextBox.Text = string.Empty;
         // 
         // btnView
         // 

@@ -35,6 +35,7 @@ using System;
 using System.Reflection;
 using System.Windows.Forms;
 using NUnit.WinForms.Testers;
+using NUnit.WinForms.Util;
 
 
 namespace NUnitForms.Recorder;
@@ -101,8 +102,13 @@ public abstract class Recorder : IRecorder
 
     #endregion
 
+    /// <summary>
+    /// Finds the event key for the specified event on the given control type or its base types.
+    /// </summary>
     protected virtual FieldInfo? EventKey(string name, Type type)
     {
+        ThrowHelper.ThrowIfNull(name);
+        ThrowHelper.ThrowIfNull(type);
         FieldInfo? key = type.GetField($"Event{name}", BindingFlags.Static | BindingFlags.NonPublic);
         if (key != null)
         {

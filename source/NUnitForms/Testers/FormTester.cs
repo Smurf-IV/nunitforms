@@ -78,7 +78,20 @@ public class FormTester : ControlTester<Form, FormTester>, IDisposable
     /// </summary>
     public void Dispose()
     {
-        if (!_explicitlyClosed)
+        Dispose(true);
+        GC.SuppressFinalize(this);
+    }
+
+    /// <summary>
+    /// Closes the associated Form if it has not already been explicitly closed.
+    /// </summary>
+    /// <param name="disposing">
+    /// <see langword="true"/> to release both managed and unmanaged resources;
+    /// <see langword="false"/> to release only unmanaged resources.
+    /// </param>
+    protected virtual void Dispose(bool disposing)
+    {
+        if (disposing && !_explicitlyClosed)
         {
             Close();
         }

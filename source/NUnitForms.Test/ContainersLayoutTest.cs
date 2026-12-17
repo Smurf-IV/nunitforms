@@ -64,7 +64,7 @@ public class ContainersLayoutTest : NUnitFormTest
     }
 
     [Test]
-    public void ContainersAndLayoutProperties()
+    public void A010_ContainersAndLayoutProperties()
     {
         Assert.IsNotNull(splitContainer.Properties);
         Assert.IsNotNull(splitter.Properties);

@@ -36,27 +36,45 @@ using System.Windows.Forms;
 
 namespace NUnit.WinForms.Testers;
 
+/// <summary>
+/// Provides test operations for a Windows Forms tool strip status label.
+/// </summary>
 public class ToolStripStatusLabelTester : ToolStripItemTester<ToolStripStatusLabel, ToolStripStatusLabelTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripStatusLabelTester"/> class.
+    /// </summary>
     public ToolStripStatusLabelTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripStatusLabelTester"/> class.
+    /// </summary>
     public ToolStripStatusLabelTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripStatusLabelTester"/> class.
+    /// </summary>
     public ToolStripStatusLabelTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripStatusLabelTester"/> class.
+    /// </summary>
     public ToolStripStatusLabelTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripStatusLabelTester"/> class.
+    /// </summary>
     public ToolStripStatusLabelTester(ToolStripStatusLabelTester tester, int index)
         : base(tester, index)
     {

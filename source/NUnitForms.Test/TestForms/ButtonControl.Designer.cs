@@ -37,6 +37,7 @@ using System.Drawing;
 using System.Windows.Forms;
 
 namespace NUnit.WinForms.Test.TestForms;
+#nullable enable annotations
 
 
 /// <summary>
@@ -44,14 +45,7 @@ namespace NUnit.WinForms.Test.TestForms;
 /// </summary>
 public partial class ButtonControl
 {
-    private Button myButton;
-
-    /// <summary> 
-    /// Required designer variable.
-    /// </summary>
-    private Container? components = null;
-
-    /// <summary> 
+    /// <summary>
     /// Clean up any resources being used.
     /// </summary>
     protected override void Dispose(bool disposing)
@@ -94,4 +88,11 @@ public partial class ButtonControl
     }
 
     #endregion
+
+    private Button myButton;
+
+    /// <summary>
+    /// Required designer variable.
+    /// </summary>
+    private Container? components = null;
 }

@@ -60,7 +60,7 @@ public class InputControlsTest : NUnitFormTest
     }
 
     [Test]
-    public void MaskedTextBoxTest()
+    public void A010_MaskedTextBoxTest()
     {
         Assert.AreEqual("11/19/2026", masked.Text);
         masked.Properties.Text = "12/25/2026";
@@ -69,7 +69,7 @@ public class InputControlsTest : NUnitFormTest
     }
 
     [Test]
-    public void MonthCalendarTest()
+    public void A020_MonthCalendarTest()
     {
         var newDate = new DateTime(2026, 12, 1);
         calendar.Properties.SetDate(newDate);
@@ -78,7 +78,7 @@ public class InputControlsTest : NUnitFormTest
     }
 
     [Test]
-    public void PictureBoxTest()
+    public void A030_PictureBoxTest()
     {
         Assert.AreEqual("Initial", label.Text);
         picture.Click();
@@ -86,7 +86,7 @@ public class InputControlsTest : NUnitFormTest
     }
 
     [Test]
-    public void OtherInputControlsProperties()
+    public void A040_OtherInputControlsProperties()
     {
         Assert.IsNotNull(propertyGrid.Properties);
         Assert.IsNotNull(printPreview.Properties);

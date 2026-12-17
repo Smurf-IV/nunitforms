@@ -42,16 +42,6 @@ namespace NUnitForms.Recorder;
 /// </summary>
 public partial class AppForm 
 {
-    private MenuStrip mainMenu1;
-    private ToolStripMenuItem fileMenuItem;
-    private ToolStripMenuItem NewMenuItem;
-    private ToolStripMenuItem LoadMenuItem;
-    private TextBox textBox;
-    private ComboBox combo;
-    private GroupBox groupBox1;
-    private Button button1;
-    private PictureBox pictureBox1;
-
     private IContainer components;
 
     /// <summary>
@@ -188,4 +178,14 @@ public partial class AppForm
     }
 
 #endregion
+
+    private MenuStrip mainMenu1;
+    private ToolStripMenuItem fileMenuItem;
+    private ToolStripMenuItem NewMenuItem;
+    private ToolStripMenuItem LoadMenuItem;
+    private TextBox textBox;
+    private ComboBox combo;
+    private GroupBox groupBox1;
+    private Button button1;
+    private PictureBox pictureBox1;
 }

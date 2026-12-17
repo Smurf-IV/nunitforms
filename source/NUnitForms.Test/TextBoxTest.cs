@@ -32,6 +32,7 @@
 #endregion
 
 using System;
+using System.Collections.Generic;
 using System.Windows.Forms;
 
 using NUnit.WinForms.Test.TestForms;
@@ -45,14 +46,14 @@ namespace NUnit.WinForms.Test;
 [TestFixture]
 public class TextBoxTest : NUnitFormTest
 {
-    public void oldhandler(string name, IntPtr hWnd, Form form)
+    public static void oldhandler(string name, IntPtr hWnd, Form form)
     {
         var mb = new MessageBoxTester(hWnd);
         Assert.AreEqual("Old", mb.Text);
         mb.ClickOk();
     }
 
-    public void newhandler(string name, IntPtr hWnd, Form form)
+    public static void newhandler(string name, IntPtr hWnd, Form form)
     {
         var mb = new MessageBoxTester(hWnd);
         Assert.AreEqual("New", mb.Text);
@@ -60,7 +61,7 @@ public class TextBoxTest : NUnitFormTest
     }
 
     [Test]
-    public void DataSetBinding()
+    public void A010_DataSetBinding()
     {
         var f = new TextBoxDataSetBindingTestForm();
         f.Show();
@@ -76,7 +77,7 @@ public class TextBoxTest : NUnitFormTest
     }
 
     [Test]
-    public void DataSetBindingWithGenericPropertySetter()
+    public void A020_DataSetBindingWithGenericPropertySetter()
     {
         var f = new TextBoxDataSetBindingTestForm();
         f.Show();
@@ -92,7 +93,7 @@ public class TextBoxTest : NUnitFormTest
     }
 
     [Test]
-    public void TextBox()
+    public void A030_TextBox()
     {
         var f = new TextBoxTestForm();
         f.Show();
@@ -101,5 +102,21 @@ public class TextBoxTest : NUnitFormTest
         box.Enter("Text");
         Assert.AreEqual("Text", box.Text);
         f.Close();
+    }
+
+    [Test]
+    public void A040_EnteringTextRaisesTextChangedBetweenEnterAndLeave()
+    {
+        using var form = new TextBoxTestForm();
+        form.Show();
+        var tester = new TextBoxTester("myTextBox", form);
+        var events = new List<string>();
+        tester.Properties.Enter += (_, _) => events.Add("Enter");
+        tester.Properties.TextChanged += (_, _) => events.Add("TextChanged");
+        tester.Properties.Leave += (_, _) => events.Add("Leave");
+
+        tester.Enter("Text");
+
+        Assert.That(events, Is.EqualTo(new[] { "Enter", "TextChanged", "Leave" }));
     }
 }

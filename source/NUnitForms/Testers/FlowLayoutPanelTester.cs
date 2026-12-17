@@ -36,27 +36,45 @@ using System.Windows.Forms;
 
 namespace NUnit.WinForms.Testers;
 
+/// <summary>
+/// Provides test operations for a Windows Forms flow layout panel.
+/// </summary>
 public class FlowLayoutPanelTester : ControlTester<FlowLayoutPanel, FlowLayoutPanelTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="FlowLayoutPanelTester"/> class.
+    /// </summary>
     public FlowLayoutPanelTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="FlowLayoutPanelTester"/> class.
+    /// </summary>
     public FlowLayoutPanelTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="FlowLayoutPanelTester"/> class.
+    /// </summary>
     public FlowLayoutPanelTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="FlowLayoutPanelTester"/> class.
+    /// </summary>
     public FlowLayoutPanelTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="FlowLayoutPanelTester"/> class.
+    /// </summary>
     public FlowLayoutPanelTester(FlowLayoutPanelTester tester, int index)
         : base(tester, index)
     {

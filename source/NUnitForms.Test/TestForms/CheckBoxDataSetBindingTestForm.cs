@@ -38,6 +38,7 @@ using System.Drawing;
 using System.Globalization;
 using System.Windows.Forms;
 
+
 namespace NUnit.WinForms.Test.TestForms;
 
 /// <summary>
@@ -74,15 +75,12 @@ public class CheckBoxDataSetBindingTestForm : Form
     {
         if (disposing)
         {
-            if (components != null)
-            {
-                components.Dispose();
-            }
+            components?.Dispose();
         }
         base.Dispose(disposing);
     }
 
-    private void CheckBoxDataSetBindingTestForm_Load(object sender, EventArgs e)
+    private void CheckBoxDataSetBindingTestForm_Load(object? sender, EventArgs e)
     {
         myDataSet.Tables.Add("TableName");
         myDataSet.Tables[0].Columns.Add("ColumnName");
@@ -93,7 +91,7 @@ public class CheckBoxDataSetBindingTestForm : Form
         myCheckBox.DataBindings.Add(new Binding("Checked", myDataSet, "TableName.ColumnName"));
     }
 
-    private void btnView_Click(object sender, EventArgs e)
+    private void btnView_Click(object? sender, EventArgs e)
     {
         MessageBox.Show(myDataSet.Tables[0].Rows[0].ItemArray[0].ToString(), myCheckBox.Checked.ToString());
     }
@@ -117,7 +115,7 @@ public class CheckBoxDataSetBindingTestForm : Form
         myCheckBox.Location = new Point(64, 64);
         myCheckBox.Name = "myCheckBox";
         myCheckBox.TabIndex = 0;
-        myCheckBox.Text = "";
+        myCheckBox.Text = string.Empty;
         // 
         // btnView
         // 

@@ -36,27 +36,45 @@ using System.Windows.Forms;
 
 namespace NUnit.WinForms.Testers;
 
+/// <summary>
+/// Provides test operations for a Windows Forms masked text box.
+/// </summary>
 public class MaskedTextBoxTester : ControlTester<MaskedTextBox, MaskedTextBoxTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MaskedTextBoxTester"/> class.
+    /// </summary>
     public MaskedTextBoxTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MaskedTextBoxTester"/> class.
+    /// </summary>
     public MaskedTextBoxTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MaskedTextBoxTester"/> class.
+    /// </summary>
     public MaskedTextBoxTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MaskedTextBoxTester"/> class.
+    /// </summary>
     public MaskedTextBoxTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MaskedTextBoxTester"/> class.
+    /// </summary>
     public MaskedTextBoxTester(MaskedTextBoxTester tester, int index)
         : base(tester, index)
     {

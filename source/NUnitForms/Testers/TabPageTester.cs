@@ -36,27 +36,45 @@ using System.Windows.Forms;
 
 namespace NUnit.WinForms.Testers;
 
+/// <summary>
+/// Provides test operations for a Windows Forms tab page.
+/// </summary>
 public class TabPageTester : ControlTester<TabPage, TabPageTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="TabPageTester"/> class.
+    /// </summary>
     public TabPageTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="TabPageTester"/> class.
+    /// </summary>
     public TabPageTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="TabPageTester"/> class.
+    /// </summary>
     public TabPageTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="TabPageTester"/> class.
+    /// </summary>
     public TabPageTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="TabPageTester"/> class.
+    /// </summary>
     public TabPageTester(TabPageTester tester, int index)
         : base(tester, index)
     {

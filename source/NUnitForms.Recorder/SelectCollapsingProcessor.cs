@@ -31,6 +31,8 @@
 
 #endregion
 
+using NUnit.WinForms.Util;
+
 namespace NUnitForms.Recorder;
 
 /// <summary>
@@ -44,6 +46,8 @@ public class SelectCollapsingProcessor : CollapsingProcessor
     /// <inheritdoc />
     public override bool CanCollapse(EventAction action1, EventAction action2)
     {
+        ThrowHelper.ThrowIfNull(action1);
+        ThrowHelper.ThrowIfNull(action2);
         if (action1.Control != action2.Control)
         {
             return false;
@@ -55,7 +59,7 @@ public class SelectCollapsingProcessor : CollapsingProcessor
         }
 
         // Expect single integer index as first argument; collapse when equal
-        if (action1.Args.Length == 1 && action2.Args.Length == 1)
+        if (action1.Args.Count == 1 && action2.Args.Count == 1)
         {
             return Equals(action1.Args[0], action2.Args[0]);
         }

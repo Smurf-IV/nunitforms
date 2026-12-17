@@ -35,6 +35,7 @@
 using System;
 using System.Reflection;
 using System.Windows.Forms;
+using NUnit.WinForms.Util;
 
 namespace NUnitForms.Recorder;
 
@@ -43,14 +44,21 @@ namespace NUnitForms.Recorder;
 /// </summary>
 public abstract class ToolStripRecorder : Recorder
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ToolStripRecorder"/> class.
+    /// </summary>
     protected ToolStripRecorder(Listener listener)
         : base(listener)
     {
     }
 
 #if NETFRAMEWORK  // https://github.com/dotnet/designs/blob/main/accepted/2020/net5/net5.md#preprocessor-symbols
+    /// <summary>
+    /// Records a property assertion for the control that owns the context menu.
+    /// </summary>
     public void PropertyAssert(object sender, EventArgs args)
     {
+        ThrowHelper.ThrowIfNull(sender);
         Control source = ((MenuItem) sender).GetContextMenu().SourceControl;
         string propertyName = ((MenuItem) sender).Text;
         object propertyValue = GetPropertyValue(source, propertyName);
@@ -58,9 +66,9 @@ public abstract class ToolStripRecorder : Recorder
     }
 #endif
 
-    private object GetPropertyValue(Control source, string propertyName)
+    private static object GetPropertyValue(Control source, string propertyName)
     {
-        PropertyInfo info = source.GetType().GetProperty(propertyName);
-        return info.GetValue(source, []);
+        PropertyInfo? info = source.GetType().GetProperty(propertyName);
+        return info!.GetValue(source, []);
     }
 }

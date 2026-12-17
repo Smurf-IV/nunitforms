@@ -48,7 +48,7 @@ public class DynamicControlsTest : NUnitFormTest
     }
 
     [Test]
-    public void DynamicButtonClick()
+    public void A010_DynamicButtonClick()
     {
         var addButton = new ButtonTester("addButton");
         addButton.Click();
@@ -58,7 +58,7 @@ public class DynamicControlsTest : NUnitFormTest
     }
 
     [Test]
-    public void DynamicControlsWithDuplicateNameCount()
+    public void A020_DynamicControlsWithDuplicateNameCount()
     {
         var addDuplicateButton = new ButtonTester("btnAddDuplicate");
         var duplicate = new ButtonTester("duplicate");
@@ -71,7 +71,7 @@ public class DynamicControlsTest : NUnitFormTest
     }
 
     [Test]
-    public void DynamicControlsWithDuplicateNameEnumerator()
+    public void A030_DynamicControlsWithDuplicateNameEnumerator()
     {
         var addDuplicateButton = new ButtonTester("btnAddDuplicate");
         var duplicate = new ButtonTester("duplicate");
@@ -92,7 +92,7 @@ public class DynamicControlsTest : NUnitFormTest
     }
 
     [Test]
-    public void DynamicControlsWithDuplicateNameIsAmbiguous()
+    public void A040_DynamicControlsWithDuplicateNameIsAmbiguous()
     {
         var addDuplicateButton = new ButtonTester("btnAddDuplicate");
         var duplicate = new ButtonTester("duplicate");
@@ -104,7 +104,7 @@ public class DynamicControlsTest : NUnitFormTest
     }
 
     [Test]
-    public void DynamicControlsWithDuplicateNameNotFound()
+    public void A050_DynamicControlsWithDuplicateNameNotFound()
     {
         var addDuplicateButton = new ButtonTester("btnAddDuplicate");
         var duplicate = new ButtonTester("duplicate");
@@ -119,7 +119,7 @@ public class DynamicControlsTest : NUnitFormTest
     }
 
     [Test]
-    public void DynamicControlsWithDuplicateNameWorksByIndex()
+    public void A060_DynamicControlsWithDuplicateNameWorksByIndex()
     {
         var addDuplicateButton = new ButtonTester("btnAddDuplicate");
         var duplicate = new ButtonTester("duplicate");

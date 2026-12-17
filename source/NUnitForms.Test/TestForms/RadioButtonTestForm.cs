@@ -82,21 +82,22 @@ public class RadioButtonTestForm : Form
     {
         if (disposing)
         {
-            if (components != null)
-            {
-                components.Dispose();
-            }
+            components?.Dispose();
         }
         base.Dispose(disposing);
     }
 
-    private void rb_CheckedChanged(object sender, EventArgs e)
+    private void rb_CheckedChanged(object? sender, EventArgs e)
     {
-        var rb = (RadioButton)sender;
-        lblSelectedColor.Text = (string)rb.Tag;
+        if (sender is not RadioButton rb)
+        {
+            return;
+        }
+
+        lblSelectedColor.Text = (string?)rb.Tag;
     }
 
-    private void RadioButtonTestForm_Load(object sender, EventArgs e)
+    private void RadioButtonTestForm_Load(object? sender, EventArgs e)
     {
         rbRed.Tag = "Red";
         rbOrange.Tag = "Orange";

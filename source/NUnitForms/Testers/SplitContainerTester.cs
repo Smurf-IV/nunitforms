@@ -36,27 +36,45 @@ using System.Windows.Forms;
 
 namespace NUnit.WinForms.Testers;
 
+/// <summary>
+/// Provides test operations for a Windows Forms split container.
+/// </summary>
 public class SplitContainerTester : ControlTester<SplitContainer, SplitContainerTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="SplitContainerTester"/> class.
+    /// </summary>
     public SplitContainerTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="SplitContainerTester"/> class.
+    /// </summary>
     public SplitContainerTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="SplitContainerTester"/> class.
+    /// </summary>
     public SplitContainerTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="SplitContainerTester"/> class.
+    /// </summary>
     public SplitContainerTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="SplitContainerTester"/> class.
+    /// </summary>
     public SplitContainerTester(SplitContainerTester tester, int index)
         : base(tester, index)
     {

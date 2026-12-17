@@ -49,7 +49,7 @@ public class FormTest : NUnitFormTest
     /// Tests that closing the form tester closes the underlying form.
     ///</summary>
     [Test]
-    public void Close()
+    public void A010_Close()
     {
         using var formMultiForm = new MultiForm();
         formMultiForm.Show();

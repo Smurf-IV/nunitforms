@@ -43,12 +43,12 @@ namespace NUnit.WinForms.Test.Recorder;
 public class LinkButtonRecorderTest : NUnitFormTest
 {
     [Test]
-    public void Click()
+    public void A010_Click()
     {
         var form = new LinkLabelTestForm();
         form.Show();
         var writer = new TestWriter(form);
-        Assert.AreEqual("", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
 
         var count = new LinkLabelTester("myLinkLabel", form);
 

@@ -36,27 +36,45 @@ using System.Windows.Forms;
 
 namespace NUnit.WinForms.Testers;
 
+/// <summary>
+/// Provides test operations for a Windows Forms numeric up-down control.
+/// </summary>
 public class NumericUpDownTester : ControlTester<NumericUpDown, NumericUpDownTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="NumericUpDownTester"/> class.
+    /// </summary>
     public NumericUpDownTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="NumericUpDownTester"/> class.
+    /// </summary>
     public NumericUpDownTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="NumericUpDownTester"/> class.
+    /// </summary>
     public NumericUpDownTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="NumericUpDownTester"/> class.
+    /// </summary>
     public NumericUpDownTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="NumericUpDownTester"/> class.
+    /// </summary>
     public NumericUpDownTester(NumericUpDownTester tester, int index)
         : base(tester, index)
     {

@@ -71,9 +71,9 @@ public class SendKeysTests : MockingTestFixture
     }
 
     [Test]
-    public void SendWait_SingleCharLowerCase()
+    public void A010_SendWait_SingleCharLowerCase()
     {
-        StubFormatter("b", "b", "", Keys.None);
+        StubFormatter("b", "b", string.Empty, Keys.None);
 
         keyboardSendKeys.SendWait("b");
 
@@ -81,9 +81,9 @@ public class SendKeysTests : MockingTestFixture
     }
 
     [Test]
-    public void SendWait_SingleCharUpperCase()
+    public void A020_SendWait_SingleCharUpperCase()
     {
-        StubFormatter("B", "B", "", Keys.None);
+        StubFormatter("B", "B", string.Empty, Keys.None);
 
         keyboardSendKeys.SendWait("B");
 
@@ -91,7 +91,7 @@ public class SendKeysTests : MockingTestFixture
     }
 
     [Test]
-    public void SendWait_ShiftFormatted()
+    public void A030_SendWait_ShiftFormatted()
     {
         StubFormatter("+(ab)", "ab", "+", Keys.None);
 
@@ -104,7 +104,7 @@ public class SendKeysTests : MockingTestFixture
     }
 
     [Test]
-    public void SendWait_ControlFormatted()
+    public void A040_SendWait_ControlFormatted()
     {
         StubFormatter("^(ab)", "ab", "^", Keys.None);
 
@@ -117,7 +117,7 @@ public class SendKeysTests : MockingTestFixture
     }
 
     [Test]
-    public void SendWait_AltFormatted()
+    public void A050_SendWait_AltFormatted()
     {
         StubFormatter("%(ab)", "ab", "%", Keys.None);
 
@@ -130,7 +130,7 @@ public class SendKeysTests : MockingTestFixture
     }
 
     [Test]
-    public void SendWait_AltShiftControlFormatted()
+    public void A060_SendWait_AltShiftControlFormatted()
     {
         StubFormatter("%+^(ab)", "ab", "%+^", Keys.None);
 
@@ -149,9 +149,9 @@ public class SendKeysTests : MockingTestFixture
     }
 
     [Test]
-    public void SendWait_SimpleText()
+    public void A070_SendWait_SimpleText()
     {
-        StubFormatter("aA {{}1.", "aA {1.", "", Keys.None);
+        StubFormatter("aA {{}1.", "aA {1.", string.Empty, Keys.None);
 
         keyboardSendKeys.SendWait("aA {{}1.");
 

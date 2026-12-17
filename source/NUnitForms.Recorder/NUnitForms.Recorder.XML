@@ -22,7 +22,7 @@
         </member>
         <member name="P:NUnitForms.Recorder.Action.Control">
             <summary>
-            
+            Gets the name of the control associated with this action, with spaces removed.
             </summary>
         </member>
         <member name="M:NUnitForms.Recorder.Action.RemoveSpaces(System.String)">
@@ -52,6 +52,25 @@
              Constructs a new <see cref="T:NUnitForms.Recorder.AppForm"/>.
             </summary>
         </member>
+        <member name="M:NUnitForms.Recorder.AppForm.ShowLoadDialog(System.Windows.Forms.OpenFileDialog)">
+            <summary>
+            Displays the assembly picker used to load a target form assembly.
+            </summary>
+            <param name="dialog">The dialog used to select the assembly.</param>
+            <returns>The result of the dialog.</returns>
+        </member>
+        <member name="M:NUnitForms.Recorder.AppForm.UpdateTests(System.Object,System.EventArgs)">
+            <summary>
+            Updates the displayed test text when the recorded test changes.
+            </summary>
+        </member>
+        <member name="M:NUnitForms.Recorder.AppForm.CreateForm(System.Type)">
+            <summary>
+            Creates an instance of the selected form.
+            </summary>
+            <param name="selectedType">The type of form to create.</param>
+            <returns>The created form.</returns>
+        </member>
         <member name="M:NUnitForms.Recorder.AppForm.Dispose(System.Boolean)">
             <summary>
             Clean up any resources being used.
@@ -61,6 +80,27 @@
             <summary>
             Required method for Designer support - do not modify
             the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="T:NUnitForms.Recorder.ButtonRecorder">
+            <summary>
+            Records click events from Windows Forms buttons.
+            </summary>
+        </member>
+        <member name="M:NUnitForms.Recorder.ButtonRecorder.#ctor(NUnitForms.Recorder.Listener)">
+            <summary>
+            Initializes a new instance of the <see cref="T:NUnitForms.Recorder.ButtonRecorder"/> class.
+            </summary>
+        </member>
+        <member name="P:NUnitForms.Recorder.ButtonRecorder.RecorderType">
+            <inheritdoc />
+        </member>
+        <member name="P:NUnitForms.Recorder.ButtonRecorder.TesterType">
+            <inheritdoc />
+        </member>
+        <member name="M:NUnitForms.Recorder.ButtonRecorder.Click(System.Object,System.EventArgs)">
+            <summary>
+            Records a button click.
             </summary>
         </member>
         <member name="T:NUnitForms.Recorder.Censor">
@@ -85,11 +125,26 @@
              the given <see cref="T:NUnitForms.Recorder.Recorder"/> name.
             </summary>
         </member>
+        <member name="T:NUnitForms.Recorder.CheckBoxRecorder">
+            <summary>
+            Records check and uncheck events from Windows Forms check boxes.
+            </summary>
+        </member>
+        <member name="M:NUnitForms.Recorder.CheckBoxRecorder.#ctor(NUnitForms.Recorder.Listener)">
+            <summary>
+            Initializes a new instance of the <see cref="T:NUnitForms.Recorder.CheckBoxRecorder"/> class.
+            </summary>
+        </member>
         <member name="P:NUnitForms.Recorder.CheckBoxRecorder.RecorderType">
             <inheritdoc />
         </member>
         <member name="P:NUnitForms.Recorder.CheckBoxRecorder.TesterType">
             <inheritdoc />
+        </member>
+        <member name="M:NUnitForms.Recorder.CheckBoxRecorder.Click(System.Object,System.EventArgs)">
+            <summary>
+            Records whether the check box was checked or unchecked.
+            </summary>
         </member>
         <member name="T:NUnitForms.Recorder.CollapsingProcessor">
             <summary>
@@ -111,11 +166,36 @@
             <param name="action2">The latter event to test.</param>
             <returns>True if these events can be collapsed; else false.</returns>
         </member>
+        <member name="T:NUnitForms.Recorder.ComboBoxRecorder">
+            <summary>
+            Records text entry and selection events from Windows Forms combo boxes.
+            </summary>
+        </member>
+        <member name="M:NUnitForms.Recorder.ComboBoxRecorder.#ctor(NUnitForms.Recorder.Listener)">
+            <summary>
+            Initializes a new instance of the <see cref="T:NUnitForms.Recorder.ComboBoxRecorder"/> class.
+            </summary>
+        </member>
         <member name="P:NUnitForms.Recorder.ComboBoxRecorder.RecorderType">
             <inheritdoc />
         </member>
         <member name="P:NUnitForms.Recorder.ComboBoxRecorder.TesterType">
             <inheritdoc />
+        </member>
+        <member name="M:NUnitForms.Recorder.ComboBoxRecorder.TextChanged(System.Object,System.EventArgs)">
+            <summary>
+            Records the current text after it changes.
+            </summary>
+        </member>
+        <member name="M:NUnitForms.Recorder.ComboBoxRecorder.TextUpdate(System.Object,System.EventArgs)">
+            <summary>
+            Records the current text while it is being updated.
+            </summary>
+        </member>
+        <member name="M:NUnitForms.Recorder.ComboBoxRecorder.SelectedIndexChanged(System.Object,System.EventArgs)">
+            <summary>
+            Records the newly selected combo box item.
+            </summary>
         </member>
         <member name="T:NUnitForms.Recorder.CompareControlCaptureAction">
             <summary>
@@ -134,6 +214,41 @@
         </member>
         <member name="M:NUnitForms.Recorder.CompareControlCaptureAction.ToString">
             <inheritdoc />
+        </member>
+        <member name="T:NUnitForms.Recorder.CompositeAction">
+            <summary>
+            Represents a sequence of actions that is emitted as one recorded operation.
+            </summary>
+        </member>
+        <member name="M:NUnitForms.Recorder.CompositeAction.#ctor(System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:NUnitForms.Recorder.CompositeAction"/> class.
+            </summary>
+        </member>
+        <member name="M:NUnitForms.Recorder.CompositeAction.Add(NUnitForms.Recorder.Action)">
+            <summary>
+            Adds an action to the sequence.
+            </summary>
+        </member>
+        <member name="M:NUnitForms.Recorder.CompositeAction.Add(System.String,System.Object[])">
+            <summary>
+            Creates and adds a named event action to the sequence.
+            </summary>
+        </member>
+        <member name="M:NUnitForms.Recorder.CompositeAction.ToString">
+            <summary>
+            Returns the sequence as generated test code.
+            </summary>
+        </member>
+        <member name="T:NUnitForms.Recorder.ControlRecorder">
+            <summary>
+            Provides common recording behavior for Windows Forms controls.
+            </summary>
+        </member>
+        <member name="M:NUnitForms.Recorder.ControlRecorder.#ctor(NUnitForms.Recorder.Listener)">
+            <summary>
+            Initializes a new instance of the <see cref="T:NUnitForms.Recorder.ControlRecorder"/> class.
+            </summary>
         </member>
         <member name="T:NUnitForms.Recorder.Definition">
             <summary>
@@ -178,7 +293,7 @@
         </member>
         <member name="M:NUnitForms.Recorder.Definition.ToString">
             <summary>
-             
+             Returns C# code that declares and initializes a tester for this definition's control.
             </summary>
             <returns>C# code to initialize the defined variable.</returns>
         </member>
@@ -195,6 +310,16 @@
             <param name="action2">The latter event to test.</param>
             <returns>True if these events can be collapsed; else false.</returns>
         </member>
+        <member name="T:NUnitForms.Recorder.EnterTextCollapsingProcessor">
+            <summary>
+            Combines consecutive text-entry actions for the same control.
+            </summary>
+        </member>
+        <member name="M:NUnitForms.Recorder.EnterTextCollapsingProcessor.CanCollapse(NUnitForms.Recorder.EventAction,NUnitForms.Recorder.EventAction)">
+            <summary>
+            Determines whether two actions can be combined as a single text-entry action.
+            </summary>
+        </member>
         <member name="T:NUnitForms.Recorder.EventAction">
             <summary>
              Recordable action for an Event.
@@ -203,6 +328,26 @@
         <member name="M:NUnitForms.Recorder.EventAction.#ctor(System.String,System.Object[])">
             <summary>
              Constructs a new EventAction.
+            </summary>
+        </member>
+        <member name="P:NUnitForms.Recorder.EventAction.MethodName">
+            <summary>
+            Gets the name of the recorded method.
+            </summary>
+        </member>
+        <member name="P:NUnitForms.Recorder.EventAction.Args">
+            <summary>
+            Gets the arguments supplied to the recorded method.
+            </summary>
+        </member>
+        <member name="P:NUnitForms.Recorder.EventAction.Comment">
+            <summary>
+            Gets or sets the comment appended to the generated action.
+            </summary>
+        </member>
+        <member name="M:NUnitForms.Recorder.EventAction.ToString">
+            <summary>
+            Returns the action as generated test code.
             </summary>
         </member>
         <member name="T:NUnitForms.Recorder.FormFactory">
@@ -297,17 +442,68 @@
             Returns the event key for the given event name.
             </summary>
         </member>
+        <member name="T:NUnitForms.Recorder.LabelRecorder">
+            <summary>
+            Records events from Windows Forms labels.
+            </summary>
+        </member>
+        <member name="M:NUnitForms.Recorder.LabelRecorder.#ctor(NUnitForms.Recorder.Listener)">
+            <summary>
+            Initializes a new instance of the <see cref="T:NUnitForms.Recorder.LabelRecorder"/> class.
+            </summary>
+        </member>
+        <member name="P:NUnitForms.Recorder.LabelRecorder.RecorderType">
+            <inheritdoc />
+        </member>
+        <member name="P:NUnitForms.Recorder.LabelRecorder.TesterType">
+            <inheritdoc />
+        </member>
+        <member name="T:NUnitForms.Recorder.LinkLabelRecorder">
+            <summary>
+            Records click events from Windows Forms link labels.
+            </summary>
+        </member>
+        <member name="M:NUnitForms.Recorder.LinkLabelRecorder.#ctor(NUnitForms.Recorder.Listener)">
+            <summary>
+            Initializes a new instance of the <see cref="T:NUnitForms.Recorder.LinkLabelRecorder"/> class.
+            </summary>
+        </member>
         <member name="P:NUnitForms.Recorder.LinkLabelRecorder.RecorderType">
             <inheritdoc />
         </member>
         <member name="P:NUnitForms.Recorder.LinkLabelRecorder.TesterType">
             <inheritdoc />
         </member>
+        <member name="M:NUnitForms.Recorder.LinkLabelRecorder.LinkClicked(System.Object,System.Windows.Forms.LinkLabelLinkClickedEventArgs)">
+            <summary>
+            Records a link click as a control click event.
+            </summary>
+        </member>
+        <member name="T:NUnitForms.Recorder.ListBoxRecorder">
+            <summary>
+            Records item selection changes from Windows Forms list boxes.
+            </summary>
+        </member>
+        <member name="M:NUnitForms.Recorder.ListBoxRecorder.#ctor(NUnitForms.Recorder.Listener)">
+            <summary>
+            Initializes a new instance of the <see cref="T:NUnitForms.Recorder.ListBoxRecorder"/> class.
+            </summary>
+        </member>
         <member name="P:NUnitForms.Recorder.ListBoxRecorder.RecorderType">
             <inheritdoc />
         </member>
         <member name="P:NUnitForms.Recorder.ListBoxRecorder.TesterType">
             <inheritdoc />
+        </member>
+        <member name="M:NUnitForms.Recorder.ListBoxRecorder.SelectedIndexChanged(System.Object,System.EventArgs)">
+            <summary>
+            Records the selected item or items when the selection changes.
+            </summary>
+        </member>
+        <member name="T:NUnitForms.Recorder.EventHappened">
+            <summary>
+            Handles a recorded action for a control and its tester type.
+            </summary>
         </member>
         <member name="T:NUnitForms.Recorder.Listener">
             <summary>
@@ -319,6 +515,67 @@
             <summary>
              Constructs a new <see cref="T:NUnitForms.Recorder.Listener"/>.
             </summary>
+        </member>
+        <member name="E:NUnitForms.Recorder.Listener.Event">
+            <summary>
+            Occurs when a supported control event has been recorded.
+            </summary>
+        </member>
+        <member name="M:NUnitForms.Recorder.Listener.ListenTo(System.Windows.Forms.Control)">
+            <summary>
+            Begins listening for supported events on a control and its descendants.
+            </summary>
+        </member>
+        <member name="M:NUnitForms.Recorder.Listener.FireEvent(System.Type,System.Object,System.String,System.Object[])">
+            <summary>
+            Records a named event with its arguments for the specified tester type and control.
+            </summary>
+        </member>
+        <member name="M:NUnitForms.Recorder.Listener.FireEvent(System.Type,System.Object,NUnitForms.Recorder.EventAction)">
+            <summary>
+            Records an event action for the specified tester type and control.
+            </summary>
+        </member>
+        <member name="M:NUnitForms.Recorder.Listener.FireEvent(System.Type,System.Object,NUnitForms.Recorder.PropertyAssertAction)">
+            <summary>
+            Records a property assertion for the specified tester type and control.
+            </summary>
+        </member>
+        <member name="M:NUnitForms.Recorder.Listener.OnEvent(System.Type,System.Object,NUnitForms.Recorder.Action)">
+            <summary>
+            Raises the <see cref="E:NUnitForms.Recorder.Listener.Event"/> event with the recorded action.
+            </summary>
+        </member>
+        <member name="T:NUnitForms.Recorder.PropertyAssertAction">
+            <summary>
+            Represents a generated assertion against a control property.
+            </summary>
+        </member>
+        <member name="M:NUnitForms.Recorder.PropertyAssertAction.#ctor(System.String,System.Object)">
+            <summary>
+            Initializes a new instance of the <see cref="T:NUnitForms.Recorder.PropertyAssertAction"/> class.
+            </summary>
+        </member>
+        <member name="M:NUnitForms.Recorder.PropertyAssertAction.ToString">
+            <summary>
+            Returns the assertion as generated test code.
+            </summary>
+        </member>
+        <member name="T:NUnitForms.Recorder.RadioButtonRecorder">
+            <summary>
+            Records selection events from Windows Forms radio buttons.
+            </summary>
+        </member>
+        <member name="M:NUnitForms.Recorder.RadioButtonRecorder.#ctor(NUnitForms.Recorder.Listener)">
+            <summary>
+            Initializes a new instance of the <see cref="T:NUnitForms.Recorder.RadioButtonRecorder"/> class.
+            </summary>
+        </member>
+        <member name="P:NUnitForms.Recorder.RadioButtonRecorder.RecorderType">
+            <inheritdoc />
+        </member>
+        <member name="P:NUnitForms.Recorder.RadioButtonRecorder.TesterType">
+            <inheritdoc />
         </member>
         <member name="T:NUnitForms.Recorder.Recorder">
             <summary>
@@ -372,6 +629,42 @@
             <param name="name">The name of the event.</param>
             <returns>A <see cref="T:System.Reflection.FieldInfo"/> object representing the event key for the named event.</returns>
         </member>
+        <member name="M:NUnitForms.Recorder.Recorder.EventKey(System.String,System.Type)">
+            <summary>
+            Finds the event key for the specified event on the given control type or its base types.
+            </summary>
+        </member>
+        <member name="T:NUnitForms.Recorder.RichTextBoxRecorder">
+            <summary>
+            Records text entry and focus events from Windows Forms rich text boxes.
+            </summary>
+        </member>
+        <member name="M:NUnitForms.Recorder.RichTextBoxRecorder.#ctor(NUnitForms.Recorder.Listener)">
+            <summary>
+            Initializes a new instance of the <see cref="T:NUnitForms.Recorder.RichTextBoxRecorder"/> class.
+            </summary>
+        </member>
+        <member name="P:NUnitForms.Recorder.RichTextBoxRecorder.RecorderType">
+            <inheritdoc />
+        </member>
+        <member name="P:NUnitForms.Recorder.RichTextBoxRecorder.TesterType">
+            <inheritdoc />
+        </member>
+        <member name="M:NUnitForms.Recorder.RichTextBoxRecorder.TextChanged(System.Object,System.EventArgs)">
+            <summary>
+            Records text changes while the control has focus.
+            </summary>
+        </member>
+        <member name="M:NUnitForms.Recorder.RichTextBoxRecorder.Enter(System.Object,System.EventArgs)">
+            <summary>
+            Records that the control received focus.
+            </summary>
+        </member>
+        <member name="M:NUnitForms.Recorder.RichTextBoxRecorder.Leave(System.Object,System.EventArgs)">
+            <summary>
+            Records that the control lost focus.
+            </summary>
+        </member>
         <member name="T:NUnitForms.Recorder.SelectCollapsingProcessor">
             <summary>
             Collapses consecutive identical Select(index) actions on the same control into a single Select.
@@ -381,10 +674,36 @@
         <member name="M:NUnitForms.Recorder.SelectCollapsingProcessor.CanCollapse(NUnitForms.Recorder.EventAction,NUnitForms.Recorder.EventAction)">
             <inheritdoc />
         </member>
+        <member name="T:NUnitForms.Recorder.TabControlRecorder">
+            <summary>
+            Records selected tab changes from Windows Forms tab controls.
+            </summary>
+        </member>
+        <member name="M:NUnitForms.Recorder.TabControlRecorder.#ctor(NUnitForms.Recorder.Listener)">
+            <summary>
+            Initializes a new instance of the <see cref="T:NUnitForms.Recorder.TabControlRecorder"/> class.
+            </summary>
+        </member>
+        <member name="P:NUnitForms.Recorder.TabControlRecorder.RecorderType">
+            <inheritdoc />
+        </member>
+        <member name="P:NUnitForms.Recorder.TabControlRecorder.TesterType">
+            <inheritdoc />
+        </member>
+        <member name="M:NUnitForms.Recorder.TabControlRecorder.SelectedIndexChanged(System.Object,System.EventArgs)">
+            <summary>
+            Records the index of the newly selected tab.
+            </summary>
+        </member>
         <member name="T:NUnitForms.Recorder.TestWriter">
             <summary>
              This class creates a C# unit test for a form 
              based on events that happen on the form.
+            </summary>
+        </member>
+        <member name="E:NUnitForms.Recorder.TestWriter.TestChanged">
+            <summary>
+            Occurs when the generated test text changes.
             </summary>
         </member>
         <member name="M:NUnitForms.Recorder.TestWriter.#ctor(System.Windows.Forms.Form)">
@@ -428,6 +747,11 @@
             This exception is thrown if <paramref name="action"/> is not effective.
             </exception>
         </member>
+        <member name="M:NUnitForms.Recorder.TestWriter.OnTestChanged">
+            <summary>
+            Raises the <see cref="E:NUnitForms.Recorder.TestWriter.TestChanged"/> event.
+            </summary>
+        </member>
         <member name="M:NUnitForms.Recorder.TestWriter.Find(System.String,System.Windows.Forms.Form)">
             <summary>
             Look for controls or menu items on a form.
@@ -444,7 +768,7 @@
         </member>
         <member name="M:NUnitForms.Recorder.TestWriter.GetName(System.Object,System.Windows.Forms.Form)">
             <summary>
-            
+            Finds a control name that can be resolved in the form, adding parent names when necessary to disambiguate it.
             </summary>
             <param name="control"></param>
             <param name="form"></param>
@@ -510,15 +834,123 @@
             This exception is thrown if <paramref name="sb"/> is not effective.
             </exception>
         </member>
+        <member name="T:NUnitForms.Recorder.TextBoxRecorder">
+            <summary>
+            Records text entry and focus events from Windows Forms text boxes.
+            </summary>
+        </member>
+        <member name="M:NUnitForms.Recorder.TextBoxRecorder.#ctor(NUnitForms.Recorder.Listener)">
+            <summary>
+            Initializes a new instance of the <see cref="T:NUnitForms.Recorder.TextBoxRecorder"/> class.
+            </summary>
+        </member>
+        <member name="P:NUnitForms.Recorder.TextBoxRecorder.RecorderType">
+            <inheritdoc />
+        </member>
+        <member name="P:NUnitForms.Recorder.TextBoxRecorder.TesterType">
+            <inheritdoc />
+        </member>
+        <member name="M:NUnitForms.Recorder.TextBoxRecorder.TextChanged(System.Object,System.EventArgs)">
+            <summary>
+            Records text changes while the control has focus.
+            </summary>
+        </member>
+        <member name="M:NUnitForms.Recorder.TextBoxRecorder.Enter(System.Object,System.EventArgs)">
+            <summary>
+            Records that the control received focus.
+            </summary>
+        </member>
+        <member name="M:NUnitForms.Recorder.TextBoxRecorder.Leave(System.Object,System.EventArgs)">
+            <summary>
+            Records that the control lost focus.
+            </summary>
+        </member>
+        <member name="T:NUnitForms.Recorder.ToolStripButtonRecorder">
+            <summary>
+            Records click events from Windows Forms tool strip buttons.
+            </summary>
+        </member>
+        <member name="M:NUnitForms.Recorder.ToolStripButtonRecorder.#ctor(NUnitForms.Recorder.Listener)">
+            <summary>
+            Initializes a new instance of the <see cref="T:NUnitForms.Recorder.ToolStripButtonRecorder"/> class.
+            </summary>
+        </member>
         <member name="P:NUnitForms.Recorder.ToolStripButtonRecorder.RecorderType">
             <inheritdoc />
         </member>
         <member name="P:NUnitForms.Recorder.ToolStripButtonRecorder.TesterType">
             <inheritdoc />
         </member>
+        <member name="M:NUnitForms.Recorder.ToolStripButtonRecorder.Click(System.Object,System.EventArgs)">
+            <summary>
+            Records a tool strip button click.
+            </summary>
+        </member>
+        <member name="T:NUnitForms.Recorder.ToolStripComboBoxRecorder">
+            <summary>
+            Records text entry and selection changes from tool strip combo boxes.
+            </summary>
+        </member>
+        <member name="M:NUnitForms.Recorder.ToolStripComboBoxRecorder.#ctor(NUnitForms.Recorder.Listener)">
+            <summary>
+            Initializes a new instance of the <see cref="T:NUnitForms.Recorder.ToolStripComboBoxRecorder"/> class.
+            </summary>
+        </member>
+        <member name="P:NUnitForms.Recorder.ToolStripComboBoxRecorder.RecorderType">
+            <inheritdoc />
+        </member>
+        <member name="P:NUnitForms.Recorder.ToolStripComboBoxRecorder.TesterType">
+            <inheritdoc />
+        </member>
+        <member name="M:NUnitForms.Recorder.ToolStripComboBoxRecorder.TextChanged(System.Object,System.EventArgs)">
+            <summary>
+            Records a change to the combo box text.
+            </summary>
+        </member>
+        <member name="M:NUnitForms.Recorder.ToolStripComboBoxRecorder.SelectedIndexChanged(System.Object,System.EventArgs)">
+            <summary>
+            Records the newly selected combo box item.
+            </summary>
+        </member>
+        <member name="M:NUnitForms.Recorder.ToolStripComboBoxRecorder.DropDown(System.Object,System.EventArgs)">
+            <summary>
+            Records when the combo box drop-down is opened.
+            </summary>
+        </member>
+        <member name="M:NUnitForms.Recorder.ToolStripComboBoxRecorder.DropDownClosed(System.Object,System.EventArgs)">
+            <summary>
+            Records when the combo box drop-down is closed.
+            </summary>
+        </member>
+        <member name="T:NUnitForms.Recorder.ToolStripDropDownButtonRecorder">
+            <summary>
+            Records click events from tool strip drop-down buttons.
+            </summary>
+        </member>
+        <member name="M:NUnitForms.Recorder.ToolStripDropDownButtonRecorder.#ctor(NUnitForms.Recorder.Listener)">
+            <summary>
+            Initializes a new instance of the <see cref="T:NUnitForms.Recorder.ToolStripDropDownButtonRecorder"/> class.
+            </summary>
+        </member>
+        <member name="P:NUnitForms.Recorder.ToolStripDropDownButtonRecorder.RecorderType">
+            <inheritdoc />
+        </member>
+        <member name="P:NUnitForms.Recorder.ToolStripDropDownButtonRecorder.TesterType">
+            <inheritdoc />
+        </member>
+        <member name="M:NUnitForms.Recorder.ToolStripDropDownButtonRecorder.Click(System.Object,System.EventArgs)">
+            <summary>
+            Records a drop-down button click.
+            </summary>
+        </member>
         <member name="T:NUnitForms.Recorder.ToolStripRecorder">
             <summary>
             Base recorder class for all ToolStrip classes.
+            </summary>
+        </member>
+        <member name="M:NUnitForms.Recorder.ToolStripRecorder.#ctor(NUnitForms.Recorder.Listener)">
+            <summary>
+            Initializes a new instance of the <see cref="T:NUnitForms.Recorder.ToolStripRecorder"/> class.
             </summary>
         </member>
         <member name="T:NUnitForms.Recorder.ToolStripSplitButtonRecorder">
@@ -531,9 +963,67 @@
              Constructs a new <see cref="T:NUnitForms.Recorder.ToolStripSplitButtonRecorder"/>.
             </summary>
         </member>
+        <member name="P:NUnitForms.Recorder.ToolStripSplitButtonRecorder.RecorderType">
+            <inheritdoc />
+        </member>
+        <member name="P:NUnitForms.Recorder.ToolStripSplitButtonRecorder.TesterType">
+            <inheritdoc />
+        </member>
         <member name="M:NUnitForms.Recorder.ToolStripSplitButtonRecorder.Click(System.Object,System.EventArgs)">
             <summary>
              Raises the Click event for this control.
+            </summary>
+        </member>
+        <member name="T:NUnitForms.Recorder.ToolStripTextBoxRecorder">
+            <summary>
+            Records text entry and focus events from tool strip text boxes.
+            </summary>
+        </member>
+        <member name="M:NUnitForms.Recorder.ToolStripTextBoxRecorder.#ctor(NUnitForms.Recorder.Listener)">
+            <summary>
+            Initializes a new instance of the <see cref="T:NUnitForms.Recorder.ToolStripTextBoxRecorder"/> class.
+            </summary>
+        </member>
+        <member name="P:NUnitForms.Recorder.ToolStripTextBoxRecorder.RecorderType">
+            <inheritdoc />
+        </member>
+        <member name="P:NUnitForms.Recorder.ToolStripTextBoxRecorder.TesterType">
+            <inheritdoc />
+        </member>
+        <member name="M:NUnitForms.Recorder.ToolStripTextBoxRecorder.TextChanged(System.Object,System.EventArgs)">
+            <summary>
+            Records text changes while the control has focus.
+            </summary>
+        </member>
+        <member name="M:NUnitForms.Recorder.ToolStripTextBoxRecorder.Enter(System.Object,System.EventArgs)">
+            <summary>
+            Records that the control received focus.
+            </summary>
+        </member>
+        <member name="M:NUnitForms.Recorder.ToolStripTextBoxRecorder.Leave(System.Object,System.EventArgs)">
+            <summary>
+            Records that the control lost focus.
+            </summary>
+        </member>
+        <member name="T:NUnitForms.Recorder.TreeViewRecorder">
+            <summary>
+            Records node selection changes from Windows Forms tree views.
+            </summary>
+        </member>
+        <member name="M:NUnitForms.Recorder.TreeViewRecorder.#ctor(NUnitForms.Recorder.Listener)">
+            <summary>
+            Initializes a new instance of the <see cref="T:NUnitForms.Recorder.TreeViewRecorder"/> class.
+            </summary>
+        </member>
+        <member name="P:NUnitForms.Recorder.TreeViewRecorder.RecorderType">
+            <inheritdoc />
+        </member>
+        <member name="P:NUnitForms.Recorder.TreeViewRecorder.TesterType">
+            <inheritdoc />
+        </member>
+        <member name="M:NUnitForms.Recorder.TreeViewRecorder.AfterSelect(System.Object,System.Windows.Forms.TreeViewEventArgs)">
+            <summary>
+            Records the path of the selected tree node.
             </summary>
         </member>
     </members>

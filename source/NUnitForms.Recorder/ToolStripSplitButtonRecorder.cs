@@ -50,8 +50,10 @@ public class ToolStripSplitButtonRecorder : ToolStripRecorder
     {
     }
 
+    /// <inheritdoc />
     public override Type RecorderType => typeof (ToolStripSplitButton);
 
+    /// <inheritdoc />
     public override Type TesterType => typeof (ToolStripSplitButtonTester);
 
     ///<summary>

@@ -62,7 +62,7 @@ public class NumericControlsTest : NUnitFormTest
     }
 
     [Test]
-    public void NumericUpDownTest()
+    public void A010_NumericUpDownTest()
     {
         Assert.AreEqual(10, numeric.Properties.Value);
         numeric.Properties.Value = 25;
@@ -71,7 +71,7 @@ public class NumericControlsTest : NUnitFormTest
     }
 
     [Test]
-    public void DomainUpDownTest()
+    public void A020_DomainUpDownTest()
     {
         Assert.AreEqual("Alpha", domain.Properties.SelectedItem);
         domain.Properties.SelectedIndex = 1;
@@ -79,7 +79,7 @@ public class NumericControlsTest : NUnitFormTest
     }
 
     [Test]
-    public void ProgressBarTest()
+    public void A030_ProgressBarTest()
     {
         Assert.AreEqual(50, progress.Properties.Value);
         progress.Properties.Value = 75;
@@ -87,7 +87,7 @@ public class NumericControlsTest : NUnitFormTest
     }
 
     [Test]
-    public void TrackBarTest()
+    public void A040_TrackBarTest()
     {
         Assert.AreEqual(5, track.Properties.Value);
         track.Properties.Value = 8;
@@ -96,7 +96,7 @@ public class NumericControlsTest : NUnitFormTest
     }
 
     [Test]
-    public void ScrollBarsTest()
+    public void A050_ScrollBarsTest()
     {
         Assert.AreEqual(20, hScroll.Properties.Value);
         hScroll.Properties.Value = 40;

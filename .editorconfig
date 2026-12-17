@@ -1,3 +1,11 @@
 [*.md]
 md_single_title = false
 md_ul_indent = false
+
+[*.cs]
+# IDisposable: the full Dispose pattern is mandatory.
+# Every non-sealed IDisposable type must provide a non-virtual public Dispose() that calls
+# Dispose(true) then GC.SuppressFinalize(this), plus a protected virtual Dispose(bool disposing).
+# Finalizers (if any) must call Dispose(false). See .junie/guidelines.md.
+dotnet_diagnostic.CA1063.severity = error
+dotnet_diagnostic.CA1816.severity = error

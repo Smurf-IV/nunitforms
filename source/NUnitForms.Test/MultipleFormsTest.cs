@@ -44,13 +44,13 @@ namespace NUnit.WinForms.Test;
 [TestFixture]
 public class MultipleFormsTest : NUnitFormTest
 {
-    private void ShowForm(Form f)
+    private static void ShowForm(Form f)
     {
         f.Show();
     }
 
     [Test]
-    public void AmbiguousNameWithMultipleForms()
+    public void A010_AmbiguousNameWithMultipleForms()
     {
         ShowForm(new ButtonTestForm());
         ShowForm(new ButtonTestForm());
@@ -60,7 +60,7 @@ public class MultipleFormsTest : NUnitFormTest
     }
 
     [Test]
-    public void DontNeedToSpecifyForm()
+    public void A020_DontNeedToSpecifyForm()
     {
         ShowForm(new ButtonTestForm());
         ShowForm(new TabControlTestForm());
@@ -83,7 +83,7 @@ public class MultipleFormsTest : NUnitFormTest
     }
 
     [Test]
-    public void TestMultipleForms()
+    public void A030_TestMultipleForms()
     {
         var form = new MultiForm();
         form.Show();
@@ -101,7 +101,7 @@ public class MultipleFormsTest : NUnitFormTest
     }
 
     [Test]
-    public void TestMultipleFormsShouldNotFindLastButton()
+    public void A040_TestMultipleFormsShouldNotFindLastButton()
     {
         var form = new MultiForm();
         form.Show();

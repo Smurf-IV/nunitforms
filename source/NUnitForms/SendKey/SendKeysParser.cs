@@ -41,6 +41,9 @@ using NUnit.WinForms.Util;
 
 namespace NUnit.WinForms.SendKey;
 
+/// <summary>
+/// Parses SendKeys-formatted text into groups of modifiers, escaped keys, and literal text.
+/// </summary>
 public class SendKeysParser : ISendKeysParser
 {
     private readonly List<SendKeysParserGroup> _groups = [];
@@ -53,6 +56,10 @@ public class SendKeysParser : ISendKeysParser
     private const string ModifiersPattern = @"^(?<modifier> [+^%~] + )? (?<escapedKey>\{ [^\}]+? \})? ([\(\{\[]? (?<body> .*? )? [\)\}\]]?) $";
     private readonly Dictionary<string, Keys> _keyValueMap = new();
 
+    /// <summary>
+    /// Parses the specified SendKeys-formatted text.
+    /// </summary>
+    /// <param name="sendKeysFormattedText">The sequence to parse.</param>
     public SendKeysParser(string sendKeysFormattedText)
     {
         InitialiseKeyValueMap();
@@ -115,7 +122,7 @@ public class SendKeysParser : ISendKeysParser
     private void ParseGroupElements(string group)
     {
         if (group.Length > 1
-            && "+^%".IndexOf(group[0]) >= 0
+            && group[0] is '+' or '^' or '%'
             && group[1] == '('
             && group[group.Length - 1] != ')')
         {
@@ -150,7 +157,7 @@ public class SendKeysParser : ISendKeysParser
                     if (m.Success)
                     {
                         string token = m.Groups[1].Value;
-                        int count = int.Parse(m.Groups[2].Value);
+                        int count = int.Parse(m.Groups[2].Value, System.Globalization.CultureInfo.InvariantCulture);
 
                         if (token.Length == 1)
                         {
@@ -195,7 +202,7 @@ public class SendKeysParser : ISendKeysParser
                 }
             }
 
-            if (bodyText == string.Empty)
+            if (bodyText.Length == 0)
             {
                 Group bodyGroup = match[0].Groups["body"];
                 if (bodyGroup.Success)
@@ -212,13 +219,28 @@ public class SendKeysParser : ISendKeysParser
         _groups.Add(new SendKeysParserGroup(modifierCharacters, bodyText, keyCode));
     }
 
+    /// <summary>
+    /// Gets the number of parsed groups.
+    /// </summary>
     public int GroupCount => _bodyTexts.Count;
 
-    public string[] Modifiers => [.. _groupModifiers];
+    /// <summary>
+    /// Gets the modifier characters for each parsed group.
+    /// </summary>
+    public IReadOnlyCollection<string> Modifiers => _groupModifiers.AsReadOnly();
 
-    public Keys[] EscapedKeys => [.. _escapedKeyCodes];
+    /// <summary>
+    /// Gets the escaped key for each parsed group, using <see cref="Keys.None"/> when absent.
+    /// </summary>
+    public IReadOnlyCollection<Keys> EscapedKeys => _escapedKeyCodes.AsReadOnly();
 
-    public string[] Text => [.. _bodyTexts];
+    /// <summary>
+    /// Gets the literal text for each parsed group.
+    /// </summary>
+    public IReadOnlyCollection<string> Text => _bodyTexts.AsReadOnly();
 
-    public ISendKeysParserGroup[] Groups => [.. _groups];
+    /// <summary>
+    /// Gets all parsed groups in their original order.
+    /// </summary>
+    public IReadOnlyList<ISendKeysParserGroup> Groups => _groups.AsReadOnly();
 }

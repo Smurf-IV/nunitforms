@@ -46,14 +46,14 @@ namespace NUnit.WinForms.Test;
 [TestFixture]
 public class RichTextBoxTest : NUnitFormTest
 {
-    public void oldhandler(string name, IntPtr hWnd, Form form)
+    public static void oldhandler(string name, IntPtr hWnd, Form form)
     {
         var mb = new MessageBoxTester(hWnd);
         Assert.AreEqual("Old", mb.Text);
         mb.ClickOk();
     }
 
-    public void newhandler(string name, IntPtr hWnd, Form form)
+    public static void newhandler(string name, IntPtr hWnd, Form form)
     {
         var mb = new MessageBoxTester(hWnd);
         Assert.AreEqual("New", mb.Text);
@@ -61,7 +61,7 @@ public class RichTextBoxTest : NUnitFormTest
     }
 
     [Test]
-    public void DataSetBinding()
+    public void A010_DataSetBinding()
     {
         var f = new TestForms.RichTextBoxDataSetBindingTestForm();
         f.Show();
@@ -74,7 +74,7 @@ public class RichTextBoxTest : NUnitFormTest
     }
 
     [Test]
-    public void DataSetBindingWithGenericPropertySetter()
+    public void A020_DataSetBindingWithGenericPropertySetter()
     {
         var f = new TestForms.RichTextBoxDataSetBindingTestForm();
         f.Show();
@@ -90,7 +90,7 @@ public class RichTextBoxTest : NUnitFormTest
     }
 
     [Test]
-    public void RichTextBox()
+    public void A030_RichTextBox()
     {
         var f = new TestForms.RichTextBoxTestForm();
         f.Show();

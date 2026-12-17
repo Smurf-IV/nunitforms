@@ -35,9 +35,23 @@ using System.Windows.Forms;
 
 namespace NUnit.WinForms.SendKey;
 
+/// <summary>
+/// Describes one group in a parsed SendKeys sequence.
+/// </summary>
 public interface ISendKeysParserGroup
 {
+    /// <summary>
+    /// Gets the modifier characters associated with the group.
+    /// </summary>
     string ModifierCharacters { get; }
+
+    /// <summary>
+    /// Gets the literal text associated with the group.
+    /// </summary>
     string Body { get; }
+
+    /// <summary>
+    /// Gets the escaped key represented by the group, or <see cref="Keys.None"/> when absent.
+    /// </summary>
     Keys EscapedKey { get; }
 }

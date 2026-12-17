@@ -36,27 +36,45 @@ using System.Windows.Forms;
 
 namespace NUnit.WinForms.Testers;
 
+/// <summary>
+/// Provides test operations for a Windows Forms splitter.
+/// </summary>
 public class SplitterTester : ControlTester<Splitter, SplitterTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="SplitterTester"/> class.
+    /// </summary>
     public SplitterTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="SplitterTester"/> class.
+    /// </summary>
     public SplitterTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="SplitterTester"/> class.
+    /// </summary>
     public SplitterTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="SplitterTester"/> class.
+    /// </summary>
     public SplitterTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="SplitterTester"/> class.
+    /// </summary>
     public SplitterTester(SplitterTester tester, int index)
         : base(tester, index)
     {

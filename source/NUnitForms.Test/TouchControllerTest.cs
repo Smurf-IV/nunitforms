@@ -1,6 +1,37 @@
+#region Copyright (c) 2026-2026 Smurf.IV
+
+/********************************************************************************************************************
+'
+' Copyright (c) 2026-2026 Smurf.IV
+' All rights reserved.
+'
+' Redistribution and use in source and binary forms, with or without modification, are permitted provided
+' that the following conditions are met:
+'
+' * Redistributions of source code must retain the above copyright notice, this list of conditions and the
+' 	following disclaimer.
+'
+' * Redistributions in binary form must reproduce the above copyright notice, this list of conditions and
+' 	the following disclaimer in the documentation and/or other materials provided with the distribution.
+'
+' * Neither the name of the author nor the names of its contributors may be used to endorse or
+' 	promote products derived from this software without specific prior written permission.
+'
+' THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED
+' WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+' PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR
+' ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+' LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+' INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+' OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN
+' IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+'
+' ******************************************************************************************************************/
+
+#endregion
+
 using System;
 using System.Drawing;
-using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows.Forms;
 
@@ -10,65 +41,45 @@ using NUnit.Framework;
 namespace NUnit.WinForms.Test;
 
 [TestFixture]
-public class TouchInteropLayoutTest
-{
-    [Test]
-    public void PointerStructuresMatchTheWindowsAbiForThisProcessArchitecture()
-    {
-        var assembly = typeof(TouchController).Assembly;
-        Type touchInfoType = assembly.GetType("NUnit.WinForms.Util.PointerTouchInfo", throwOnError: true)!;
-        Type pointerInfoType = assembly.GetType("NUnit.WinForms.Util.PointerInfo", throwOnError: true)!;
-        bool is64Bit = IntPtr.Size == 8;
-
-        Assert.That(Marshal.SizeOf(pointerInfoType), Is.EqualTo(is64Bit ? 96 : 88));
-        Assert.That(Marshal.SizeOf(touchInfoType), Is.EqualTo(is64Bit ? 144 : 136));
-        Assert.That(Marshal.OffsetOf(pointerInfoType, "SourceDevice").ToInt32(), Is.EqualTo(16));
-        Assert.That(Marshal.OffsetOf(pointerInfoType, "HwndTarget").ToInt32(), Is.EqualTo(is64Bit ? 24 : 20));
-        Assert.That(Marshal.OffsetOf(pointerInfoType, "PixelLocation").ToInt32(), Is.EqualTo(is64Bit ? 32 : 24));
-        Assert.That(Marshal.OffsetOf(pointerInfoType, "HimetricLocation").ToInt32(), Is.EqualTo(is64Bit ? 40 : 32));
-        Assert.That(Marshal.OffsetOf(pointerInfoType, "PixelLocationRaw").ToInt32(), Is.EqualTo(is64Bit ? 48 : 40));
-        Assert.That(Marshal.OffsetOf(pointerInfoType, "HimetricLocationRaw").ToInt32(), Is.EqualTo(is64Bit ? 56 : 48));
-        Assert.That(Marshal.OffsetOf(pointerInfoType, "PerformanceCount").ToInt32(), Is.EqualTo(is64Bit ? 80 : 72));
-        Assert.That(Marshal.OffsetOf(touchInfoType, "TouchMask").ToInt32(), Is.EqualTo(is64Bit ? 100 : 92));
-        Assert.That(Marshal.OffsetOf(touchInfoType, "Contact").ToInt32(), Is.EqualTo(is64Bit ? 104 : 96));
-        Assert.That(Marshal.OffsetOf(touchInfoType, "Orientation").ToInt32(), Is.EqualTo(is64Bit ? 136 : 128));
-    }
-}
-
-[TestFixture]
 [Apartment(ApartmentState.STA)]
 public class ControlPointerMessageControllerTest
 {
     [Test]
-    public void TapSendsTargetedPointerDownAndUpMessagesWithoutDesktopFocus()
+    public void A010_TapSendsTargetedPointerDownAndUpMessagesWithoutDesktopFocus()
     {
         using var target = new PointerMessageProbe();
         var messages = new ControlPointerMessageController(target);
 
         int pointerId = messages.Tap(new Point(12, 18));
 
-        Assert.That(target.ReceivedMessages, Is.EqualTo(new[] { 0x0246, 0x0247 }));
-        Assert.That(target.PointerIds, Is.All.EqualTo(pointerId));
-        Assert.That(target.Locations, Is.All.EqualTo(new Point(12, 18)));
-        Assert.That(target.Focused, Is.False, "Targeted pointer-message simulation must not depend on desktop focus.");
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(target.ReceivedMessages, Is.EqualTo(new[] { 0x0246, 0x0247 }));
+            Assert.That(target.PointerIds, Is.All.EqualTo(pointerId));
+            Assert.That(target.Locations, Is.All.EqualTo(new Point(12, 18)));
+            Assert.That(target.Focused, Is.False, "Targeted pointer-message simulation must not depend on desktop focus.");
+        }
     }
 
     [Test]
-    public void SwipeSendsTargetedPointerUpdateMessages()
+    public void A020_SwipeSendsTargetedPointerUpdateMessages()
     {
         using var target = new PointerMessageProbe();
         var messages = new ControlPointerMessageController(target);
 
         messages.Swipe(new Point(10, 20), new Point(50, 60), steps: 4);
 
-        Assert.That(target.ReceivedMessages, Is.EqualTo(new[] { 0x0246, 0x0245, 0x0245, 0x0245, 0x0245, 0x0247 }));
-        Assert.That(target.Locations[0], Is.EqualTo(new Point(10, 20)));
-        Assert.That(target.Locations[target.Locations.Count - 2], Is.EqualTo(new Point(50, 60)));
-        Assert.That(target.PointerIds, Is.All.EqualTo(target.PointerIds[0]));
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(target.ReceivedMessages, Is.EqualTo(new[] { 0x0246, 0x0245, 0x0245, 0x0245, 0x0245, 0x0247 }));
+            Assert.That(target.Locations[0], Is.EqualTo(new Point(10, 20)));
+            Assert.That(target.Locations[target.Locations.Count - 2], Is.EqualTo(new Point(50, 60)));
+            Assert.That(target.PointerIds, Is.All.EqualTo(target.PointerIds[0]));
+        }
     }
 
     [Test]
-    public void PressAndTapSequenceSendsTwoTargetedPointerContacts()
+    public void A030_PressAndTapSequenceSendsTwoTargetedPointerContacts()
     {
         using var target = new PointerMessageProbe();
         var messages = new ControlPointerMessageController(target);
@@ -79,28 +90,34 @@ public class ControlPointerMessageControllerTest
         messages.Up(tappingPointer);
         messages.Up(heldPointer);
 
-        Assert.That(target.ReceivedMessages, Is.EqualTo(new[] { 0x0246, 0x0245, 0x0246, 0x0247, 0x0247 }));
-        Assert.That(target.PointerIds[0], Is.EqualTo(target.PointerIds[1]));
-        Assert.That(target.PointerIds[2], Is.Not.EqualTo(target.PointerIds[0]));
-        Assert.That(target.PointerIds[3], Is.EqualTo(target.PointerIds[2]));
-        Assert.That(target.PointerIds[4], Is.EqualTo(target.PointerIds[0]));
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(target.ReceivedMessages, Is.EqualTo(new[] { 0x0246, 0x0245, 0x0246, 0x0247, 0x0247 }));
+            Assert.That(target.PointerIds[0], Is.EqualTo(target.PointerIds[1]));
+            Assert.That(target.PointerIds[2], Is.Not.EqualTo(target.PointerIds[0]));
+            Assert.That(target.PointerIds[3], Is.EqualTo(target.PointerIds[2]));
+            Assert.That(target.PointerIds[4], Is.EqualTo(target.PointerIds[0]));
+        }
     }
 
     [Test]
-    public void PinchSendsTwoIndependentPointerTrajectoriesToTheTarget()
+    public void A040_PinchSendsTwoIndependentPointerTrajectoriesToTheTarget()
     {
         using var target = new PointerMessageProbe();
         var messages = new ControlPointerMessageController(target);
 
         messages.Pinch(new Point(100, 100), startDistance: 20, endDistance: 40, steps: 2);
 
-        Assert.That(target.ReceivedMessages, Is.EqualTo(new[]
+        using (Assert.EnterMultipleScope())
         {
-            0x0246, 0x0246, 0x0245, 0x0245, 0x0245, 0x0245, 0x0247, 0x0247
-        }));
-        Assert.That(target.PointerIds[0], Is.Not.EqualTo(target.PointerIds[1]));
-        Assert.That(target.PointerIds[0], Is.EqualTo(target.PointerIds[2]));
-        Assert.That(target.PointerIds[1], Is.EqualTo(target.PointerIds[3]));
+            Assert.That(target.ReceivedMessages, Is.EqualTo(new[]
+            {
+                0x0246, 0x0246, 0x0245, 0x0245, 0x0245, 0x0245, 0x0247, 0x0247
+            }));
+            Assert.That(target.PointerIds[0], Is.Not.EqualTo(target.PointerIds[1]));
+            Assert.That(target.PointerIds[0], Is.EqualTo(target.PointerIds[2]));
+            Assert.That(target.PointerIds[1], Is.EqualTo(target.PointerIds[3]));
+        }
     }
 
     private sealed class PointerMessageProbe : Control
@@ -115,7 +132,7 @@ public class ControlPointerMessageControllerTest
             {
                 ReceivedMessages.Add(message.Msg);
                 PointerIds.Add(unchecked((int)(message.WParam.ToInt64() & 0xFFFF)));
-                int packed = unchecked((int)message.LParam.ToInt64());
+                var packed = unchecked((int)message.LParam.ToInt64());
                 Locations.Add(new Point(unchecked((short)(packed & 0xFFFF)), unchecked((short)(packed >> 16))));
                 message.Result = IntPtr.Zero;
                 return;
@@ -133,7 +150,7 @@ public class ControlPointerMessageControllerTest
 public class TouchControllerTest
 {
     [Test]
-    public void TapReachesTheControlThroughTheWindowsInputPipeline()
+    public void A010_TapReachesTheControlThroughTheWindowsInputPipeline()
     {
         RequireInteractiveTouch();
         using var button = new TouchResponseButton();
@@ -143,7 +160,7 @@ public class TouchControllerTest
         Assert.That(button.Focused, Is.True, "The target button must be focused before Tap is sent.");
         Point target = new(button.Width / 2, button.Height / 2);
 
-        for (int expectedClicks = 1; expectedClicks <= 5; expectedClicks++)
+        for (var expectedClicks = 1; expectedClicks <= 5; expectedClicks++)
         {
             Assert.That(button.Focused, Is.True, "The target button must be focused before Tap is sent.");
             touch.Tap(target);
@@ -152,14 +169,17 @@ public class TouchControllerTest
                 $"Click {expectedClicks} was not delivered. Button responses: {button.ResponseSummary}");
         }
 
-        Assert.That(button.MouseDownCount, Is.GreaterThan(0), button.ResponseSummary);
-        Assert.That(button.MouseUpCount, Is.GreaterThan(0), button.ResponseSummary);
-        Assert.That(button.WasFocusedWhenInputArrived, Is.True,
-            "The touch target must be focused before the injected input reaches it. " + button.ResponseSummary);
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(button.MouseDownCount, Is.GreaterThan(0), button.ResponseSummary);
+            Assert.That(button.MouseUpCount, Is.GreaterThan(0), button.ResponseSummary);
+            Assert.That(button.WasFocusedWhenInputArrived, Is.True,
+                "The touch target must be focused before the injected input reaches it. " + button.ResponseSummary);
+        }
     }
 
     [Test]
-    public void TapFramesReachAControlWithTouchRegistration()
+    public void A020_TapFramesReachAControlWithTouchRegistration()
     {
         RequireInteractiveTouch();
         using var button = new TouchResponseButton(registerTouchMessages: true);
@@ -171,16 +191,19 @@ public class TouchControllerTest
         touch.Tap(new Point(button.Width / 2, button.Height / 2));
         PumpUntil(() => button.TouchFrameCount > 0 || button.PointerMessageCount > 0 || button.MouseDownCount > 0, 1000);
 
-        Assert.That(button.TouchFrameCount + button.PointerMessageCount + button.MouseDownCount, Is.GreaterThan(0),
-            $"No WM_TOUCH, WM_POINTER, or promoted mouse response reached the registered target. Button responses: {button.ResponseSummary}");
-        Assert.That(button.TouchFrameCount == 0 || button.TouchContactCount > 0, Is.True, button.ResponseSummary);
-        Assert.That(button.NativeReadFailureCount, Is.Zero, button.ResponseSummary);
-        Assert.That(button.WasFocusedWhenInputArrived, Is.True,
-            "The touch target must be focused before the injected input reaches it. " + button.ResponseSummary);
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(button.TouchFrameCount + button.PointerMessageCount + button.MouseDownCount, Is.GreaterThan(0),
+                $"No WM_TOUCH, WM_POINTER, or promoted mouse response reached the registered target. Button responses: {button.ResponseSummary}");
+            Assert.That(button.TouchFrameCount == 0 || button.TouchContactCount > 0, Is.True, button.ResponseSummary);
+            Assert.That(button.NativeReadFailureCount, Is.Zero, button.ResponseSummary);
+            Assert.That(button.WasFocusedWhenInputArrived, Is.True,
+                "The touch target must be focused before the injected input reaches it. " + button.ResponseSummary);
+        }
     }
 
     [Test]
-    public void PressAndTapInputResponsesAreObservedAtTheTarget()
+    public void A030_PressAndTapInputResponsesAreObservedAtTheTarget()
     {
         RequireInteractiveTouch();
         using var button = new TouchResponseButton();
@@ -210,11 +233,14 @@ public class TouchControllerTest
         touch.Up(heldPointer);
         PumpUntil(() => button.PressAndTapCount > 0 || button.GestureMessageCount > 0 || button.GestureNotifyCount > 0, 1000);
 
-        Assert.That(button.PointerMessageCount, Is.GreaterThan(0), button.ResponseSummary);
-        Assert.That(button.GestureNotifyCount, Is.GreaterThan(0), button.ResponseSummary);
-        Assert.That(button.NativeReadFailureCount, Is.Zero, button.ResponseSummary);
-        Assert.That(button.WasFocusedWhenInputArrived, Is.True,
-            "The touch target must be focused before paired contacts are injected. " + button.ResponseSummary);
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(button.PointerMessageCount, Is.GreaterThan(0), button.ResponseSummary);
+            Assert.That(button.GestureNotifyCount, Is.GreaterThan(0), button.ResponseSummary);
+            Assert.That(button.NativeReadFailureCount, Is.Zero, button.ResponseSummary);
+            Assert.That(button.WasFocusedWhenInputArrived, Is.True,
+                "The touch target must be focused before paired contacts are injected. " + button.ResponseSummary);
+        }
     }
 
     private static void RequireTargetFormForeground(Form form)

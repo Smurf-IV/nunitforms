@@ -59,28 +59,28 @@ public class ToolStripMenuTest : NUnitFormTest
     }
 
     [Test]
-    public void InContainerMenu()
+    public void A010_InContainerMenu()
     {
         new ToolStripMenuItemTester("itemInContainerToolStripMenuItem").Click();
         Assert.AreEqual("itemInContainerToolStripMenuItem clicked", label1.Text);
     }
 
     [Test]
-    public void InPanelMenu()
+    public void A020_InPanelMenu()
     {
         new ToolStripMenuItemTester("itemInPanelToolStripMenuItem").Click();
         Assert.AreEqual("itemInPanelToolStripMenuItem clicked", label1.Text);
     }
 
     [Test]
-    public void MainMenuSubItem()
+    public void A030_MainMenuSubItem()
     {
         new ToolStripMenuItemTester("subItemToolStripMenuItem").Click();
         Assert.AreEqual("subItemToolStripMenuItem clicked", label1.Text);
     }
 
     [Test]
-    public void PlainMenu()
+    public void A040_PlainMenu()
     {
         new ToolStripMenuItemTester("itemToolStripMenuItem").Click();
         Assert.AreEqual("itemToolStripMenuItem clicked", label1.Text);

@@ -58,68 +58,68 @@ public class MainMenuTest : NUnitFormTest
     }
 
     [Test]
-    public void CantUseAmpsInName()
+    public void A010_CantUseAmpsInName()
     {
         Assert.Throws<NoSuchControlException>(() => ClickAndTest("Main.With &Alt Key"));
     }
 
     [Test]
-    public void CantUseDotInName()
+    public void A020_TrailingEllipsisIsPartOfMenuItemName()
     {
-        Assert.Throws<NoSuchControlException>(() => ClickAndTest("Main.With Dots..."));
+        ClickAndTest("Main.With Dots...");
     }
 
     [Test]
-    public void FormQualifiedMenuItem()
+    public void A030_FormQualifiedMenuItem()
     {
         ClickAndTest("MainMenuTestForm.MainMenu.Main.Item");
     }
 
     [Test]
-    public void FullyQualifiedMenuItem()
+    public void A040_FullyQualifiedMenuItem()
     {
         ClickAndTest("MainMenu.Main.Item");
     }
 
     [Test]
-    public void ItemWithAltKey()
+    public void A050_ItemWithAltKey()
     {
         ClickAndTest("Main.With Alt Key");
     }
 
     [Test]
-    public void ItemWithDot()
+    public void A060_ItemWithDot()
     {
         ClickAndTest("Main.With Dots");
     }
 
     [Test]
-    public void MenuPopup()
+    public void A070_MenuPopup()
     {
         new MenuItemTester("Main").Popup();
         Assert.AreEqual("shown", label.Text);
     }
 
     [Test]
-    public void PartiallyQualifiedSubMenuItem()
+    public void A080_PartiallyQualifiedSubMenuItem()
     {
         ClickAndTest("Sub Menu.Sub Menu Item");
     }
 
     [Test]
-    public void PlainMenu()
+    public void A090_PlainMenu()
     {
         ClickAndTest("Item");
     }
 
     [Test]
-    public void QualifiedMenu()
+    public void A100_QualifiedMenu()
     {
         ClickAndTest("Main.Item");
     }
 
     [Test]
-    public void SubMenuItem()
+    public void A110_SubMenuItem()
     {
         ClickAndTest("Sub Menu Item");
     }

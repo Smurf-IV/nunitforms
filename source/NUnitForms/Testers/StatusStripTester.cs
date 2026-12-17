@@ -37,32 +37,53 @@ using System.Windows.Forms;
 namespace NUnit.WinForms.Testers;
 
 
+/// <summary>
+/// Provides test operations for a Windows Forms status strip.
+/// </summary>
 public class StatusStripTester : ControlTester<StatusStrip, StatusStripTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="StatusStripTester"/> class.
+    /// </summary>
     public StatusStripTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="StatusStripTester"/> class.
+    /// </summary>
     public StatusStripTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="StatusStripTester"/> class.
+    /// </summary>
     public StatusStripTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="StatusStripTester"/> class.
+    /// </summary>
     public StatusStripTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="StatusStripTester"/> class.
+    /// </summary>
     public StatusStripTester(StatusStripTester tester, int index)
-        : base((ControlTester<StatusStrip, StatusStripTester>)tester, index)
+        : base(tester, index)
     {
     }
 
+    /// <summary>
+    /// Gets a tester for a status strip item with the specified name.
+    /// </summary>
     public ToolStripItemTester GetItem(string itemName)
     {
         return new ToolStripItemTester(itemName, Properties.FindForm());

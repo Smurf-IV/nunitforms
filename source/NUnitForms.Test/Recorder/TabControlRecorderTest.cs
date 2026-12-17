@@ -43,12 +43,12 @@ namespace NUnit.WinForms.Test.Recorder;
 public class TabControlRecorderTest : NUnitFormTest
 {
     [Test]
-    public void TabControlSelectIndex()
+    public void A010_TabControlSelectIndex()
     {
         var form = new TabControlTestForm();
         form.Show();
         var writer = new TestWriter(form);
-        Assert.AreEqual("", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
 
         var tabs = new TabControlTester("myTabs", form);
         tabs.SelectTab(1);

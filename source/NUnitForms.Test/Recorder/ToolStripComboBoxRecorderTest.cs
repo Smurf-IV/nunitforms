@@ -42,12 +42,12 @@ namespace NUnit.WinForms.Test.Recorder;
 public class ToolStripComboBoxRecorderTest : NUnitFormTest
 {
     [Test]
-    public void ToolStripComboBoxEnter()
+    public void A010_ToolStripComboBoxEnter()
     {
         using var form = new TestForms.ToolStripComboBoxTestForm();
         form.Show();
         var writer = new TestWriter(form);
-        Assert.AreEqual("", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
 
         var comboBox = new ToolStripComboBoxTester("toolStripComboBox1", form);
         //doing 2 of these tests the collapsing processor.
@@ -68,13 +68,13 @@ public void Test()
     }
 
     [Test]
-    public void ToolStripComboBoxEnterAndSelect()
+    public void A020_ToolStripComboBoxEnterAndSelect()
     {
         using var form = new TestForms.ToolStripComboBoxTestForm();
         form.Show();
         var writer = new TestWriter(form);
 
-        Assert.AreEqual("", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
 
         var comboBox = new ToolStripComboBoxTester("toolStripComboBox1", form);
         //doing 2 of these tests the collapsing processor.
@@ -99,12 +99,12 @@ public void Test()
     }
 
     [Test]
-    public void ToolStripComboBoxSelect()
+    public void A030_ToolStripComboBoxSelect()
     {
         using var form = new TestForms.ToolStripComboBoxTestForm();
         form.Show();
         var writer = new TestWriter(form);
-        Assert.AreEqual("", writer.Test);
+        Assert.AreEqual(string.Empty, writer.Test);
 
         var comboBox = new ToolStripComboBoxTester("toolStripComboBox1", form);
         //doing 2 of these tests the collapsing processor.
@@ -120,6 +120,33 @@ public void Test()
 
 	toolStripComboBox1.Select(1); //two
 	toolStripComboBox1.Select(2); //three
+
+}",
+            writer.Test);
+    }
+
+    [Test]
+    public void A040_MenuToolStripComboBoxDropDown()
+    {
+        using var form = new TestForms.ToolStripComboBoxTestForm();
+        form.Show();
+        var writer = new TestWriter(form);
+
+        var comboBox = new ToolStripComboBoxTester("toolStripComboBox2", form);
+        comboBox.ShowDropDown();
+        comboBox.Select(1);
+        comboBox.HideDropDown();
+
+        Assert.AreEqual(
+            @"[Test]
+public void Test()
+{
+
+	ToolStripComboBoxTester toolStripComboBox2 = new ToolStripComboBoxTester(""toolStripComboBox2"");
+
+	toolStripComboBox2.ShowDropDown();
+	toolStripComboBox2.Select(1); //Two
+	toolStripComboBox2.HideDropDown();
 
 }",
             writer.Test);

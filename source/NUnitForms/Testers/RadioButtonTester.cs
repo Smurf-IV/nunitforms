@@ -43,25 +43,40 @@ namespace NUnit.WinForms.Testers;
 /// whether a RadioButton is checked.</remarks>
 public class RadioButtonTester : ControlTester<RadioButton, RadioButtonTester>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="RadioButtonTester"/> class.
+    /// </summary>
     public RadioButtonTester()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="RadioButtonTester"/> class.
+    /// </summary>
     public RadioButtonTester(string name, Form form)
         : base(name, form)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="RadioButtonTester"/> class.
+    /// </summary>
     public RadioButtonTester(string name, string formName)
         : base(name, formName)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="RadioButtonTester"/> class.
+    /// </summary>
     public RadioButtonTester(string name)
         : base(name)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="RadioButtonTester"/> class.
+    /// </summary>
     public RadioButtonTester(RadioButtonTester tester, int index)
         : base((ControlTester<RadioButton, RadioButtonTester>)tester, index)
     {
