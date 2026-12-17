@@ -31,7 +31,9 @@
 #endregion
 
 using System;
+using System.IO;
 using System.Linq;
+using System.Threading;
 using System.Windows.Forms;
 
 using NUnit.Framework;
@@ -47,7 +49,7 @@ public class AppFormTest
     [Test]
     public void A010_LoadAssemblyPopulatesSelectorWithFormsAndOpensSelection()
     {
-        using var app = new AppForm();
+        using var app = new NonCreatingAppForm();
 
         app.LoadAssemblies(new[] { typeof(AppForm).Assembly.Location });
 
@@ -55,7 +57,8 @@ public class AppFormTest
         using (Assert.EnterMultipleScope())
         {
             Assert.That(selector.Items.Cast<Type>(), Does.Contain(typeof(AppForm)));
-            Assert.That(selector.SelectedItem, Is.EqualTo(typeof(AppForm)));
+            Assert.That(selector.Items.Cast<Type>(), Does.Contain(typeof(NUnit.WinForms.ScreenCapture.MainForm)));
+            Assert.That(selector.SelectedItem, Is.EqualTo(selector.Items[0]));
         }
     }
 
@@ -70,5 +73,58 @@ public class AppFormTest
 
         Assert.That(fileMenu.DropDownItems.OfType<ToolStripMenuItem>().Select(item => item.Text),
             Does.Contain("Load"));
+    }
+
+    [Test]
+    [Apartment(ApartmentState.STA)]
+    public void A030_ShownPromptsToLoadAssembly()
+    {
+        using var app = new PromptingAppForm();
+
+        app.Show();
+        Application.DoEvents();
+
+        Assert.That(app.LoadDialogShown, Is.True);
+        Assert.That(app.LoadDialogFilter, Does.Contain("*.dll"));
+        Assert.That(app.LoadDialogFilter, Does.Contain("*.exe"));
+    }
+
+    [Test]
+    public void A040_AppHostResolvesToAdjacentManagedAssembly()
+    {
+        string directory = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(directory);
+        string appHostPath = Path.Combine(directory, "Target.exe");
+        string managedAssemblyPath = Path.Combine(directory, "Target.dll");
+
+        try
+        {
+            File.WriteAllBytes(appHostPath, Array.Empty<byte>());
+            File.WriteAllBytes(managedAssemblyPath, Array.Empty<byte>());
+
+            Assert.That(AppForm.ResolveAssemblyPath(appHostPath), Is.EqualTo(managedAssemblyPath));
+        }
+        finally
+        {
+            Directory.Delete(directory, recursive: true);
+        }
+    }
+
+    private sealed class PromptingAppForm : AppForm
+    {
+        public bool LoadDialogShown { get; private set; }
+        public string? LoadDialogFilter { get; private set; }
+
+        protected override DialogResult ShowLoadDialog(OpenFileDialog dialog)
+        {
+            LoadDialogShown = true;
+            LoadDialogFilter = dialog.Filter;
+            return DialogResult.Cancel;
+        }
+    }
+
+    private sealed class NonCreatingAppForm : AppForm
+    {
+        protected override Form CreateForm(Type selectedType) => new();
     }
 }

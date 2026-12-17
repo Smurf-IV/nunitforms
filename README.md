@@ -123,7 +123,7 @@
     - Legacy modal handlers now match a form’s caption when its name does not match, without changing existing name-based behavior. 
 - ✅ Non supported winform controls will be guarded (For backward compatibility)
 - ✅ [NUnitForms Recorder Application](./doc/Recorder.Application.md)
-    - ✅ The recorder is a Windows Forms utility for turning interactions with a sample form into NUnit test code.
+    - ✅ The recorder is a Windows Forms utility for turning interactions with a sample form into NUnit test code. #41
 - ✅ Add missing tests for
 - ✅ Create class and add tests to cover deprecated/removed controls: #1
     - `ContainerControlTester`
@@ -165,7 +165,7 @@
     - `UserControlTester`
     - `VScrollBarTester`
     - `WebBrowserTester`
-- [-] Investigate the Sourceforge (Now GitHub) issues and see if they can be fixed (Or if they are even worth fixing)
+- ✅ Investigate the Sourceforge (Now GitHub) issues and see if they can be fixed (Or if they are even worth fixing)
 - ✅ Add Windows touch injection support through `TouchController` for taps, holds, swipes, pinches, and rotations
 
 #### Touch and gesture testing

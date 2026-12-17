@@ -59,7 +59,16 @@ public partial class AppForm : Form
     public AppForm()
     {
         InitializeComponent();
+        Shown += AppForm_Shown;
     }
+
+    /// <summary>
+    /// Displays the assembly picker used to load a target form assembly.
+    /// </summary>
+    /// <param name="dialog">The dialog used to select the assembly.</param>
+    /// <returns>The result of the dialog.</returns>
+    protected virtual DialogResult ShowLoadDialog(OpenFileDialog dialog)
+        => dialog.ShowDialog(this);
 
     private void Load_Click(object sender, EventArgs e)
     {
@@ -73,7 +82,7 @@ public partial class AppForm : Form
             RestoreDirectory = true
         };
 
-        if (ofd.ShowDialog(this) == DialogResult.OK)
+        if (ShowLoadDialog(ofd) == DialogResult.OK)
         {
             try
             {
@@ -86,6 +95,9 @@ public partial class AppForm : Form
         }
     }
 
+    private void AppForm_Shown(object? sender, EventArgs e)
+        => Load_Click(this, e);
+
     internal void LoadAssemblies(IEnumerable<string> fileNames)
     {
         if (fileNames == null)
@@ -95,7 +107,7 @@ public partial class AppForm : Form
 
         foreach (string fileName in fileNames)
         {
-            loadedAssemblies.Add(Assembly.LoadFrom(fileName));
+            LoadAssemblyAndDependencies(ResolveAssemblyPath(fileName));
         }
 
         Type[] formTypes = loadedAssemblies
@@ -131,6 +143,47 @@ public partial class AppForm : Form
         }
 
         combo.SelectedIndex = 0;
+    }
+
+    internal static string ResolveAssemblyPath(string fileName)
+    {
+        if (!string.Equals(Path.GetExtension(fileName), ".exe", StringComparison.OrdinalIgnoreCase)
+            || !File.Exists(fileName))
+        {
+            return fileName;
+        }
+
+        string managedAssemblyPath = Path.ChangeExtension(fileName, ".dll");
+        return File.Exists(managedAssemblyPath) ? managedAssemblyPath : fileName;
+    }
+
+    private void LoadAssemblyAndDependencies(string fileName)
+    {
+        Assembly assembly = Assembly.LoadFrom(fileName);
+        if (!loadedAssemblies.Add(assembly))
+        {
+            return;
+        }
+
+        string? directory = Path.GetDirectoryName(assembly.Location);
+        if (string.IsNullOrEmpty(directory))
+        {
+            return;
+        }
+
+        foreach (AssemblyName reference in assembly.GetReferencedAssemblies())
+        {
+            if (string.IsNullOrEmpty(reference.Name))
+            {
+                continue;
+            }
+
+            string dependencyPath = Path.Combine(directory, reference.Name + ".dll");
+            if (File.Exists(dependencyPath))
+            {
+                LoadAssemblyAndDependencies(dependencyPath);
+            }
+        }
     }
 
     private static IEnumerable<Type> GetLoadableTypes(Assembly assembly)
@@ -169,7 +222,7 @@ public partial class AppForm : Form
             return;
         }
 
-        Form selectedForm = new FormFactory().New(selectedType);
+        Form selectedForm = CreateForm(selectedType);
         CloseSelectedForm();
         form = selectedForm;
         textBox.Clear();
@@ -180,6 +233,14 @@ public partial class AppForm : Form
         handler ??= UpdateTests;
         writer.TestChanged += handler;
     }
+
+    /// <summary>
+    /// Creates an instance of the selected form.
+    /// </summary>
+    /// <param name="selectedType">The type of form to create.</param>
+    /// <returns>The created form.</returns>
+    protected virtual Form CreateForm(Type selectedType)
+        => new FormFactory().New(selectedType);
 
     private void CloseSelectedForm()
     {

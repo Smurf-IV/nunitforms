@@ -52,10 +52,24 @@
              Constructs a new <see cref="T:NUnitForms.Recorder.AppForm"/>.
             </summary>
         </member>
+        <member name="M:NUnitForms.Recorder.AppForm.ShowLoadDialog(System.Windows.Forms.OpenFileDialog)">
+            <summary>
+            Displays the assembly picker used to load a target form assembly.
+            </summary>
+            <param name="dialog">The dialog used to select the assembly.</param>
+            <returns>The result of the dialog.</returns>
+        </member>
         <member name="M:NUnitForms.Recorder.AppForm.UpdateTests(System.Object,System.EventArgs)">
             <summary>
             Updates the displayed test text when the recorded test changes.
             </summary>
+        </member>
+        <member name="M:NUnitForms.Recorder.AppForm.CreateForm(System.Type)">
+            <summary>
+            Creates an instance of the selected form.
+            </summary>
+            <param name="selectedType">The type of form to create.</param>
+            <returns>The created form.</returns>
         </member>
         <member name="M:NUnitForms.Recorder.AppForm.Dispose(System.Boolean)">
             <summary>
