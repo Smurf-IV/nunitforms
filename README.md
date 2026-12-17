@@ -48,7 +48,7 @@
   - [2026-11-16 - V3.Beta](#2026-11-16---v3beta)
     - [⛓️‍💥Breaking Changes](#breaking-changes)
     - [Work done](#work-done)
-  - [2026-12-## V4.Beta](#2026-12--v4beta)
+  - [2026-12-17 V4.Beta](#2026-12-17-v4beta)
     - [⛓️‍💥Breaking Changes](#breaking-changes-1)
   - [Work Done](#work-done-1)
   - [Version x - ideas 💡](#version-x---ideas-)
@@ -104,7 +104,7 @@
 
 ----
 
-## 2026-12-## V4
+## 2026-12-17 V4
 
 ### ⛓️‍💥Breaking Changes
 
@@ -186,7 +186,7 @@ This requires a visible form on an interactive Windows desktop; injection is not
 
 - [ ] Use latest V5.x NUnit only
 - [ ] Drop TFM 4.6.x and be 4.8.x only
-- [ ] Drop .Net 6 and be >= .Net 8 (Skip 9)
+- [ ] Drop .Net 6 and .Net 8
 - [ ] Investigate the Sourceforge (Now GitHub) issues and see if they can be fixed (Or if they are even worth fixing)
 - [ ] Convert SourceForge Discussions / Help into GitHub Discussions (If possible)
 
