@@ -110,6 +110,20 @@ public class AppFormTest
         }
     }
 
+    [Test]
+    [Apartment(ApartmentState.STA)]
+    public void A050_SelectingFormWithMultipleConstructorsOpensIt()
+    {
+        using var app = new ObservingAppForm();
+        var selector = app.Controls.Find("combo", true).OfType<ComboBox>().Single();
+        selector.Items.Add(typeof(MultiConstructorForm));
+
+        Assert.DoesNotThrow(() => selector.SelectedIndex = 0);
+
+        Assert.That(app.OpenedForm, Is.TypeOf<MultiConstructorForm>());
+        Assert.That(((MultiConstructorForm)app.OpenedForm!).UsedParameterlessConstructor, Is.True);
+    }
+
     private sealed class PromptingAppForm : AppForm
     {
         public bool LoadDialogShown { get; private set; }
@@ -126,5 +140,31 @@ public class AppFormTest
     private sealed class NonCreatingAppForm : AppForm
     {
         protected override Form CreateForm(Type selectedType) => new();
+    }
+
+    private sealed class ObservingAppForm : AppForm
+    {
+        public Form? OpenedForm { get; private set; }
+
+        protected override Form CreateForm(Type selectedType)
+        {
+            OpenedForm = base.CreateForm(selectedType);
+            return OpenedForm;
+        }
+    }
+
+    private sealed class MultiConstructorForm : Form
+    {
+        public MultiConstructorForm()
+        {
+            UsedParameterlessConstructor = true;
+        }
+
+        public MultiConstructorForm(string value)
+        {
+            throw new InvalidOperationException(value);
+        }
+
+        public bool UsedParameterlessConstructor { get; }
     }
 }

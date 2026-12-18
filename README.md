@@ -195,4 +195,6 @@ This requires a visible form on an interactive Windows desktop; injection is not
 ## Version x - ideas 💡
 
 - [ ] Investigate "Recorder Application" and see if it can be fixed (Or if it is even worth fixing)
+    - [ ] [Feature] Add VB.net Scripting feature to recorder #4
+    - [ ] [Feature] New Recorder design project #9
 - [ ] More ideas to be added later, Please suggest... ;-)
