@@ -145,7 +145,7 @@ public class NUnitFormTest
     }
 
     /// <summary>
-    /// Shorter version of ModalFormHandler without the form argument; meant for dialogs.
+    /// Shorter version of ModalFormHandler or the class ModalFormTester without the form argument; meant for dialogs.
     /// </summary>
     public DialogBoxHandler? DialogBoxHandler
     {
@@ -287,60 +287,60 @@ public class NUnitFormTest
     // Deprecated modal handling interface
 
     /// <summary>
-    /// Unreliable. Deprecated in favor of ModalFormHandler/ModalDialogHandler.
+    /// Unreliable. Deprecated in favor of the delegate NunitFormTest.ModalFormHandler or the class ModalFormTester or the class ModalFormTester
     /// </summary>
-    [Obsolete("Unreliable. Deprecated in favor of ModalFormHandler/ModalDialogHandler.")]
+    [Obsolete("Unreliable. Deprecated in favor of the delegate NunitFormTest.ModalFormHandler or the class ModalFormTester.")]
     protected void ExpectFileDialog(string modalHandler)
         => ExpectModal(FileDialogTester.InitialFileDialogName, modalHandler);
 
     /// <summary>
-    /// Unreliable. Deprecated in favor of ModalFormHandler/ModalDialogHandler.
+    /// Unreliable. Deprecated in favor of the delegate NunitFormTest.ModalFormHandler or the class ModalFormTester.
     /// </summary>
-    [Obsolete("Unreliable. Deprecated in favor of ModalFormHandler/ModalDialogHandler.")]
+    [Obsolete("Unreliable. Deprecated in favor of the delegate NunitFormTest.ModalFormHandler or the class ModalFormTester.")]
     protected void ExpectFileDialog(string modalHandler, bool expected)
         => ExpectModal(FileDialogTester.InitialFileDialogName, modalHandler, expected);
 
     /// <summary>
-    /// Unreliable. Deprecated in favor of ModalFormHandler/ModalDialogHandler.
+    /// Unreliable. Deprecated in favor of the delegate NunitFormTest.ModalFormHandler or the class ModalFormTester.
     /// </summary>
-    [Obsolete("Unreliable. Deprecated in favor of ModalFormHandler/ModalDialogHandler.")]
+    [Obsolete("Unreliable. Deprecated in favor of the delegate NunitFormTest.ModalFormHandler or the class ModalFormTester.")]
     protected void ExpectFileDialog(ModalFormActivated handler)
         => modal.ExpectModal(FileDialogTester.InitialFileDialogName, handler, true);
 
     /// <summary>
-    /// Unreliable. Deprecated in favor of ModalFormHandler/ModalDialogHandler.
+    /// Unreliable. Deprecated in favor of the delegate NunitFormTest.ModalFormHandler or the class ModalFormTester.
     /// </summary>
-    [Obsolete("Unreliable. Deprecated in favor of ModalFormHandler/ModalDialogHandler.")]
+    [Obsolete("Unreliable. Deprecated in favor of the delegate NunitFormTest.ModalFormHandler or the class ModalFormTester.")]
     protected void ExpectFileDialog(ModalFormActivated handler, bool expected)
         => modal.ExpectModal(FileDialogTester.InitialFileDialogName, handler, expected);
 
     /// <summary>
-    /// Deprecated in favor of ModalFormHandler/ModalDialogHandler.
+    /// Deprecated in favor of the delegate NunitFormTest.ModalFormHandler or the class ModalFormTester.
     /// </summary>
-    [Obsolete("Deprecated in favor of ModalFormHandler/ModalDialogHandler.")]
+    [Obsolete("Deprecated in favor of the delegate NunitFormTest.ModalFormHandler or the class ModalFormTester.")]
     protected void ExpectModal(string name, ModalFormActivated handler)
         => modal.ExpectModal(name, handler, true);
 
     /// <summary>
-    /// Deprecated in favor of ModalFormHandler/ModalDialogHandler.
+    /// Deprecated in favor of the delegate NunitFormTest.ModalFormHandler or the class ModalFormTester.
     /// </summary>
-    [Obsolete("Deprecated in favor of ModalFormHandler/ModalDialogHandler.")]
+    [Obsolete("Deprecated in favor of the delegate NunitFormTest.ModalFormHandler or the class ModalFormTester.")]
     protected void ExpectModal(string name, ModalFormActivated handler, bool expected)
         => modal.ExpectModal(name, handler, expected);
 
     /// <summary>
-    /// Deprecated in favor of ModalFormHandler/ModalDialogHandler.
+    /// Deprecated in favor of the delegate NunitFormTest.ModalFormHandler or the class ModalFormTester.
     /// </summary>
-    [Obsolete("Deprecated in favor of ModalFormHandler/ModalDialogHandler.")]
+    [Obsolete("Deprecated in favor of the delegate NunitFormTest.ModalFormHandler or the class ModalFormTester.")]
     protected void ExpectModal(string name, string handlerName, bool expected)
         => ExpectModal(name,
             (ModalFormActivated)Delegate.CreateDelegate(typeof(ModalFormActivated), this, handlerName),
             expected);
 
     /// <summary>
-    /// Deprecated in favor of ModalFormHandler/ModalDialogHandler.
+    /// Deprecated in favor of the delegate NunitFormTest.ModalFormHandler or the class ModalFormTester.
     /// </summary>
-    [Obsolete("Deprecated in favor of ModalFormHandler/ModalDialogHandler.")]
+    [Obsolete("Deprecated in favor of the delegate NunitFormTest.ModalFormHandler or the class ModalFormTester.")]
     protected void ExpectModal(string name, string handlerName)
         => ExpectModal(name, handlerName, true);
 }
