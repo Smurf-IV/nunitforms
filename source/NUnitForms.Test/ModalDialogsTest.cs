@@ -52,6 +52,16 @@ public class ModalDialogsTest : NUnitFormTest
         Assert.AreEqual(DialogResult.OK, messageBox.DialogResult);
     }
 
+    public void EmptyCaptionMessageBoxHandler()
+    {
+#pragma warning disable CS0618 // This test covers the legacy title-based lookup for an empty caption.
+        var messageBox = new MessageBoxTester("");
+#pragma warning restore CS0618
+        Assert.AreEqual("", messageBox.Title);
+        Assert.AreEqual("test", messageBox.Text);
+        messageBox.ClickOk();
+    }
+
     public static void MessageBoxCancelHandler(string name, IntPtr hWnd)
     {
         var messageBox = new MessageBoxTester(hWnd);
@@ -114,6 +124,17 @@ public class ModalDialogsTest : NUnitFormTest
     {
         DialogBoxHandler = MessageBoxOkHandler;
         Assert.AreEqual(DialogResult.OK, MessageBox.Show("test string", "caption"));
+    }
+
+    [Test]
+    public void A035_TestMessageBoxWithEmptyCaption()
+    {
+#pragma warning disable CS0618 // This test covers the legacy title-based modal expectation.
+        ExpectModal("", "EmptyCaptionMessageBoxHandler");
+#pragma warning restore CS0618
+
+        Assert.AreEqual(DialogResult.OK,
+            MessageBox.Show("test", "", MessageBoxButtons.OK, MessageBoxIcon.Warning));
     }
 
     [Test]

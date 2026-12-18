@@ -342,6 +342,11 @@ public class ModalFormTester : IDisposable
     [Obsolete]
     public void ExpectModal(string name, ModalFormActivated handler, bool expected)
     {
+        if (name.Length == 0)
+        {
+            name = "Unnamed";
+        }
+
         FormHandler = Adapter;
         handlers[name] = new Handler(_ => ((Delegate)handler).DynamicInvoke(), (expected ? 1 : 0), name);
     }
