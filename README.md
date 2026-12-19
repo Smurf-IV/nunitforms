@@ -169,6 +169,7 @@
     - Added `TimerTest` coverage demonstrating WinForms timer testing with NUnitFormTest and a bounded message pump.
 - ✅ Investigate the Sourceforge (Now GitHub) issues and see if they can be fixed (Or if they are even worth fixing)
 - ✅ Add Windows touch injection support through `TouchController` for taps, holds, swipes, pinches, and rotations
+- ✅ Added `FormFinder` methods to find forms by `AccessibleName`, retaining existing name-based behavior. Added regression tests for single and multiple matches, missing results, and ambiguous results.
 
 #### Touch and gesture testing
 

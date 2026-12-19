@@ -51,12 +51,12 @@ public class FormFinder
 
     private List<Form>? _forms;
 
-    private string? _name;
+    private Func<Form, bool>? _formMatches;
 
     private int FindMatchingForms(IntPtr hwnd, IntPtr lParam)
     {
         if (Form.FromHandle(hwnd) is Form theForm 
-            && (_name == null || theForm.Name == _name))
+            && (_formMatches == null || _formMatches(theForm)))
         {
             _forms!.Add(theForm);
         }
@@ -69,11 +69,22 @@ public class FormFinder
     /// <param name="formName">The name of the form to search for.</param>
     /// <returns>the FormCollection of all found forms.</returns>
     public List<Form> FindAll(string? formName)
+        => FindAllMatching(formName == null ? null : form => form.Name == formName);
+
+    /// <summary>
+    /// Finds all of the forms with a specified accessible name.
+    /// </summary>
+    /// <param name="accessibleName">The accessible name of the forms to search for.</param>
+    /// <returns>The forms with the specified accessible name.</returns>
+    public List<Form> FindAllByAccessibleName(string? accessibleName)
+        => FindAllMatching(form => form.AccessibleName == accessibleName);
+
+    private List<Form> FindAllMatching(Func<Form, bool>? formMatches)
     {
         lock (_findLock)
         {
             _forms = [];
-            _name = formName;
+            _formMatches = formMatches;
             IntPtr desktop = Win32.GetDesktopWindow();
             Win32.EnumChildWindows(desktop, FindMatchingForms, IntPtr.Zero);
             return _forms;
@@ -97,6 +108,28 @@ public class FormFinder
         {
             0 => ThrowHelper.ThrowNoSuchControlException<Form>($"Could not find form with name '{formName}'"),
             > 1 => ThrowHelper.ThrowAmbiguousNameException<Form>($"Found too many forms with the name '{formName}'"),
+            _ => list[0]
+        };
+    }
+
+    /// <summary>
+    /// Finds one form with the specified accessible name.
+    /// </summary>
+    /// <param name="accessibleName">The accessible name of the form to search for.</param>
+    /// <returns>The form it finds.</returns>
+    /// <exception cref="NoSuchControlException">
+    /// Thrown if there are no forms with the specified accessible name.
+    /// </exception>
+    /// <exception cref="AmbiguousNameException">
+    /// Thrown if there is more than one form with the specified accessible name.
+    /// </exception>
+    public Form FindByAccessibleName(string? accessibleName)
+    {
+        List<Form> list = FindAllByAccessibleName(accessibleName);
+        return list.Count switch
+        {
+            0 => ThrowHelper.ThrowNoSuchControlException<Form>($"Could not find form with accessible name '{accessibleName}'"),
+            > 1 => ThrowHelper.ThrowAmbiguousNameException<Form>($"Found too many forms with the accessible name '{accessibleName}'"),
             _ => list[0]
         };
     }

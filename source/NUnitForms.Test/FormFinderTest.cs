@@ -51,10 +51,14 @@ public class FormFinderTest : NUnitFormTest
         finder = new FormFinder();
     }
 
-    private static Form ShowNewForm(string name)
+    private static Form ShowNewForm(string name, string? accessibleName = null)
     {
         var form = new Form();
         form.Name = name;
+        if (accessibleName != null)
+        {
+            form.AccessibleName = accessibleName;
+        }
         form.Show();
         return form;
     }
@@ -125,5 +129,48 @@ public class FormFinderTest : NUnitFormTest
         Assert.AreEqual(2, found.Count);
         Assert.IsTrue(found.Contains(one));
         Assert.IsTrue(found.Contains(two));
+    }
+
+    [Test]
+    public void A080_FindOneFormByAccessibleName()
+    {
+        Form form = ShowNewForm("form", "accessible-form");
+
+        Form found = finder.FindByAccessibleName("accessible-form");
+
+        Assert.AreSame(form, found);
+    }
+
+    [Test]
+    public void A090_FindAllFormsByAccessibleName()
+    {
+        Form one = ShowNewForm("form", "accessible-form");
+        Form two = ShowNewForm("form2", "accessible-form");
+        ShowNewForm("form3", "another-accessible-form");
+
+        List<Form> found = finder.FindAllByAccessibleName("accessible-form");
+
+        Assert.That(found, Has.Count.EqualTo(2));
+        Assert.That(found, Does.Contain(one));
+        Assert.That(found, Does.Contain(two));
+    }
+
+    [Test]
+    public void A100_FindOneFormByAccessibleNameWhenThereAreNone()
+    {
+        var ex = Assert.Throws<NoSuchControlException>(() => finder.FindByAccessibleName("missing"));
+
+        Assert.That(ex.Message, Does.Contain("Could not find form with accessible name 'missing'"));
+    }
+
+    [Test]
+    public void A110_FindOneFormByAccessibleNameWhenThereAreTwo()
+    {
+        ShowNewForm("form", "accessible-form");
+        ShowNewForm("form2", "accessible-form");
+
+        var ex = Assert.Throws<AmbiguousNameException>(() => finder.FindByAccessibleName("accessible-form"));
+
+        Assert.That(ex.Message, Does.Contain("Found too many forms with the accessible name 'accessible-form'"));
     }
 }

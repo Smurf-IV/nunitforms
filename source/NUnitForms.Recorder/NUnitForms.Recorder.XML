@@ -250,11 +250,6 @@
             Initializes a new instance of the <see cref="T:NUnitForms.Recorder.ControlRecorder"/> class.
             </summary>
         </member>
-        <member name="M:NUnitForms.Recorder.ControlRecorder.PropertyAssert(System.Object,System.EventArgs)">
-            <summary>
-            Records a property assertion for the control that owns the context menu.
-            </summary>
-        </member>
         <member name="T:NUnitForms.Recorder.Definition">
             <summary>
              This class represents a C# variable initialization.
@@ -549,27 +544,6 @@
         <member name="M:NUnitForms.Recorder.Listener.OnEvent(System.Type,System.Object,NUnitForms.Recorder.Action)">
             <summary>
             Raises the <see cref="E:NUnitForms.Recorder.Listener.Event"/> event with the recorded action.
-            </summary>
-        </member>
-        <member name="T:NUnitForms.Recorder.MenuItemRecorder">
-            <summary>
-            Records click events from legacy Windows Forms menu items.
-            </summary>
-        </member>
-        <member name="M:NUnitForms.Recorder.MenuItemRecorder.#ctor(NUnitForms.Recorder.Listener)">
-            <summary>
-            Initializes a new instance of the <see cref="T:NUnitForms.Recorder.MenuItemRecorder"/> class.
-            </summary>
-        </member>
-        <member name="P:NUnitForms.Recorder.MenuItemRecorder.RecorderType">
-            <inheritdoc />
-        </member>
-        <member name="P:NUnitForms.Recorder.MenuItemRecorder.TesterType">
-            <inheritdoc />
-        </member>
-        <member name="M:NUnitForms.Recorder.MenuItemRecorder.Click(System.Object,System.EventArgs)">
-            <summary>
-            Records a menu item click.
             </summary>
         </member>
         <member name="T:NUnitForms.Recorder.PropertyAssertAction">
@@ -977,11 +951,6 @@
         <member name="M:NUnitForms.Recorder.ToolStripRecorder.#ctor(NUnitForms.Recorder.Listener)">
             <summary>
             Initializes a new instance of the <see cref="T:NUnitForms.Recorder.ToolStripRecorder"/> class.
-            </summary>
-        </member>
-        <member name="M:NUnitForms.Recorder.ToolStripRecorder.PropertyAssert(System.Object,System.EventArgs)">
-            <summary>
-            Records a property assertion for the control that owns the context menu.
             </summary>
         </member>
         <member name="T:NUnitForms.Recorder.ToolStripSplitButtonRecorder">
