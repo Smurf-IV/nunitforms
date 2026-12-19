@@ -48,7 +48,8 @@ public class ToolbarTest : NUnitFormTest
     private ToolBarTester toolbarTest;
 
 
-    public override void Setup()
+    [SetUp]
+    public void SetUp()
     {
         new ToolbarTestForm().Show();
         labelToolbarSelection = new LabelTester("labelToolbarSelection");

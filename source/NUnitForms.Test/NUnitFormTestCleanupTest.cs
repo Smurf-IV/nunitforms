@@ -31,6 +31,7 @@
 #endregion
 
 using System.Collections.Generic;
+using System.Threading;
 using System.Windows.Forms;
 
 using NUnit.Framework;
@@ -63,5 +64,42 @@ public class NUnitFormTestCleanupTest
     private sealed class KeepAliveForm(bool keepAlive) : Form, IKeepAlive
     {
         public bool KeepAlive => keepAlive;
+    }
+}
+
+[TestFixture]
+[Apartment(ApartmentState.STA)]
+public class NUnitFormTestLifecycleTest : NUnitFormTest
+{
+    private bool firstSetupRan;
+    private bool secondSetupRan;
+    private bool firstTearDownRan;
+    private bool secondTearDownRan;
+
+    [SetUp]
+    public void FirstUserSetup() => firstSetupRan = true;
+
+    [SetUp]
+    public void SecondUserSetup() => secondSetupRan = true;
+
+    [Test]
+    public void MultipleAttributedSetupMethodsRunAlongsideNUnitFormTestSetup()
+    {
+        Assert.That(firstSetupRan, Is.True);
+        Assert.That(secondSetupRan, Is.True);
+        Assert.That(Keyboard, Is.Not.Null);
+    }
+
+    [TearDown]
+    public void FirstUserTearDown() => firstTearDownRan = true;
+
+    [TearDown]
+    public void SecondUserTearDown() => secondTearDownRan = true;
+
+    [OneTimeTearDown]
+    public void MultipleAttributedTeardownMethodsRan()
+    {
+        Assert.That(firstTearDownRan, Is.True);
+        Assert.That(secondTearDownRan, Is.True);
     }
 }

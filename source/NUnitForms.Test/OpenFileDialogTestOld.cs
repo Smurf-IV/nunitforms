@@ -51,9 +51,9 @@ public class OpenFileDialogTestOld : NUnitFormTest
     ///<summary>
     /// Sets up this test by showing a new OpenFileDialogTestForm form.
     ///</summary>
-    public override void Setup()
+    [SetUp]
+    public void SetUp()
     {
-        base.Setup();
         new TestForms.OpenFileDialogTestForm().Show();
     }
 

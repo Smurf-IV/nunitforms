@@ -48,7 +48,8 @@ public class NumericControlsTest : NUnitFormTest
     private ScrollBarTester genericScroll = null!;
     private LabelTester label = null!;
 
-    public override void Setup()
+    [SetUp]
+    public void SetUp()
     {
         new NumericControlsTestForm().Show();
         numeric = new NumericUpDownTester("myNumeric");

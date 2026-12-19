@@ -7,6 +7,7 @@
 - `SendKeysParser` now return a `IReadOnlyList<ISendKeysParserGroup>` for the `Groups` property
 - Changed the modal listener to report a managed form’s caption (Form.Text) rather than its class name (Form.Name).
 - Removal of `NUnitFormsAssertTest` and `NUnitFormsAssertionTest`
+- Drop the provision in `NUnitFormTest` for invoking user setup/teardown overrides; NUnit supports multiple `[SetUp]` and `[TearDown]` methods.
 
 ### Work done
 

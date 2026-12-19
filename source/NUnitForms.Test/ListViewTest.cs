@@ -45,18 +45,17 @@ public class ListViewTest : NUnitFormTest
 
     private ListViewTester? listViewDetails;
 
-    public override void Setup()
+    [SetUp]
+    public void SetUp()
     {
-        base.Setup();
         listViewForm = new ListViewTestForm();
         listViewDetails = new ListViewTester("listViewDetails", listViewForm);
     }
 
     [TearDown]
-    public override void TearDown()
+    public void CleanUp()
     {
         listViewForm?.Dispose();
-        base.TearDown();
     }
 
     private ListViewItem[] ColorList()

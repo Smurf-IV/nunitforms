@@ -48,7 +48,8 @@ public class InputControlsTest : NUnitFormTest
     private PrintPreviewControlTester printPreview = null!;
     private LabelTester label = null!;
 
-    public override void Setup()
+    [SetUp]
+    public void SetUp()
     {
         new InputControlsTestForm().Show();
         masked = new MaskedTextBoxTester("myMasked");

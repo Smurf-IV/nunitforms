@@ -47,7 +47,8 @@ public class TabControlTest : NUnitFormTest
 
     private ButtonTester button;
 
-    public override void Setup()
+    [SetUp]
+    public void SetUp()
     {
         new TabControlTestForm().Show();
         myTabs = new TabControlTester("myTabs");

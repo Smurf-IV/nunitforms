@@ -43,7 +43,8 @@ public class ToolStripButtonTest : NUnitFormTest
 {
     private readonly LabelTester label1 = new("label1");
 
-    public override void Setup()
+    [SetUp]
+    public void SetUp()
     {
         new TestForms.ToolStripButtonTestForm().Show();
     }

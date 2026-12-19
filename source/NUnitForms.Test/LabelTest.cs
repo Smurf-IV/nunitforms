@@ -43,7 +43,8 @@ public class LabelTest : NUnitFormTest
 {
     private LabelTester label;
 
-    public override void Setup()
+    [SetUp]
+    public void SetUp()
     {
         label = new LabelTester("myLabel");
         new LabelTestForm().Show();

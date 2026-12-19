@@ -48,7 +48,8 @@ public class ButtonTest : NUnitFormTest
 
     private ButtonTester button;
 
-    public override void Setup()
+    [SetUp]
+    public void SetUp()
     {
         new ButtonTestForm().Show();
         button = new ButtonTester("myButton");

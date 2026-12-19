@@ -46,7 +46,8 @@ public class ContextMenuTest : NUnitFormTest
 {
     private LabelTester label;
 
-    public override void Setup()
+    [SetUp]
+    public void SetUp()
     {
         new ContextMenuTestForm().Show();
         label = new LabelTester("myCounterLabel");

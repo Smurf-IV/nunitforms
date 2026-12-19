@@ -46,7 +46,8 @@ public class MainMenuTest : NUnitFormTest
 {
     private readonly LabelTester label = new("label");
 
-    public override void Setup()
+    [SetUp]
+    public void SetUp()
     {
         new MainMenuTestForm().Show();
     }

@@ -42,7 +42,8 @@ namespace NUnit.WinForms.Test;
 [TestFixture]
 public class DynamicControlsTest : NUnitFormTest
 {
-    public override void Setup()
+    [SetUp]
+    public void SetUp()
     {
         new DynamicControlsTestForm().Show();
     }

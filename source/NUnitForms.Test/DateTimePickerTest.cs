@@ -44,7 +44,8 @@ public class DateTimePickerTest : NUnitFormTest
     private DateTimePickerTester datePicker = null!;
     private LabelTester label = null!;
 
-    public override void Setup()
+    [SetUp]
+    public void SetUp()
     {
         new DateTimePickerTestForm().Show();
         datePicker = new DateTimePickerTester("myDatePicker");

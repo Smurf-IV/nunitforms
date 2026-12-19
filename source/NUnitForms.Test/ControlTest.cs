@@ -51,7 +51,8 @@ public class ControlTest : NUnitFormTest
 {
     private ControlTester label;
 
-    public override void Setup()
+    [SetUp]
+    public void SetUp()
     {
         new LabelTestForm().Show();
         label = new ControlTester("myLabel");

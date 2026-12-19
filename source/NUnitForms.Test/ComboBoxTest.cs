@@ -43,7 +43,8 @@ public class ComboBoxTest : NUnitFormTest
 {
     private ComboBoxTester box;
 
-    public override void Setup()
+    [SetUp]
+    public void SetUp()
     {
         new ComboBoxTestForm().Show();
         box = new ComboBoxTester("myComboBox");

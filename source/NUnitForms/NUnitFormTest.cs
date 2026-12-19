@@ -57,8 +57,8 @@ namespace NUnit.WinForms;
 /// class also provides easy access to keyboard and mouse controllers.  It has a method that allows
 /// you to set up a handler for modal dialog boxes.  It allows your tests to run on a separate 
 /// (usually hidden) desktop so that they are faster and do not interfere with your normal desktop
-/// activity.  If you want custom setup and teardown behavior, you should override the virtual 
-/// Setup and TearDown methods.  Do not use the setup and teardown attributes in your child class.
+/// activity.  Use NUnit's SetUp and TearDown attributes for custom setup and teardown behavior.
+/// Multiple attributed lifecycle methods are supported.
 /// </remarks>
 public class NUnitFormTest
 {
@@ -190,31 +190,18 @@ public class NUnitFormTest
         // System.Windows.Forms.SendKeys can be unreliable (especially on hidden desktops)
         keyboard = new KeyboardController(new SendKeysFactory(new SendKeysParserFactory(), new SendKeyboardInput()));
         GetMessageHook.InstallHook();
-        Setup();
     }
 
-    /// <summary>
-    /// Override this Setup method if you have custom behavior to execute before each test
-    /// in your fixture.
-    /// </summary>
-    public virtual void Setup()
-    {
-        // ??
-    }
 
     /// <summary>
-    /// This method is called by NUnit after each test runs.  If you have custom
-    /// behavior to run after each test, then override the TearDown method and do
-    /// it there.  That method is called at the beginning of this one.
-    /// You should not need to do anything with it.  Do not call it.
-    /// If you do call it, call it as the last thing you do in your test.
+    /// This method is called by NUnit after each test to verify modal handlers and clean up
+    /// forms and other NUnitForms resources. Do not call it directly.
     /// </summary>
     [TearDown]
     public void Verify()
     {
         try
         {
-            TearDown();
             GetMessageHook.RemoveHook();
 
             if (!modal.HasPendingModernHandler)
@@ -275,14 +262,6 @@ public class NUnitFormTest
         }
     }
 
-    /// <summary>
-    /// Override this TearDown method if you have custom behavior to execute after each test
-    /// in your fixture.
-    /// </summary>
-    public virtual void TearDown()
-    {
-        // https://github.com/Smurf-IV/nunitforms/issues/3
-    }
 
     // Deprecated modal handling interface
 

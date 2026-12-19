@@ -46,17 +46,17 @@ public class CheckedListBoxTest : NUnitFormTest
 
     private CheckedListBoxTester? checkedListBox;
 
-    public override void Setup()
+    [SetUp]
+    public void SetUp()
     {
         checkedListForm = new CheckedListBoxTestForm();
         checkedListBox = new CheckedListBoxTester("checkedListBox", checkedListForm);
     }
 
     [TearDown]
-    public override void TearDown()
+    public void CleanUp()
     {
         checkedListForm?.Dispose();
-        base.TearDown();
     }
 
     private void FillListBox()

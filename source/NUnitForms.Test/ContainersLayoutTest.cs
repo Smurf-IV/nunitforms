@@ -49,7 +49,8 @@ public class ContainersLayoutTest : NUnitFormTest
     private ContainerControlTester containerControl = null!;
     private ScrollableControlTester scrollableControl = null!;
 
-    public override void Setup()
+    [SetUp]
+    public void SetUp()
     {
         new ContainersLayoutTestForm().Show();
         splitContainer = new SplitContainerTester("mySplitContainer");

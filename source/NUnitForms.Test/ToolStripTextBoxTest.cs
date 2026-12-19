@@ -48,7 +48,8 @@ public class ToolStripTextBoxTest : NUnitFormTest
     ///<summary>
     /// Sets up this test.
     ///</summary>
-    public override void Setup()
+    [SetUp]
+    public void SetUp()
     {
         new ToolStripTextBoxForm().Show();
     }

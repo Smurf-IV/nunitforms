@@ -52,20 +52,18 @@ public class SaveFileDialogTest : NUnitFormTest
     private string? _dialogFileName;
     private TestForms.SaveFileDialogTestForm form;
 
-    public override void Setup()
+    [SetUp]
+    public void SetUp()
     {
-        base.Setup();
-
         form = new TestForms.SaveFileDialogTestForm();
         form.Show();
     }
 
     [TearDown]
-    public override void TearDown()
+    public void CleanUp()
     {
         form.Close();
         form.Dispose();
-        base.TearDown();
     }
 
 

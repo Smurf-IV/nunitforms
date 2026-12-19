@@ -45,7 +45,8 @@ public class FormFinderTest : NUnitFormTest
 {
     private FormFinder finder;
 
-    public override void Setup()
+    [SetUp]
+    public void SetUp()
     {
         finder = new FormFinder();
     }

@@ -56,7 +56,8 @@ public class ToolStripExtendedTest : NUnitFormTest
     private ToolStripContainerTester container = null!;
     private LabelTester outputLabel = null!;
 
-    public override void Setup()
+    [SetUp]
+    public void SetUp()
     {
         new ToolStripExtendedTestForm().Show();
         toolStrip = new ToolStripTester("myToolStrip");

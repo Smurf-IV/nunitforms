@@ -46,7 +46,8 @@ public class CheckBoxTest : NUnitFormTest
 
     private LabelTester label;
 
-    public override void Setup()
+    [SetUp]
+    public void SetUp()
     {
         new CheckBoxTestForm().Show();
         checkBox = new CheckBoxTester("myCheckBox");

@@ -46,7 +46,8 @@ public class TreeViewTest : NUnitFormTest
 
     private LabelTester label;
 
-    public override void Setup()
+    [SetUp]
+    public void SetUp()
     {
         new TreeViewTestForm().Show();
         tree = new TreeViewTester("myTree");

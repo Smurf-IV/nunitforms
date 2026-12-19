@@ -47,7 +47,8 @@ public class DataGridTest : NUnitFormTest
     private DataGridTester grid = null!;
     private LabelTester label = null!;
 
-    public override void Setup()
+    [SetUp]
+    public void SetUp()
     {
         var form = new DataGridTestForm();
         form.Show();

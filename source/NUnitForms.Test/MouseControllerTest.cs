@@ -63,18 +63,18 @@ public class MouseControllerTest : NUnitFormTest
 
     private Form CurrentForm;
 
-    public override void Setup()
+    [SetUp]
+    public void SetUp()
     {
         CurrentForm = new TextBoxTestForm();
         CurrentForm.Show();
     }
 
     [TearDown]
-    public override void TearDown()
+    public void CleanUp()
     {
         Mouse.Dispose();
         CurrentForm?.Dispose();
-        base.TearDown();
     }
 
     public override bool DisplayHidden => true;

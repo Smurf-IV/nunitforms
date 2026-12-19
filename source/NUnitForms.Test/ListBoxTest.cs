@@ -48,7 +48,8 @@ namespace NUnit.WinForms.Test;
 [TestFixture]
 public class ListBoxTest : NUnitFormTest
 {
-    public override void Setup()
+    [SetUp]
+    public void SetUp()
     {
         new ListBoxTestForm().Show();
     }

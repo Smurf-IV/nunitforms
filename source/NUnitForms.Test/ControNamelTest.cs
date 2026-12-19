@@ -42,7 +42,8 @@ namespace NUnit.WinForms.Test;
 [TestFixture]
 public class ControlNameTest : NUnitFormTest
 {
-    public override void Setup()
+    [SetUp]
+    public void SetUp()
     {
         new TestForms.AmbiguousNameForm().Show();
     }

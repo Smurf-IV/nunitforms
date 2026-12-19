@@ -47,7 +47,8 @@ public class ToolStripContainerTest : NUnitFormTest
     private ToolStripItemTester tsb;
     private ToolStripItemTester tsl;
 
-    public override void Setup()
+    [SetUp]
+    public void SetUp()
     {
         new ToolStripContainerTestForm().Show();
         button = new ButtonTester("b1");

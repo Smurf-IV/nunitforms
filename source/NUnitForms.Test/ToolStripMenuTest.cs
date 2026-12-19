@@ -44,7 +44,8 @@ public class ToolStripMenuTest : NUnitFormTest
     private Form? form;
     private LabelTester? label1;
 
-    public override void Setup()
+    [SetUp]
+    public void SetUp()
     {
         form = new ToolStripMenuTestForm();
         form.Show();
@@ -52,10 +53,9 @@ public class ToolStripMenuTest : NUnitFormTest
     }
 
     [TearDown]
-    public override void TearDown()
+    public void CleanUp()
     {
         form?.Dispose();
-        base.TearDown();
     }
 
     [Test]
