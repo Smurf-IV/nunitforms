@@ -104,7 +104,7 @@
 
 ----
 
-## 2026-12-17 V4
+## 2026-12-## V4
 
 ### ⛓️‍💥Breaking Changes
 
@@ -165,6 +165,7 @@
     - `UserControlTester`
     - `VScrollBarTester`
     - `WebBrowserTester`
+    - Added `TimerTest` coverage demonstrating WinForms timer testing with NUnitFormTest and a bounded message pump.
 - ✅ Investigate the Sourceforge (Now GitHub) issues and see if they can be fixed (Or if they are even worth fixing)
 - ✅ Add Windows touch injection support through `TouchController` for taps, holds, swipes, pinches, and rotations
 
