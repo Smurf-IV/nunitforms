@@ -1,4 +1,4 @@
-﻿# 2026-12-## V4
+﻿# 2026-12-19 V4
 
 ## ⛓️‍💥Breaking Changes
 
@@ -19,6 +19,7 @@
 - ✅ Add Windows touch injection support through `TouchController` for taps, holds, swipes, pinches, and rotations
 - ✅ Add missing tests for:
 - ✅ Create class and add tests to cover deprecated/removed controls:
+    - `CommonDialogTest`
     - `ContainerControlTester`
     - `ContextMenuStripTester`
     - `DataGridTester`

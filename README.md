@@ -104,7 +104,7 @@
 
 ----
 
-## 2026-12-## V4
+## 2026-12-19 V4
 
 ### ⛓️‍💥Breaking Changes
 
@@ -127,6 +127,7 @@
     - ✅ The recorder is a Windows Forms utility for turning interactions with a sample form into NUnit test code. #41
 - ✅ Add missing tests for
 - ✅ Create class and add tests to cover deprecated/removed controls: #1
+    - `CommonDialogTest`
     - `ContainerControlTester`
     - `ContextMenuStripTester`
     - `DataGridTester`
@@ -188,10 +189,8 @@ This requires a visible form on an interactive Windows desktop; injection is not
 ### V5.x
 
 - [ ] Use latest V5.x NUnit only
-- [ ] Drop TFM 4.6.x and be 4.8.x only
+- [ ] Drop TFM 4.6.x and Use 4.8.x only
 - [ ] Drop .Net 6 and .Net 8
-- [ ] Investigate the Sourceforge (Now GitHub) issues and see if they can be fixed (Or if they are even worth fixing)
-- [ ] Convert SourceForge Discussions / Help into GitHub Discussions (If possible)
 
 ----
 
