@@ -40,7 +40,7 @@ namespace NUnit.WinForms.Testers;
 /// <summary>
 /// A ControlTester for testing Toolbars.  
 /// </summary>
-public partial class ToolBarTester : ControlTester<ToolBar, ToolBarTester>
+public class ToolBarTester : ControlTester<ToolBar, ToolBarTester>
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="ToolBarTester"/> class.

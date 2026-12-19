@@ -39,7 +39,7 @@ namespace NUnit.WinForms.Testers;
 /// <summary>
 /// Provides test access to a Windows Forms ToolStrip control.
 /// </summary>
-public partial class ToolStripTester : ControlTester<ToolStrip, ToolStripTester>
+public class ToolStripTester : ControlTester<ToolStrip, ToolStripTester>
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="ToolStripTester"/> class.

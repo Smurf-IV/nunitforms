@@ -38,7 +38,7 @@ namespace NUnit.WinForms.Testers;
 /// <summary>
 /// A ToolStripItem tester for testing ToolStripSplitButtons.
 /// </summary>
-public partial class ToolStripSplitButtonTester :
+public class ToolStripSplitButtonTester :
     ToolStripItemTester<ToolStripSplitButton, ToolStripSplitButtonTester>
 {
     /// <summary>

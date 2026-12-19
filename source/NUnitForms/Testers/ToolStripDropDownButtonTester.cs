@@ -38,7 +38,7 @@ namespace NUnit.WinForms.Testers;
 /// <summary>
 /// A ToolStripItem tester for testing DropDownButtons.
 /// </summary>
-public partial class ToolStripDropDownButtonTester :
+public class ToolStripDropDownButtonTester :
     ToolStripItemTester<ToolStripDropDownButton, ToolStripDropDownButtonTester>
 {
     /// <summary>

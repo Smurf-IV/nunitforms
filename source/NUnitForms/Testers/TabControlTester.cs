@@ -41,7 +41,7 @@ namespace NUnit.WinForms.Testers;
 /// </summary>
 /// <remarks>
 /// There is a convenience method for selecting a specified tab.</remarks>
-public partial class TabControlTester : ControlTester<TabControl, TabControlTester>
+public class TabControlTester : ControlTester<TabControl, TabControlTester>
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="TabControlTester"/> class.

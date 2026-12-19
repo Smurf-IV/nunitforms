@@ -40,7 +40,7 @@ namespace NUnit.WinForms.Testers;
 /// </summary>
 /// <remarks>
 /// There is a convenience method for entering text into a text box.</remarks>
-public partial class TextBoxTester : ControlTester<TextBox, TextBoxTester>
+public class TextBoxTester : ControlTester<TextBox, TextBoxTester>
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="TextBoxTester"/> class.

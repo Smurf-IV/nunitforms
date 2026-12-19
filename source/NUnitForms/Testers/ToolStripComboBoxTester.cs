@@ -39,7 +39,7 @@ namespace NUnit.WinForms.Testers;
 /// <summary>
 /// A Component tester for testing ToolStripComboBoxes.
 /// </summary>
-public partial class ToolStripComboBoxTester : ToolStripItemTester<ToolStripComboBox, ToolStripComboBoxTester>
+public class ToolStripComboBoxTester : ToolStripItemTester<ToolStripComboBox, ToolStripComboBoxTester>
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="ToolStripComboBoxTester"/> class.

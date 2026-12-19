@@ -38,7 +38,7 @@ namespace NUnit.WinForms.Testers;
 /// <summary>
 /// Provides test operations for a Windows Forms tool strip text box.
 /// </summary>
-public partial class ToolStripTextBoxTester : ToolStripItemTester<ToolStripTextBox, ToolStripTextBoxTester>
+public class ToolStripTextBoxTester : ToolStripItemTester<ToolStripTextBox, ToolStripTextBoxTester>
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="ToolStripTextBoxTester"/> class.

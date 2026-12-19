@@ -41,7 +41,7 @@ namespace NUnit.WinForms.Testers;
 /// </summary>
 /// <remarks>
 /// There is a convenience method for selecting a node in the tree.</remarks>
-public partial class TreeViewTester : ControlTester<TreeView, TreeViewTester>
+public class TreeViewTester : ControlTester<TreeView, TreeViewTester>
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="TreeViewTester"/> class.

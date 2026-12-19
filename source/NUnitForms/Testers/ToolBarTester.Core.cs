@@ -10,7 +10,7 @@ namespace NUnit.WinForms.Testers;
 /// <summary>
 /// Provides test operations for a legacy toolbar represented by a tool strip.
 /// </summary>
-public partial class ToolBarTester : ControlTester<ToolStrip, ToolBarTester>
+public class ToolBarTester : ControlTester<ToolStrip, ToolBarTester>
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="ToolBarTester"/> class.
