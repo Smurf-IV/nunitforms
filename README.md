@@ -185,7 +185,7 @@ This requires a visible form on an interactive Windows desktop; injection is not
 
 ----
 
-## V5.x - 2027 
+## V5.x - 2027
 
 ### ⛓️‍💥Breaking Changes
 
@@ -196,8 +196,18 @@ This requires a visible form on an interactive Windows desktop; injection is not
 
 - ✅ Use V5.0 NUnit only
 - ✅ Drop .Net 6 and .Net 8 (Skip 9)
-- [ ] Investigate WebView
-- [ ] Investigate WebView2
+- [x] Support `Form` [asynchronous scenarios](https://learn.microsoft.com/en-us/dotnet/desktop/winforms/whats-new/net90?googsrc=ai-uk#async-forms)
+    - Regression coverage exercises `ShowAsync` and `ShowDialogAsync`; modeless tests require a live WinForms message loop and `WindowsFormsSynchronizationContext`.
+- [ ] .NET 9 has added `ToolStripItem.SelectedChanged`, which can be used to detect when a menu item is highlighted.
+- [ ] Investigate handlers for thirdparty controls (If have "free editions" - not just trials):
+    - [x] Telerik WinForms Controls - nope trial! (Maybe accessible via NuGet/Visual Studio Toolbox integration)
+    - [x] DevExpress WinForms Controls - nope trial!
+    - [x] <https://www.infragistics.com/> - nope trial!
+    - [ ] The community edition of Syncfusion - complex to gain the "free license" (Maybe accessible via NuGet/Visual Studio Toolbox integration)
+    - [x] ComponentOne WinForms Controls - nope trial!
+    - [ ] Krypton-Suite Standard-Toolkit
+    - [ ] ReaLTaiizor WinForms Controls
+    - [ ] AntdUI Winform interface library based on the Ant Design
 
 ----
 

@@ -60,7 +60,7 @@
 		<Title>NUnit.WinForms</Title>
 		<PackageId>NUnit.WinForms</PackageId>
 		<RepositoryType>git</RepositoryType>
-		<Copyright>NUnitForms Copyright ©  2003-2007, Luke T. Maxon : Then NUnit.WinForms 2026-2026 © Smurf-IV</Copyright>
+		<Copyright>NUnitForms Copyright © 2003-2011, Luke T. Maxon : Then as NUnit.WinForms 2026-2026 © Smurf-IV</Copyright>
 		<PackageProjectUrl>https://github.com/Smurf-IV/Excel_PRIME</PackageProjectUrl>
 		<RepositoryUrl>https://github.com/Smurf-IV/Excel_PRIME</RepositoryUrl>
 		<PackageTags>csharp;nunit;winforms;nunitforms;netcore;Test</PackageTags>

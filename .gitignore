@@ -252,3 +252,4 @@ paket-files/
 *.sln.iml
 /.localpilot
 /.junie
+/source/NUnitForms.Test/tools
