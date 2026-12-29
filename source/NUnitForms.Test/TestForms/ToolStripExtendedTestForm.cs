@@ -1,8 +1,8 @@
-#region Copyright (c) 2026-2026 Smurf.IV
+#region Copyright (c) 2026-2027 Smurf.IV
 
 /********************************************************************************************************************
 '
-' Modernisation 2026-2026 Smurf.IV
+' Modernisation 2026-2027 Smurf.IV
 ' All rights reserved.
 '
 ' Redistribution and use in source and binary forms, with or without modification, are permitted provided
@@ -100,6 +100,9 @@ public class ToolStripExtendedTestForm : Form
         myFileMenu.Name = "myFileMenu";
         myFileMenu.Text = "File";
         myFileMenu.Click += (s, e) => myOutputLabel.Text = "FileMenuClicked";
+#if NET9_0_OR_GREATER
+        myFileMenu.SelectedChanged += (s, e) => myOutputLabel.Text = myFileMenu.Selected ? "FileMenuSelected" : "FileMenuDeselected";
+#endif
         myMenuStrip.Items.Add(myFileMenu);
 
         myContextMenu.Name = "myContextMenu";

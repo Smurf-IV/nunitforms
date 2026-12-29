@@ -1,8 +1,8 @@
-#region Copyright (c) 2026-2026 Smurf.IV
+#region Copyright (c) 2026-2027 Smurf.IV
 
 /********************************************************************************************************************
 '
-' Modernisation 2026-2026 Smurf.IV
+' Modernisation 2026-2027 Smurf.IV
 ' All rights reserved.
 '
 ' Redistribution and use in source and binary forms, with or without modification, are permitted provided
@@ -115,4 +115,17 @@ public class ToolStripExtendedTest : NUnitFormTest
         Assert.IsNotNull(container.Properties.BottomToolStripPanel);
         Assert.IsNotNull(container.Properties.ContentPanel);
     }
+
+#if NET9_0_OR_GREATER
+    [Test]
+    public void A050_MenuItemSelectionChangesAreHandled()
+    {
+        ToolStripMenuItemTester fileItem = menuStrip.GetMenuItem("myFileMenu");
+
+        fileItem.Properties.Select();
+
+        Assert.That(fileItem.Properties.Selected, Is.True);
+        Assert.AreEqual("FileMenuSelected", outputLabel.Text);
+    }
+#endif
 }

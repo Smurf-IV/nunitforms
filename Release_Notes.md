@@ -11,6 +11,7 @@
 - ✅ Support `Form` [asynchronous scenarios](https://learn.microsoft.com/en-us/dotnet/desktop/winforms/whats-new/net90?googsrc=ai-uk#async-forms)
     - Regression coverage exercises `ShowAsync` and `ShowDialogAsync`; modeless tests require a live WinForms message loop and `WindowsFormsSynchronizationContext`.
 - ✅ Add some "Missed Coverage" gaps tests.
+- ✅ .NET 9 has added `ToolStripItem.SelectedChanged`, which can be used to detect when a menu item is highlighted.
 
 
 ----
