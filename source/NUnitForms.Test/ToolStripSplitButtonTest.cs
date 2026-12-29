@@ -52,4 +52,22 @@ public class ToolStripSplitButtonTest : NUnitFormTest
         tester.Click();
         Assert.IsTrue(label.Text == "toolStripSplitButton1 clicked");
     }
+
+    [Test]
+    public void A020_DoubleClickEventsAreRaised()
+    {
+        using var form = new TestForms.ToolStripSplitButtonTestForm();
+        form.Show();
+        var tester = new ToolStripSplitButtonTester("toolStripSplitButton1", form);
+        var doubleClickCount = 0;
+        var buttonDoubleClickCount = 0;
+        tester.Properties.DoubleClick += (_, _) => ++doubleClickCount;
+        tester.Properties.ButtonDoubleClick += (_, _) => ++buttonDoubleClickCount;
+
+        tester.DoubleClick();
+        tester.ButtonDoubleClick();
+
+        Assert.AreEqual(1, doubleClickCount);
+        Assert.AreEqual(1, buttonDoubleClickCount);
+    }
 }

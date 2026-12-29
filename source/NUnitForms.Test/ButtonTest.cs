@@ -99,4 +99,23 @@ public class ButtonTest : NUnitFormTest
         button.FireEvent("Click", EventArgs.Empty);
         Assert.AreEqual("1", label.Text);
     }
+
+    [Test]
+    public void A070_DoubleClick_RaisesDoubleClickEvent()
+    {
+        var doubleClickCount = 0;
+        button.Properties.DoubleClick += (_, _) => ++doubleClickCount;
+
+        button.DoubleClick();
+
+        Assert.AreEqual(1, doubleClickCount);
+    }
+
+    [Test]
+    public void A080_DoubleClick_ThrowsException_IfNotVisible()
+    {
+        button.Properties.Visible = false;
+
+        Assert.Throws<ControlNotVisibleException>(() => button.DoubleClick());
+    }
 }

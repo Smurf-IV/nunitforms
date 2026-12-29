@@ -264,6 +264,30 @@ public class MouseControllerTest : NUnitFormTest
     }
 
     [Test]
+    public void A051_DoubleClickingAtPoint()
+    {
+        var textBox = new TextBoxTester("myTextBox", CurrentForm);
+        textBox.Properties.DoubleClick += OnDoubleClick;
+        doubleClick = 0;
+        Mouse.UseOn(textBox);
+        Mouse.DoubleClick(new PointF(1, 3));
+
+        Assert.AreEqual(1, doubleClick);
+    }
+
+    [Test]
+    public void A052_DoubleClickingAtDefaultPosition()
+    {
+        var textBox = new TextBoxTester("myTextBox", CurrentForm);
+        textBox.Properties.DoubleClick += OnDoubleClick;
+        doubleClick = 0;
+        Mouse.UseOn(textBox);
+        Mouse.DoubleClick();
+
+        Assert.AreEqual(1, doubleClick);
+    }
+
+    [Test]
     public void A060_DragEmpty()
     {
         using var formTester = new FormTester(CurrentForm.Name);

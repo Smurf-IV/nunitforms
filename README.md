@@ -196,7 +196,7 @@ This requires a visible form on an interactive Windows desktop; injection is not
 
 - ✅ Use V5.0 NUnit only
 - ✅ Drop .Net 6 and .Net 8 (Skip 9)
-- [x] Support `Form` [asynchronous scenarios](https://learn.microsoft.com/en-us/dotnet/desktop/winforms/whats-new/net90?googsrc=ai-uk#async-forms)
+- ✅ Support `Form` [asynchronous scenarios](https://learn.microsoft.com/en-us/dotnet/desktop/winforms/whats-new/net90?googsrc=ai-uk#async-forms)
     - Regression coverage exercises `ShowAsync` and `ShowDialogAsync`; modeless tests require a live WinForms message loop and `WindowsFormsSynchronizationContext`.
 - [ ] .NET 9 has added `ToolStripItem.SelectedChanged`, which can be used to detect when a menu item is highlighted.
 - [ ] Investigate handlers for thirdparty controls (If have "free editions" - not just trials):
