@@ -1,9 +1,9 @@
-#region Copyright (c) 2003-2005, Luke T. Maxon : 2026-2026 Smurf.IV
+#region Copyright (c) 2003-2005, Luke T. Maxon : 2026-2027 Smurf.IV
 
 /********************************************************************************************************************
 '
 ' Copyright (c) 2003-2005, Luke T. Maxon
-' Modernisation 2026-2026 Smurf.IV
+' Modernisation 2026-2027 Smurf.IV
 ' All rights reserved.
 ' 
 ' Redistribution and use in source and binary forms, with or without modification, are permitted provided
@@ -60,7 +60,7 @@ namespace NUnit.WinForms;
 /// activity.  Use NUnit's SetUp and TearDown attributes for custom setup and teardown behavior.
 /// Multiple attributed lifecycle methods are supported.
 /// </remarks>
-public class NUnitFormTest
+public class NUnitFormTest : IDisposable
 {
     // In newer WinForms (e.g., .NET 10), the backing field for UserInteractive may be renamed/removed.
     // Probe known internal names and fall back gracefully if none are present.
@@ -72,7 +72,8 @@ public class NUnitFormTest
     private ModalFormTester modal;
     private MouseController? mouse;
 
-    private Desktop testDesktop;
+    private Desktop? testDesktop;
+    private bool disposed;
 
     /// <summary>
     /// True if the modal handlers for this test have been verified; else false.
@@ -107,6 +108,67 @@ public class NUnitFormTest
             string? useHiddenDesktop = Environment.GetEnvironmentVariable("UseHiddenDesktop");
             return useHiddenDesktop != null
                    && useHiddenDesktop.Equals("TRUE", StringComparison.InvariantCultureIgnoreCase);
+        }
+    }
+
+    /// <summary>
+    /// Releases the resources used by the <see cref="NUnitFormTest"/>.
+    /// </summary>
+    public void Dispose()
+    {
+        Dispose(true);
+        GC.SuppressFinalize(this);
+    }
+
+    /// <summary>
+    /// Releases the resources used by the <see cref="NUnitFormTest"/>.
+    /// </summary>
+    /// <param name="disposing">true to release managed resources; false to release only unmanaged resources.</param>
+    protected virtual void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            DisposeResources();
+        }
+    }
+
+    private void DisposeResources()
+    {
+        if (disposed)
+        {
+            return;
+        }
+
+        disposed = true;
+
+        try
+        {
+            modal?.Dispose();
+        }
+        finally
+        {
+            try
+            {
+                mouse?.Dispose();
+            }
+            finally
+            {
+                try
+                {
+                    keyboard?.Dispose();
+                }
+                finally
+                {
+                    try
+                    {
+                        testDesktop?.Dispose();
+                    }
+                    finally
+                    {
+                        testDesktop = null;
+                    }
+                }
+            }
         }
     }
 
@@ -171,6 +233,7 @@ public class NUnitFormTest
     [SetUp]
     public void Init()
     {
+        disposed = false;
         verified = false;
 
 
@@ -234,19 +297,11 @@ public class NUnitFormTest
                     ThrowHelper.ThrowFormsTestAssertionException(string.Join(", ", modalResult.UnexpectedModals));
                 }
 
-                modal.Dispose();
-
-                if (UseHidden)
-                {
-                    testDesktop.Dispose();
-                }
             }
         }
         finally
         {
-            modal.Dispose();
-            mouse?.Dispose();
-            keyboard?.Dispose();
+            DisposeResources();
         }
     }
 

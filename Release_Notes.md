@@ -1,4 +1,18 @@
-﻿# 2026-12-19 V4
+﻿# 2027-##-## V5
+
+## ⛓️‍💥Breaking Changes
+
+- Remove confusing `KeyboardController(ControlTester controlTester, bool useNew)`
+
+### Work done
+
+- ✅ Use V5.0 NUnit only
+- ✅ Drop .Net 6 and .Net 8 (Skip 9)
+
+
+----
+
+# 2026-12-19 V4
 
 ## ⛓️‍💥Breaking Changes
 
@@ -9,64 +23,11 @@
 - Removal of `NUnitFormsAssertTest` and `NUnitFormsAssertionTest`
 - Drop the provision in `NUnitFormTest` for invoking user setup/teardown overrides; NUnit supports multiple `[SetUp]` and `[TearDown]` methods.
 
-### Work done
-
-- ✅ Investigate `Explicit` marked tests, and possible fix them (Also check `Ignore`s)
-- ✅ Go through the `obsolete`s and fix (i.e. `OpenFileDialogTester.OpenFileDialogTester(string)`)
-    - Legacy modal handlers now match a form’s caption when its name does not match, without changing existing name-based behavior. 
-- ✅ NUnitForms Recorder Application
-    - ✅ The recorder is a Windows Forms utility for turning interactions with a sample form into NUnit test code. The application UI is implemented by `AppForm` in `NUnitForms.Recorder`; `NUnitForms.Recorder.Application` starts that form. #41
-- ✅ Add Windows touch injection support through `TouchController` for taps, holds, swipes, pinches, and rotations
-- ✅ Add missing tests for:
-- ✅ Create class and add tests to cover deprecated/removed controls:
-    - `CommonDialogTest`
-    - `ContainerControlTester`
-    - `ContextMenuStripTester`
-    - `DataGridTester`
-    - `DataGridViewTester`
-    - `DateTimePickerTester`
-    - `DomainUpDownTester`
-    - `FlowLayoutPanelTester`
-    - `GroupBoxTester`
-    - `HScrollBarTester`
-    - `MaskedTextBoxTester`
-    - `MenuStripTester`
-    - `MonthCalendarTester`
-    - `NumericUpDownTester`
-    - `PictureBoxTester`
-    - `PrintPreviewControlTester`
-    - `PrgressBarTester`
-    - `PropertyGridTester`
-    - `PrgressBarTester`
-    - `PropertyGridTester`
-    - `ScrollableControlTester`
-    - `ScrollBarTester`
-    - `SplitContainerTester`
-    - `StatusBarTester`
-    - `StatusStripTester`
-    - `TableLayoutPanelTester`
-    - `TabPageTester`
-    - `ToolStripContainerTester`
-    - `ToolStripContentPanelTester`
-    - `ToolStripDropDownTester`
-    - `ToolStripLabelTester`
-    - `ToolStripPanelTester`
-    - `ToolStripProgressBarTester`
-    - `ToolStripSeparatorTester`
-    - `ToolStripStatusLabelTester`
-    - `ToolStripTester`
-    - `TrackBarTester`
-    - `UserControlTester`
-    - `VScrollBarTester`
-    - `WebBrowserTester`
-    - Added `TimerTest` coverage demonstrating WinForms timer testing with NUnitFormTest and a bounded message pump.
-- ✅ Investigate the Sourceforge (Now GitHub) issues and see if they can be fixed (Or if they are even worth fixing)
-- ✅ Added `FormFinder` methods to find forms by `AccessibleName`, retaining existing name-based behavior. Added regression tests for single and multiple matches, missing results, and ambiguous results.
-
+----
 
 # 2026-11-16 - V3.Beta
 
-## ⛓️‍💥 **Breaking Change(s)**
+## ⛓️‍💥 Breaking Changes
 
 - Recording application "Does Not Work"
 - Removed `WindowSpecificSendKeyboardInput`

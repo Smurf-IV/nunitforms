@@ -1,9 +1,9 @@
-#region Copyright (c) 2003-2007, Luke T. Maxon : 2026-2026 Smurf.IV
+#region Copyright (c) 2003-2007, Luke T. Maxon : 2026-2027 Smurf.IV
 
 /********************************************************************************************************************
 '
 ' Copyright (c) 2003-2007, Luke T. Maxon
-' Modernisation 2026-2026 Smurf.IV
+' Modernisation 2026-2027 Smurf.IV
 ' All rights reserved.
 ' 
 ' Redistribution and use in source and binary forms, with or without modification, are permitted provided
@@ -44,27 +44,27 @@ public class ExpectedModalResult
     /// <summary>
     /// The actual caption of this window.
     /// </summary>
-    public string ActualCaption;
+    public string ActualCaption { get; set; } = string.Empty;
 
     /// <summary>
     /// The actual WinForms name of this window, if applicable.
     /// </summary>
-    public string ActualName;
+    public string ActualName { get; set; } = string.Empty;
 
     /// <summary>
     /// The expected key for this window.
     /// </summary>
-    public string ExpectedName;
+    public string ExpectedName { get; set; } = string.Empty;
 
     /// <summary>
     /// True if this window was expected.
     /// </summary>
-    public bool WasExpected;
+    public bool WasExpected { get; set; }
 
     /// <summary>
     /// True if this window was shown.
     /// </summary>
-    public bool WasShown;
+    public bool WasShown { get; set; }
 
     /// <summary>
     /// True if this window was expected and shown, or unexpected and not shown.

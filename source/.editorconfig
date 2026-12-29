@@ -1,6 +1,9 @@
-[*.cs]
+	[*.cs]
 dotnet_diagnostic.IDE0028.severity = none
 dotnet_code_quality.CA1062.null_check_validation_methods = ThrowIfNull
+
+
+dotnet_diagnostic.IDE0305.severity = silent
 
 [Generated Testers/*.cs]
 dotnet_diagnostic.CS1591.severity = none
