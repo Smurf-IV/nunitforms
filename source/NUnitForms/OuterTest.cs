@@ -1,9 +1,9 @@
-﻿#region Copyright (c) 2003-2005, Luke T. Maxon : 2026-2026 Smurf.IV
+﻿#region Copyright (c) 2003-2005, Luke T. Maxon : 2026-2027 Smurf.IV
 
 /********************************************************************************************************************
 '
 ' Copyright (c) 2003-2005, Luke T. Maxon
-' Modernisation 2026-2026 Smurf.IV
+' Modernisation 2026-2027 Smurf.IV
 ' All rights reserved.
 ' 
 ' Redistribution and use in source and binary forms, with or without modification, are permitted provided
@@ -32,8 +32,6 @@
 #endregion
 
 
-using System;
-
 namespace NUnit.WinForms;
 
 /// <summary>
@@ -41,7 +39,7 @@ namespace NUnit.WinForms;
 /// The member should be created by setup, and disposed by teardown, or using
 /// in the test function itself.
 /// </summary>
-public class OuterTest : NUnitFormTest, IDisposable
+public class OuterTest : NUnitFormTest
 {
     /// <summary>
     /// Initializes a test helper that can be used without deriving from <see cref="NUnitFormTest"/>.
@@ -54,24 +52,22 @@ public class OuterTest : NUnitFormTest, IDisposable
     /// <summary>
     /// Verifies the test and releases its resources.
     /// </summary>
-    public void Dispose()
-    {
-        Dispose(true);
-        GC.SuppressFinalize(this);
-    }
-
-    /// <summary>
-    /// Verifies the test and releases its resources.
-    /// </summary>
-    /// <param name="disposing">
-    /// <see langword="true"/> to release both managed and unmanaged resources;
-    /// <see langword="false"/> to release only unmanaged resources.
-    /// </param>
-    protected virtual void Dispose(bool disposing)
+    protected override void Dispose(bool disposing)
     {
         if (disposing)
         {
-            Verify();
+            try
+            {
+                Verify();
+            }
+            finally
+            {
+                base.Dispose(disposing);
+            }
+        }
+        else
+        {
+            base.Dispose(disposing);
         }
     }
 }

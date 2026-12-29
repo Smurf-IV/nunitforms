@@ -1,8 +1,8 @@
-﻿#region Copyright (c) 2026-2026 Smurf.IV
+﻿#region Copyright (c) 2026-2027 Smurf.IV
 
 /********************************************************************************************************************
 '
-' Copyright (c) 2026-2026 Smurf.IV
+' Copyright (c) 2026-2027 Smurf.IV
 ' All rights reserved.
 '
 ' Redistribution and use in source and binary forms, with or without modification, are permitted provided
@@ -39,6 +39,7 @@ using System.Linq;
 using System.Reflection;
 using System.Threading;
 using System.Windows.Forms;
+
 using NUnit.Framework;
 using NUnit.WinForms.Util;
 
@@ -70,18 +71,12 @@ public class CommonDialogTest : NUnitFormTest
 
     public static IEnumerable<TestCaseData> CommonDialogPropertyCases()
     {
-        foreach (Type dialogType in DialogTypes)
-        {
-            yield return new TestCaseData(dialogType).SetName($"{dialogType.Name}_WritablePropertiesCanBeSet");
-        }
+        return DialogTypes.Select(dialogType => new TestCaseData(dialogType).SetName($"{dialogType.Name}_WritablePropertiesCanBeSet"));
     }
 
     public static IEnumerable<TestCaseData> CommonDialogHandlerCases()
     {
-        foreach (Type dialogType in DialogsHandledHere)
-        {
-            yield return new TestCaseData(dialogType).SetName($"{dialogType.Name}_CanBeClosedByDialogBoxHandler");
-        }
+        return DialogsHandledHere.Select(dialogType => new TestCaseData(dialogType).SetName($"{dialogType.Name}_CanBeClosedByDialogBoxHandler"));
     }
 
     [Test]

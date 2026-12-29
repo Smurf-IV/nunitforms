@@ -1,9 +1,9 @@
-#region Copyright (c) 2003-2005, Luke T. Maxon : 2026-2026 Smurf.IV
+#region Copyright (c) 2003-2005, Luke T. Maxon : 2026-2027 Smurf.IV
 
 /********************************************************************************************************************
 '
 ' Copyright (c) 2003-2005, Luke T. Maxon
-' Modernisation 2026-2026 Smurf.IV
+' Modernisation 2026-2027 Smurf.IV
 ' All rights reserved.
 ' 
 ' Redistribution and use in source and binary forms, with or without modification, are permitted provided
@@ -278,7 +278,7 @@ public partial class AppForm : Form
 
         try
         {
-            var capture = new ScreenCapture(new ImageFormatHandler());
+            using var capture = new ScreenCapture(new ImageFormatHandler());
             string captureDirectory = Path.Combine(Environment.CurrentDirectory, "NUnitFormsCapture") + Path.DirectorySeparatorChar;
             var image = capture.Capture(form, captureDirectory);
             if (image == null)

@@ -26,8 +26,7 @@
 
 ### V5.x
 
-- Use latest V5.x NUnit only
-- Drop TFM 4.6.x and be 4.8.x only
+- Use V5.0 NUnit only
 - Drop .Net 6 and be >= .Net 8 (Skip 9)
 
 ## What
@@ -186,11 +185,19 @@ This requires a visible form on an interactive Windows desktop; injection is not
 
 ----
 
-### V5.x
+## V5.x - 2027 
 
-- [ ] Use latest V5.x NUnit only
-- [ ] Drop TFM 4.6.x and Use 4.8.x only
-- [ ] Drop .Net 6 and .Net 8
+### ⛓️‍💥Breaking Changes
+
+- Remove confusing `KeyboardController(ControlTester controlTester, bool useNew)`
+- 
+
+### Work Done
+
+- ✅ Use V5.0 NUnit only
+- ✅ Drop .Net 6 and .Net 8 (Skip 9)
+- [ ] Investigate WebView
+- [ ] Investigate WebView2
 
 ----
 

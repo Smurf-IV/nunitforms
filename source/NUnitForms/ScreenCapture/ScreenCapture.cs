@@ -3,7 +3,7 @@
     A-Soft Ingenieurb�ro
 
     Copyright � 1994 - 2007. All Rights reserved.
-    Modernisation 2026-2026 Smurf.IV
+    Modernisation 2026-2027 Smurf.IV
 
     Related Copyrights :
 
@@ -50,7 +50,7 @@ public delegate Bitmap CaptureHandleDelegateHandler(IntPtr handle);
 /// The captured image(s) can be saved into a file in different formats, 
 /// and it can be printed.
 /// </summary>
-public class ScreenCapture
+public class ScreenCapture : IDisposable
 {
     #region CaptureType enum
 
@@ -102,6 +102,8 @@ public class ScreenCapture
     /// </summary>
     private Bitmap?[]? _images;
 
+    private bool _disposed;
+
     /// <summary>
     /// Creator
     /// </summary>
@@ -120,6 +122,30 @@ public class ScreenCapture
         _doc.PrintPage += PrintPage;
 
         this._formatHandler = formatHandler;
+    }
+
+    /// <summary>
+    /// Releases the resources used by the <see cref="ScreenCapture"/>.
+    /// </summary>
+    public void Dispose()
+    {
+        Dispose(true);
+        GC.SuppressFinalize(this);
+    }
+
+    /// <summary>
+    /// Releases the resources used by the <see cref="ScreenCapture"/>.
+    /// </summary>
+    /// <param name="disposing">true to release managed resources; false to release only unmanaged resources.</param>
+    protected virtual void Dispose(bool disposing)
+    {
+        if (!disposing || _disposed)
+        {
+            return;
+        }
+
+        _doc.Dispose();
+        _disposed = true;
     }
 
     /// <summary>

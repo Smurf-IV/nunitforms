@@ -1,9 +1,9 @@
-#region Copyright (c) 2003-2005, Luke T. Maxon : 2026-2026 Smurf.IV
+#region Copyright (c) 2003-2005, Luke T. Maxon : 2026-2027 Smurf.IV
 
 /********************************************************************************************************************
 '
 ' Copyright (c) 2003-2005, Luke T. Maxon
-' Modernisation 2026-2026 Smurf.IV
+' Modernisation 2026-2027 Smurf.IV
 ' All rights reserved.
 ' 
 ' Redistribution and use in source and binary forms, with or without modification, are permitted provided
@@ -73,21 +73,12 @@ public sealed class KeyboardController : IDisposable
     /// </summary>
     /// <param name="controlTester">The ControlTester to use the keyboard
     /// on.</param>
-    public KeyboardController(ControlTester controlTester) : this(new SendKeysFactory(new SendKeysParserFactory(), new SendKeyboardInput()))
-    {
-        UseOn(controlTester);
-    }
-
-    /// <summary>
-    /// Creates a keyboard controller for the specified control.
-    /// </summary>
-    /// <param name="controlTester">The control to receive keyboard input.</param>
-    /// <param name="useNew">A legacy compatibility parameter; it does not change controller behavior.</param>
-    public KeyboardController(ControlTester controlTester, bool useNew)
+    public KeyboardController(ControlTester controlTester)
         : this(new SendKeysFactory(new SendKeysParserFactory(), new SendKeyboardInput()))
     {
         UseOn(controlTester);
     }
+
 
 
     #region IDisposable Members
@@ -130,7 +121,7 @@ public sealed class KeyboardController : IDisposable
     /// the focus on the specified control.
     /// </summary>
     /// <param name="control">The ControlTester to use the keyboard on.</param>
-    public void UseOn(ReflectionTester? control)
+    public void UseOn(ReflectionTester control)
     {
         ThrowHelper.ThrowIfNull(control);
 
@@ -168,9 +159,7 @@ public sealed class KeyboardController : IDisposable
     /// You should probably use this one if you are not sure.</remarks>
     /// <param name="name">The name of the control.</param>
     public void UseOn(string name)
-    {
-        UseOn(new ControlTester(name));
-    }
+        => UseOn(new ControlTester(name));
 
     /// <summary>
     /// Overloaded.  Allows you to specify the control by name and
@@ -179,9 +168,7 @@ public sealed class KeyboardController : IDisposable
     /// <param name="name">The name of the control.</param>
     /// <param name="formName">The name of the form.</param>
     public void UseOn(string name, string formName)
-    {
-        UseOn(new ControlTester(name, formName));
-    }
+        => UseOn(new ControlTester(name, formName));
 
     /// <summary>
     /// Overloaded.  Allows you to specify the control by name and
@@ -190,11 +177,8 @@ public sealed class KeyboardController : IDisposable
     /// </summary>
     /// <param name="name">The name of the control.</param>
     /// <param name="form">The form instance to test on.</param>
-    [Obsolete]
     public void UseOn(string name, Form form)
-    {
-        UseOn(new ControlTester(name, form));
-    }
+        => UseOn(new ControlTester(name, form));
 
     /// <summary>
     /// This will send a string of key inputs.
