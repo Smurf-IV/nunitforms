@@ -62,8 +62,8 @@
 		<PackageId>NUnit.WinForms</PackageId>
 		<RepositoryType>git</RepositoryType>
 		<Copyright>NUnitForms Copyright ©  2003-2007, Luke T. Maxon : Then NUnit.WinForms 2026-2026 © Smurf-IV</Copyright>
-		<PackageProjectUrl>https://github.com/Smurf-IV/Excel_PRIME</PackageProjectUrl>
-		<RepositoryUrl>https://github.com/Smurf-IV/Excel_PRIME</RepositoryUrl>
+		<PackageProjectUrl>https://github.com/Smurf-IV/nunitforms</PackageProjectUrl>
+		<RepositoryUrl>https://github.com/Smurf-IV/nunitforms</RepositoryUrl>
 		<PackageTags>csharp;nunit;winforms;nunitforms;netcore;Test</PackageTags>
 		<PackageRequireLicenseAcceptance>False</PackageRequireLicenseAcceptance>
 		<PackageLicenseExpression>BSD-3-Clause</PackageLicenseExpression>
