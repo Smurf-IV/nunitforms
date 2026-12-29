@@ -198,6 +198,7 @@ This requires a visible form on an interactive Windows desktop; injection is not
 - ✅ Drop .Net 6 and .Net 8 (Skip 9)
 - ✅ Support `Form` [asynchronous scenarios](https://learn.microsoft.com/en-us/dotnet/desktop/winforms/whats-new/net90?googsrc=ai-uk#async-forms)
     - Regression coverage exercises `ShowAsync` and `ShowDialogAsync`; modeless tests require a live WinForms message loop and `WindowsFormsSynchronizationContext`.
+- ✅ Add some "Missed Coverage" gaps tests.
 - [ ] .NET 9 has added `ToolStripItem.SelectedChanged`, which can be used to detect when a menu item is highlighted.
 - [ ] Investigate handlers for thirdparty controls (If have "free editions" - not just trials):
     - [x] Telerik WinForms Controls - nope trial! (Maybe accessible via NuGet/Visual Studio Toolbox integration)

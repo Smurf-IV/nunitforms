@@ -1,8 +1,8 @@
-#region Copyright (c) 2026-2026 Smurf.IV
+#region Copyright (c) 2026-2027 Smurf.IV
 
 /********************************************************************************************************************
 '
-' Copyright (c) 2026-2026 Smurf.IV
+' Copyright (c) 2026-2027 Smurf.IV
 ' All rights reserved.
 '
 ' Redistribution and use in source and binary forms, with or without modification, are permitted provided
@@ -117,6 +117,99 @@ public class ControlPointerMessageControllerTest
             Assert.That(target.PointerIds[0], Is.Not.EqualTo(target.PointerIds[1]));
             Assert.That(target.PointerIds[0], Is.EqualTo(target.PointerIds[2]));
             Assert.That(target.PointerIds[1], Is.EqualTo(target.PointerIds[3]));
+        }
+    }
+
+    [Test]
+    public void A050_DoubleTapSendsTwoIndependentContactsAtTheSamePoint()
+    {
+        using var target = new PointerMessageProbe();
+        using var messages = new ControlPointerMessageController(target);
+        var point = new Point(32, 48);
+
+        messages.DoubleTap(point, interTapDelayMilliseconds: 1);
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(target.ReceivedMessages, Is.EqualTo(new[] { 0x0246, 0x0247, 0x0246, 0x0247 }));
+            Assert.That(target.PointerIds[0], Is.EqualTo(target.PointerIds[1]));
+            Assert.That(target.PointerIds[2], Is.EqualTo(target.PointerIds[3]));
+            Assert.That(target.PointerIds[0], Is.Not.EqualTo(target.PointerIds[2]));
+            Assert.That(target.Locations, Is.All.EqualTo(point));
+        }
+    }
+
+    [Test]
+    public void A060_HoldSendsUpdatesAndReleasesItsContact()
+    {
+        using var target = new PointerMessageProbe();
+        using var messages = new ControlPointerMessageController(target);
+        var point = new Point(24, 36);
+
+        messages.Hold(point, TimeSpan.FromMilliseconds(20));
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(target.ReceivedMessages[0], Is.EqualTo(0x0246));
+            Assert.That(target.ReceivedMessages[target.ReceivedMessages.Count - 1], Is.EqualTo(0x0247));
+            Assert.That(target.ReceivedMessages.Count, Is.GreaterThanOrEqualTo(3));
+            Assert.That(target.ReceivedMessages.GetRange(1, target.ReceivedMessages.Count - 2), Is.All.EqualTo(0x0245));
+            Assert.That(target.PointerIds, Is.All.EqualTo(target.PointerIds[0]));
+            Assert.That(target.Locations, Is.All.EqualTo(point));
+        }
+    }
+
+    [Test]
+    public void A070_RotateSendsTwoOpposingPointerTrajectories()
+    {
+        using var target = new PointerMessageProbe();
+        using var messages = new ControlPointerMessageController(target);
+
+        messages.Rotate(new Point(100, 100), radius: 10, startAngleDeg: 0, endAngleDeg: 90, steps: 1);
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(target.ReceivedMessages, Is.EqualTo(new[]
+            {
+                0x0246, 0x0246, 0x0245, 0x0245, 0x0247, 0x0247
+            }));
+            Assert.That(target.Locations, Is.EqualTo(new[]
+            {
+                new Point(110, 100), new Point(90, 100),
+                new Point(100, 110), new Point(100, 90),
+                new Point(100, 110), new Point(100, 90)
+            }));
+            Assert.That(target.PointerIds[0], Is.EqualTo(target.PointerIds[2]));
+            Assert.That(target.PointerIds[1], Is.EqualTo(target.PointerIds[3]));
+            Assert.That(target.PointerIds[0], Is.Not.EqualTo(target.PointerIds[1]));
+        }
+    }
+
+    [Test]
+    public void A080_DoubleTapAndHoldRejectNegativeDurations()
+    {
+        using var target = new PointerMessageProbe();
+        using var messages = new ControlPointerMessageController(target);
+
+        Assert.Throws<ArgumentOutOfRangeException>(() => messages.DoubleTap(Point.Empty, interTapDelayMilliseconds: -1));
+        Assert.Throws<ArgumentOutOfRangeException>(() => messages.Hold(Point.Empty, TimeSpan.FromMilliseconds(-1)));
+        Assert.That(target.ReceivedMessages, Is.Empty);
+    }
+
+    [Test]
+    public void A090_DisposeReleasesActivePointersAndPreventsFurtherUse()
+    {
+        using var target = new PointerMessageProbe();
+        using var messages = new ControlPointerMessageController(target);
+        int pointerId = messages.Down(new Point(8, 10));
+
+        messages.Dispose();
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(target.ReceivedMessages, Is.EqualTo(new[] { 0x0246, 0x0247 }));
+            Assert.That(target.PointerIds, Is.All.EqualTo(pointerId));
+            Assert.Throws<ObjectDisposedException>(() => messages.Up(pointerId));
         }
     }
 
