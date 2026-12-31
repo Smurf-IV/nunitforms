@@ -1,6 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
 	<PropertyGroup>
-		<TargetFrameworks>net462;net48;net8.0-windows;net10.0-windows;net11.0-windows</TargetFrameworks>
+		<TargetFrameworks>net472;net48;net8.0-windows;net10.0-windows;net11.0-windows</TargetFrameworks>
 		<AppendTargetFrameworkToOutputPath>true</AppendTargetFrameworkToOutputPath>
 		<IsTestProject>false</IsTestProject>
 		<IsTestExecutionHost>false</IsTestExecutionHost>
@@ -39,7 +39,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Condition="'$(TargetFramework)' == 'net462'" Include="Microsoft.SourceLink.GitHub" Version="1.1.1" PrivateAssets="all" />
+		<PackageReference Condition="'$(TargetFramework)' == 'net472'" Include="Microsoft.SourceLink.GitHub" Version="1.1.1" PrivateAssets="all" />
 		<PackageReference Condition="'$(TargetFramework)' == 'net48'" Include="Microsoft.SourceLink.GitHub" Version="10.0.402" PrivateAssets="all" />
 		<PackageReference Condition="'$(TargetFramework)' == 'net8.0-windows'" Include="Microsoft.SourceLink.GitHub" Version="10.0.402" PrivateAssets="all" />
 		<PackageReference Condition="'$(TargetFramework)' == 'net10.0-windows'" Include="Microsoft.SourceLink.GitHub" Version="11.0.101" PrivateAssets="all" />
@@ -60,9 +60,9 @@
 		<Title>NUnit.WinForms</Title>
 		<PackageId>NUnit.WinForms</PackageId>
 		<RepositoryType>git</RepositoryType>
-		<Copyright>NUnitForms Copyright © 2003-2011, Luke T. Maxon : Then as NUnit.WinForms 2026-2026 © Smurf-IV</Copyright>
-		<PackageProjectUrl>https://github.com/Smurf-IV/Excel_PRIME</PackageProjectUrl>
-		<RepositoryUrl>https://github.com/Smurf-IV/Excel_PRIME</RepositoryUrl>
+		<Copyright>NUnitForms Copyright © 2003-2011, Luke T. Maxon : Then as NUnit.WinForms 2026-2027 © Smurf-IV</Copyright>
+		<PackageProjectUrl>https://github.com/Smurf-IV/NUnitForms</PackageProjectUrl>
+		<RepositoryUrl>https://github.com/Smurf-IV/NUnitForms</RepositoryUrl>
 		<PackageTags>csharp;nunit;winforms;nunitforms;netcore;Test</PackageTags>
 		<PackageRequireLicenseAcceptance>False</PackageRequireLicenseAcceptance>
 		<PackageLicenseExpression>BSD-3-Clause</PackageLicenseExpression>

@@ -29,4 +29,4 @@ The recorder library supplies event recorders for common Windows Forms controls,
 
 ## Target frameworks
 
-The application and recorder library target `net462`, `net48`, `net6.0-windows`, `net8.0-windows`, `net10.0-windows`, and `net11.0-windows`. The application requires Windows because it uses Windows Forms and screen capture.
+The application and recorder library target `net472`, `net48`, `net8.0-windows`, `net10.0-windows`, and `net11.0-windows`. The application requires Windows because it uses Windows Forms and screen capture.

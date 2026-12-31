@@ -6,7 +6,8 @@
 
 ### Work done
 
-- ✅ Use V5.0 NUnit only
+- ✅ Use >= V5.0 NUnit
+- ✅ Drop 4.6.2, and be 4.7.2 minimum supported version
 - ✅ Drop .Net 6 and .Net 8 (Skip 9)
 - ✅ Support `Form` [asynchronous scenarios](https://learn.microsoft.com/en-us/dotnet/desktop/winforms/whats-new/net90?googsrc=ai-uk#async-forms)
     - Regression coverage exercises `ShowAsync` and `ShowDialogAsync`; modeless tests require a live WinForms message loop and `WindowsFormsSynchronizationContext`.
@@ -16,7 +17,7 @@
 
 ----
 
-# 2026-12-19 V4
+# 2026-12-29 V4
 
 ## ⛓️‍💥Breaking Changes
 

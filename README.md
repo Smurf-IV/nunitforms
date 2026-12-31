@@ -26,12 +26,13 @@
 
 ### V5.x
 
-- Use V5.0 NUnit only
+- Use >= V5.0 NUnit
+- Drop 4.6.2, and be 4.7.2 minimum supported version
 - Drop .Net 6 and be >= .Net 8 (Skip 9)
 
 ## What
 
-- It will be a fork of the original NUnitForms project, but with a new name and a new nuget package name.
+- It is a fork of the original NUnitForms project, but with a new nuget package name.
 - Support for the latest NUnit TFM(s) and also fix / add some new features.
 
 -----
@@ -190,12 +191,12 @@ This requires a visible form on an interactive Windows desktop; injection is not
 ### ⛓️‍💥Breaking Changes
 
 - Remove confusing `KeyboardController(ControlTester controlTester, bool useNew)`
-- 
+- ✅ Use >= V5.0 NUnit
+- ✅ Drop 4.6.2, and be 4.7.2 minimum supported version
+- ✅ Drop .Net 6 and .Net 8 (Skip 9)
 
 ### Work Done
 
-- ✅ Use V5.0 NUnit only
-- ✅ Drop .Net 6 and .Net 8 (Skip 9)
 - ✅ Support `Form` [asynchronous scenarios](https://learn.microsoft.com/en-us/dotnet/desktop/winforms/whats-new/net90?googsrc=ai-uk#async-forms)
     - Regression coverage exercises `ShowAsync` and `ShowDialogAsync`; modeless tests require a live WinForms message loop and `WindowsFormsSynchronizationContext`.
 - ✅ Add some "Missed Coverage" gaps tests.

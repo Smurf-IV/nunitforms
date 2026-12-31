@@ -1,6 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
 	<PropertyGroup>
-		<TargetFrameworks>net462;net48;net8.0-windows;net10.0-windows;net11.0-windows</TargetFrameworks>
+		<TargetFrameworks>net472;net48;net8.0-windows;net10.0-windows;net11.0-windows</TargetFrameworks>
 		<AppendTargetFrameworkToOutputPath>true</AppendTargetFrameworkToOutputPath>
 		<AppendRuntimeIdentifierToOutputPath>true</AppendRuntimeIdentifierToOutputPath>
 		<IsTestProject>true</IsTestProject>
@@ -46,7 +46,7 @@
 		<Title>NUnitForms.Test</Title>
 		<PackageId>NUnitForms.Test</PackageId>
 		<RepositoryType>git</RepositoryType>
-		<Copyright>NUnitForms.Test Copyright ©  2003-2007, Luke T. Maxon : Then 2026-2026 © Smurf-IV</Copyright>
+		<Copyright>NUnitForms.Test Copyright © 2003-2011, Luke T. Maxon : Then 2026-2027 © Smurf-IV</Copyright>
 	</PropertyGroup>
 
 	<ItemGroup>
