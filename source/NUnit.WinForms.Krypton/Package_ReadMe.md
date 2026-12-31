@@ -14,6 +14,6 @@
 
 ## What
 
-- Add control handlers fro tother third party controls (like Krypton, etc.).
+- Add control handlers for other third party controls (like Krypton, etc.).
 
 -----

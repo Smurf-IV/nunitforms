@@ -11,7 +11,7 @@
 		<UseWindowsForms>true</UseWindowsForms>
 		<IsPublishable>True</IsPublishable>
 		<GeneratePackageOnBuild>False</GeneratePackageOnBuild>
-		<RootNamespace>NUnit.WinForms.Krypton</RootNamespace>
+		<RootNamespace>NUnit.WinForms.Krypton-Ribbon</RootNamespace>
 
 		<Nullable>enable</Nullable>
 		<TreatWarningsAsErrors>false</TreatWarningsAsErrors>
@@ -57,10 +57,10 @@
 	</ItemGroup>
 
 	<PropertyGroup>
-		<Title>NUnit.WinForms.Krypton</Title>
-		<PackageId>NUnit.WinForms.Krypton</PackageId>
+		<Title>NUnit.WinForms.Krypton-Ribbon</Title>
+		<PackageId>NUnit.WinForms.Krypton-Ribbon</PackageId>
 		<RepositoryType>git</RepositoryType>
-		<Copyright>NUnit.WinForms.Krypton Copyright © 2027-2027 © Smurf-IV</Copyright>
+		<Copyright>NUnit.WinForms.Krypton-Ribbon Copyright © 2027-2027 © Smurf-IV</Copyright>
 		<PackageProjectUrl>https://github.com/Smurf-IV/NUnitForms</PackageProjectUrl>
 		<RepositoryUrl>https://github.com/Smurf-IV/NUnitForms</RepositoryUrl>
 		<PackageTags>csharp;nunit;winforms;nunitforms;netcore;Test;Krypton</PackageTags>
@@ -70,7 +70,7 @@
 		<Deterministic>False</Deterministic>
 		<VersionPrefix>1.$([System.DateTime]::UtcNow.ToString(yyMM)).$([System.DateTime]::UtcNow.ToString(dd))</VersionPrefix>
 		<!--<VersionSuffix>beta ... Do this is the yml file</VersionSuffix>-->
-		<PackageReleaseNotes>$([System.IO.File]::ReadAllText("$(MSBuildProjectDirectory)/../../Release_Notes.md"))</PackageReleaseNotes>
+		<PackageReleaseNotes>$([System.IO.File]::ReadAllText("$(MSBuildProjectDirectory)/../Release_Notes.md"))</PackageReleaseNotes>
 		<PublishRepositoryUrl>true</PublishRepositoryUrl>
 		<IncludeSymbols>true</IncludeSymbols>
 		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
@@ -83,15 +83,15 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<None Include="Package_ReadMe.md">
+		<None Include="../Package_ReadMe.md">
 			<Pack>True</Pack>
-			<PackagePath>\</PackagePath>
+			<PackagePath>..\</PackagePath>
 		</None>
 	</ItemGroup>
 
 	<Target Name="PrepareReleaseNotes" BeforeTargets="GenerateNuspec">
 		<PropertyGroup>
-			<PackageDescription>$([System.IO.File]::ReadAllText("../../Release_Notes.md"))</PackageDescription>
+			<PackageDescription>$([System.IO.File]::ReadAllText("../Release_Notes.md"))</PackageDescription>
 		</PropertyGroup>
 	</Target>
 

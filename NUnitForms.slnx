@@ -1,4 +1,14 @@
 <Solution>
+  <Folder Name="/NUnit.WinForms.Krypton/">
+    <File Path="source/NUnit.WinForms.Krypton/krypton-family-tester-plan-document.md" />
+    <File Path="source/NUnit.WinForms.Krypton/Package_ReadMe.md" />
+    <File Path="source/NUnit.WinForms.Krypton/Release_Notes.md" />
+    <Project Path="source/NUnit.WinForms.Krypton/NUnit.WinForms.Krypton-Docking/NUnit.WinForms.Krypton-Docking.csproj" />
+    <Project Path="source/NUnit.WinForms.Krypton/NUnit.WinForms.Krypton-Navigator/NUnit.WinForms.Krypton-Navigator.csproj" />
+    <Project Path="source/NUnit.WinForms.Krypton/NUnit.WinForms.Krypton-Ribbon/NUnit.WinForms.Krypton-Ribbon.csproj" />
+    <Project Path="source/NUnit.WinForms.Krypton/NUnit.WinForms.Krypton-Toolkit/NUnit.WinForms.Krypton-Toolkit.csproj" Id="75b9c2d0-0d6c-4bd7-9a51-af49525b937c" />
+    <Project Path="source/NUnit.WinForms.Krypton/NUnit.WinForms.Krypton-Workspace/NUnit.WinForms.Krypton-Workspace.csproj" />
+  </Folder>
   <Folder Name="/Z_SolutionItems/">
     <File Path=".gitignore" />
     <File Path="source/.editorconfig" />
@@ -20,7 +30,6 @@
   <Folder Name="/Z_SolutionItems/docs/">
     <File Path="doc/Recorder.Application.md" />
   </Folder>
-  <Project Path="source/NUnit.WinForms.Krypton/NUnit.WinForms.Krypton.csproj" Id="41d1f651-6b5f-44cd-8f80-bffdc62542bb" />
   <Project Path="source/NUnitForms.Recorder.Application/NUnitForms.Recorder.Application.csproj" Id="bc434de1-6c78-4216-904a-4c55b5eace88" />
   <Project Path="source/NUnitForms.Recorder/NUnitForms.Recorder.csproj" Id="daab0423-50e1-4868-b5a7-07d47bf7ce45" />
   <Project Path="source/NUnitForms.Test/NUnit.WinForms.Test.csproj" Id="e779cbd7-1cce-4796-ae12-00ab56a8a815" />
