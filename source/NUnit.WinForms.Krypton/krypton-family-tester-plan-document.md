@@ -1,132 +1,366 @@
+# NUnit.WinForms.Krypton – Developer Plan
+
+Living plan for the `NUnit.WinForms.Krypton-<Family>` adapter packages and their `.Tests` projects.
+It records what has been done, the base-library prerequisite that unblocks component lookup, and one individually
+executable step per public Krypton control / form / dialog / component.
+
+Krypton source referenced throughout: `Z:\GitHub\Krypton-Suite\Standard-Toolkit\Source` (abbreviated `KS\`).
+Krypton NuGet ids: `Krypton.Toolkit`, `Krypton.Ribbon`, `Krypton.Navigator`, `Krypton.Workspace`, `Krypton.Docking`
+(latest stable at time of writing: `110.26.11.334`).
+
 ---
-sessionId: session-261231-095256-jpoa
+
+## 1. Status (verified 2027-01-02)
+
+### Done
+| Item | State |
+|---|---|
+| `source/NUnit.WinForms.Krypton/` container directory | Exists |
+| `NUnit.WinForms.Krypton-Toolkit.csproj` | Created. SDK `Microsoft.NET.Sdk.WindowsDesktop`, TFMs `net472;net48;net8.0-windows;net10.0-windows;net11.0-windows`, `PackageId` = project name |
+| `NUnit.WinForms.Krypton-Ribbon.csproj` | Created, same shape |
+| `NUnit.WinForms.Krypton-Navigator.csproj` | Created, same shape |
+| `NUnit.WinForms.Krypton-Workspace.csproj` | Created, same shape |
+| `NUnit.WinForms.Krypton-Docking.csproj` | Created, same shape |
+| Shared `Package_ReadMe.md` / `Release_Notes.md` | Exist in the container; packed by every adapter via `../Package_ReadMe.md` and `../Release_Notes.md` |
+| `NUnitForms.slnx` | Has a `/NUnit.WinForms.Krypton/` solution folder holding the five adapter projects and the three `.md` files |
+| Old single `NUnit.WinForms.Krypton.csproj` | Removed |
+| Separate `DeveloperPlan.md` | Dropped – this file is the plan |
+| P.1 `FinderRegistry` extension point | Created in `source/NUnitForms/Finders/FinderRegistry.cs` with thread-safe copy-on-write registration, idempotence, and unregistration helpers |
+
+Each adapter currently references only `NUnit` 5.0.0 and `NUnit.WinForms` 4.2612.29.
+
+### Not yet done
+- No `.cs` source files in any adapter.
+- No Krypton family `PackageReference`s.
+- No inter-adapter `ProjectReference`s (Ribbon/Navigator/Workspace/Docking → Toolkit, Workspace → Navigator, Docking → Workspace + Navigator).
+- No `NUnit.WinForms.Krypton-<Family>.Tests` projects.
+- P.2–P.3 are not yet integrated into `Finder.cs` / `Tester<T,TThis>.GetFinder()` (see §3).
+
 ---
 
-# Requirements
+## 2. Architecture
 
-### Overview & Goals
-Create a developer-facing Markdown roadmap at `source/NUnit.WinForms.Krypton/DeveloperPlan.md` for family-specific Krypton adapter packages and corresponding NUnitForms test projects covering the public interactive UI surface of the Krypton Standard Toolkit suite.
-
-### Scope
-- Cover Toolkit, Ribbon, Navigator, Docking, and Workspace controls, forms/dialogs, and testable non-visual components.
-- Define `NUnit.WinForms.Krypton` as a container directory with one adapter project and one matching `.Tests` project per Krypton family.
-- Document typed tester coverage, finder behavior, shared input/reflection facilities, justified special-operation overrides, package boundaries, fixture-form patterns, and a family-by-family test matrix.
-- Keep the work documentation-only: the roadmap describes future project reorganization, adapters, and tests, without changing implementation or project files now.
-
-### Acceptance Criteria
-- The document separates public testable types from designer-only, palette/theme, rendering, and other internal infrastructure.
-- It maps base `NUnit.WinForms` abstractions to the family adapters and records when Krypton-specific finders, controller adapters, or tester overrides are warranted.
-- It names all five adapter/test project pairs, records the package-based test dependency strategy and Krypton family dependency order, and defines implementation and validation milestones.
-
-# Technical Design
-
-### Current Implementation
-- `source/NUnitForms/Finders/Finder.cs` provides `Finder<T>` with name/form lookup and runtime assignability filtering; `source/NUnitForms/Testers/Tester.cs` uses it through `Tester<T,TThis>`.
-- `ControlTester<T,TThis>` in `source/NUnitForms/Testers/Tester.cs` and `ComponentTester` in `source/NUnitForms/Testers/ComponentTester.cs` provide typed tester bases. `ReflectionTester` supports property/method/event access, while `KeyboardController`, `MouseController`, and `TouchController` provide shared input paths.
-- `source/NUnit.WinForms.Krypton/NUnit.WinForms.Krypton.csproj` is currently the sole adapter project and has `PackageId` `NUnit.WinForms.Krypton`; it references `NUnit.WinForms`. The roadmap will reorganize it as the Toolkit adapter project and reserve the current directory as the family-project container.
-- `source/NUnitForms.Test/NUnit.WinForms.Test.csproj` is the local convention for Windows Forms NUnit tests, multi-targeting, and test SDK configuration.
-- Krypton’s `Source/Unit Tests/Shared/Krypton.Test.WinForms/KryptonControlTester.cs` and `KryptonButtonTester.cs` demonstrate generic tester specialization and the `PerformClick()` override; `ControlHost.cs` provides a `KryptonForm`-based fixture host. The current shared project directly references Toolkit source, so new NUnitForms tests will use these as examples, not as project dependencies.
-- Krypton has family test projects under `Source/Unit Tests/Core/Krypton.{Toolkit,Ribbon,Navigator,Docking,Workspace}.Tests`; the family library references establish ordering: Ribbon and Navigator depend on Toolkit; Workspace depends on Navigator and Toolkit; Docking depends on Navigator, Workspace, and Toolkit.
-
-### Key Decisions
-- Use `source/NUnit.WinForms.Krypton/` as a container with five family-named adapter project directories: `NUnit.WinForms.Krypton-Toolkit`, `-Ribbon`, `-Navigator`, `-Workspace`, and `-Docking`. Move/reconfigure the existing project as the Toolkit adapter and align its package identifier with the `-Toolkit` name.
-- Add a matching non-packable `NUnit.WinForms.Krypton-<Family>.Tests` project for each adapter. Each test project references its sibling adapter project and the corresponding Krypton family NuGet package; it does not depend on Krypton source projects or its shared test assembly.
-- Put family-specific fixture forms in the corresponding test project, using existing Krypton test forms and the shared `KryptonControlTester` / `KryptonButtonTester` patterns as examples. Reuse base `Finder<T>`, `ControlTester<T,TThis>`, `ComponentTester`, and input/reflection facilities; add special finder/controller types only when required by a documented API or interaction.
-- Each adapter references its matching Krypton family package and the Toolkit adapter foundation where applicable; retain Krypton’s upstream dependency graph and avoid making unrelated family adapters mandatory.
-
-### Proposed Changes
-Add the Markdown roadmap only. It will define the `NUnit.WinForms.Krypton` container layout, all adapter/test project pairs, package references and family dependencies, public-type inventory approach, shared tester contracts, family implementation milestones, local fixture-form guidance, and validation matrix. It will distinguish public controls/components from internal view, designer, palette, and rendering types and list control-specific behavior for audit during implementation.
-
-### File Structure
+### Target layout
 ```text
+source/NUnitForms/Finders/FinderRegistry.cs                 (base prerequisite, §3)
 source/NUnit.WinForms.Krypton/
-  DeveloperPlan.md
-  NUnit.WinForms.Krypton-Toolkit/NUnit.WinForms.Krypton-Toolkit.csproj
-  NUnit.WinForms.Krypton-Toolkit.Tests/NUnit.WinForms.Krypton-Toolkit.Tests.csproj
-  NUnit.WinForms.Krypton-Ribbon/NUnit.WinForms.Krypton-Ribbon.csproj
-  NUnit.WinForms.Krypton-Ribbon.Tests/NUnit.WinForms.Krypton-Ribbon.Tests.csproj
-  NUnit.WinForms.Krypton-Navigator/NUnit.WinForms.Krypton-Navigator.csproj
-  NUnit.WinForms.Krypton-Navigator.Tests/NUnit.WinForms.Krypton-Navigator.Tests.csproj
-  NUnit.WinForms.Krypton-Workspace/NUnit.WinForms.Krypton-Workspace.csproj
-  NUnit.WinForms.Krypton-Workspace.Tests/NUnit.WinForms.Krypton-Workspace.Tests.csproj
-  NUnit.WinForms.Krypton-Docking/NUnit.WinForms.Krypton-Docking.csproj
-  NUnit.WinForms.Krypton-Docking.Tests/NUnit.WinForms.Krypton-Docking.Tests.csproj
+  krypton-family-tester-plan-document.md                    (this file)
+  Package_ReadMe.md, Release_Notes.md                        (shared)
+  NUnit.WinForms.Krypton-Toolkit/
+    Finders/KryptonToolkitFinderSupport.cs
+    Testers/KryptonControlTester.cs
+    Testers/KryptonComponentTester.cs
+    Testers/Krypton<Control>Tester.cs ...
+  NUnit.WinForms.Krypton-Toolkit.Tests/
+    KryptonFormTestFixture.cs
+    TestForms/<Control>TestForm.cs (+ .Designer.cs)
+    <Control>Test.cs
+  NUnit.WinForms.Krypton-Ribbon/      (+ NUnit.WinForms.Krypton-Ribbon.Tests)
+  NUnit.WinForms.Krypton-Navigator/   (+ NUnit.WinForms.Krypton-Navigator.Tests)
+  NUnit.WinForms.Krypton-Workspace/   (+ NUnit.WinForms.Krypton-Workspace.Tests)
+  NUnit.WinForms.Krypton-Docking/     (+ NUnit.WinForms.Krypton-Docking.Tests)
 ```
 
-The current `NUnit.WinForms.Krypton.csproj` is the Toolkit adapter starting point and is to be relocated/reconfigured at the Toolkit project path as part of the future implementation, including its package identifier.
-
-# Architecture
-
-### Family Projects and Package/Test Flow
-The `NUnit.WinForms.Krypton` directory contains five adapter projects and five matching test projects. The Toolkit adapter supplies shared Krypton tester foundations; each family adapter adds typed coverage for its matching Krypton package, and its test project uses the adapter project plus the family’s Krypton NuGet package with local fixture forms. Package dependencies follow Krypton’s existing family graph.
-
+### Dependency graph
 ```mermaid
 graph LR
-ToolkitTests[Toolkit Tests] --> ToolkitAdapter[Toolkit Adapter]
-ToolkitTests --> KToolkit[Krypton Toolkit Package]
-ToolkitAdapter --> Base[NUnit.WinForms]
-ToolkitAdapter --> KToolkit
-RibbonTests[Ribbon Tests] --> RibbonAdapter[Ribbon Adapter]
-RibbonTests --> KRibbon[Krypton Ribbon Package]
-RibbonAdapter --> ToolkitAdapter
-RibbonAdapter --> KRibbon
-NavigatorTests[Navigator Tests] --> NavigatorAdapter[Navigator Adapter]
-NavigatorTests --> KNavigator[Krypton Navigator Package]
-NavigatorAdapter --> ToolkitAdapter
-NavigatorAdapter --> KNavigator
-WorkspaceTests[Workspace Tests] --> WorkspaceAdapter[Workspace Adapter]
-WorkspaceTests --> KWorkspace[Krypton Workspace Package]
-WorkspaceAdapter --> ToolkitAdapter
-WorkspaceAdapter --> KWorkspace
-DockingTests[Docking Tests] --> DockingAdapter[Docking Adapter]
-DockingTests --> KDocking[Krypton Docking Package]
-DockingAdapter --> ToolkitAdapter
-DockingAdapter --> KDocking
-KRibbon --> KToolkit
-KNavigator --> KToolkit
-KWorkspace --> KNavigator
-KWorkspace --> KToolkit
-KDocking --> KWorkspace
-KDocking --> KNavigator
-KDocking --> KToolkit
+Tests[Family .Tests project] --> Adapter[Family adapter]
+Tests --> KPkg[Krypton family NuGet]
+Adapter --> ToolkitAdapter[NUnit.WinForms.Krypton-Toolkit]
+Adapter --> KPkg
+ToolkitAdapter --> Base[NUnit.WinForms new release]
+ToolkitAdapter --> KToolkit[Krypton.Toolkit]
+Adapter -- ModuleInitializer --> Reg[FinderRegistry]
+ToolkitAdapter -- ModuleInitializer --> Reg
+Reg --> Finder[Finder.Find walk]
+Tester[Tester.GetFinder virtual] --> Finder
+WorkspaceAdapter[Krypton-Workspace adapter] --> NavigatorAdapter[Krypton-Navigator adapter]
+DockingAdapter[Krypton-Docking adapter] --> WorkspaceAdapter
+DockingAdapter --> NavigatorAdapter
 ```
 
-# Testing
+### Rules
+- Adapters reference only their own Krypton family package; Krypton's own package graph supplies upstream assemblies
+  (Ribbon/Navigator → Toolkit; Workspace → Navigator + Toolkit; Docking → Workspace + Navigator + Toolkit).
+- Test projects are **package based**: they reference the sibling adapter project(s) and the Krypton family NuGet.
+  They never reference Krypton source projects or `Krypton.Test.WinForms`.
+- Reuse `Finder<T>`, `ControlTester<T,TThis>`, `ComponentTester`, `ToolStripItemTester<,>`, `FormTester`,
+  `ModalFormTester`, `ReflectionTester`, `KeyboardController`, `MouseController`, `TouchController`.
+  Add Krypton-specific code only where a documented Krypton API or interaction cannot use them.
 
-### Validation Approach
-Validate the roadmap against the current NUnitForms adapter/test conventions and Krypton family project graph. The roadmap’s future implementation matrix requires builds and package checks for every adapter and runnable Windows Forms tests for each matching test project.
+### Base tester conventions (from `source/NUnitForms.Test`)
+- Fixtures derive from `NUnitFormTest`; one `TestForms/<Xxx>TestForm` per control; tests named `A010_...`.
+- Test project: `Microsoft.NET.Test.Sdk` 18.13.0, `NUnit3TestAdapter` 6.4.0, `NUnit` 5.0.0, `coverlet.collector` 10.1.1,
+  `NUnit.Analyzers` 4.16.0, `System.Resources.Extensions` 11.0.1, `IsPackable=false`, `TestTfmsInParallel=false`.
 
-### Key Scenarios to Specify
-- Each family test project builds against its sibling adapter and corresponding Krypton NuGet package, with fixture forms owned locally and modeled on Krypton’s existing test forms.
-- Tester lookup by form/name/index, shared control/component operations, and keyboard/mouse/touch interactions work through base APIs unless a family-specific behavior requires an explicit wrapper.
-- Special operations such as button activation exercise the control’s normal semantics through `PerformClick()` rather than merely invoking an event delegate.
-- Packing/installing a family adapter provides its own Krypton family, the Toolkit adapter foundation where required, and only upstream Krypton package dependencies; test projects remain non-packable.
+---
 
-### Validation Constraints
-This task produces documentation only, so no project build or runtime tests are required. Cross-check claims against the existing adapter project, `source/NUnitForms.Test/NUnit.WinForms.Test.csproj`, base finder/tester/controller implementations, Krypton’s shared tester examples, and the five Krypton family project references.
+## 3. Prerequisite – `NUnit.WinForms` Finder extension point
 
-# Delivery Steps
+### Why
+`Finder<T>.Find(name, obj, src)` (`source/NUnitForms/Finders/Finder.cs`, line 174) walks only
+`Form.MainMenuStrip`, `ToolStrip.Items`, `ToolStripDropDownItem.DropDownItems`, `Control.Controls`, `ContextMenuStrip`
+(plus `Menu`/`ContextMenu` on `NETFRAMEWORK`). `Name()` (line 303) falls back to `Component.Site.Name` and throws for
+unsited components; `Parent()` (line 285) falls back to `Component.Container`. `Tester<T,TThis>.GetFinder()`
+(`source/NUnitForms/Testers/Tester.cs`, line 167) is `private`.
 
-###   Step 1: Define the family project layout and supported-type inventory
-The roadmap names all adapter/test project pairs in the `NUnit.WinForms.Krypton` container and classifies the public Krypton surface for typed tester coverage.
+Therefore Krypton trees that are **not** in `Control.Controls` are invisible to every tester: ribbon tabs/groups/items,
+`KryptonContextMenu.Items`, `ButtonSpecs`, hidden `KryptonPage`s, workspace sequences and docking elements.
 
-- Specify `NUnit.WinForms.Krypton-Toolkit`, `-Ribbon`, `-Navigator`, `-Workspace`, and `-Docking` adapter project directories, with matching `NUnit.WinForms.Krypton-<Family>.Tests` directories.
-- Record that the existing `NUnit.WinForms.Krypton.csproj` becomes the Toolkit adapter project and that `NUnit.WinForms.Krypton` remains the parent container/documentation directory.
-- Describe an inventory table that classifies public controls, forms/dialogs, and non-visual components by family and `Control` versus `Component` tester base.
-- Map `Finder<T>`, `Tester<T,TThis>`, `ControlTester<T,TThis>`, `ComponentTester`, `ReflectionTester`, and shared input controllers to their intended reuse; use the existing Krypton tester classes as behavioral examples.
+### Step P.1 – `FinderRegistry` (base)
+New file `source/NUnitForms/Finders/FinderRegistry.cs`:
+```csharp
+public static class FinderRegistry
+{
+    /// Called for every visited object; return extra children (or null) to be walked.
+    public static void RegisterChildEnumerator(Func<object, IEnumerable<object>?> enumerator);
+    /// Consulted before Component.Site.Name; return null when not applicable.
+    public static void RegisterNameResolver(Func<object, string?> resolver);
+    /// Consulted before Component.Container; return null when not applicable.
+    public static void RegisterParentResolver(Func<object, object?> resolver);
 
-###   Step 2: Specify adapter package boundaries and family dependencies
-The roadmap defines optional family packages whose project and package identifiers follow the requested `-<Family>` naming and existing Krypton dependency graph.
+    internal static IEnumerable<object> Children(object o);
+    internal static string? Name(object o);
+    internal static object? Parent(object o);
+}
+```
+Registration is thread-safe (copy-on-write arrays) and idempotent per delegate instance.
 
-- Define the Toolkit adapter as the shared Krypton tester foundation and Ribbon, Navigator, Workspace, and Docking as optional add-on adapters.
-- Map each adapter to its matching Krypton NuGet package and the Toolkit adapter foundation where needed.
-- Document the confirmed upstream graph: Ribbon and Navigator depend on Toolkit; Workspace depends on Navigator and Toolkit; Docking depends on Navigator, Workspace, and Toolkit.
-- State that additional finders or controller wrappers are added only when generic lookup or base interaction facilities cannot express tested behavior.
+### Step P.2 – `Finder.cs` changes (base)
+- End of `Find(name, obj, src)`: `foreach (object child in FinderRegistry.Children(obj)) results.AddRange(Find(name, child, obj));`
+- `Name(o)`: try `FinderRegistry.Name(o)` first; for an unsited `Component` return `null`-safe (`component.Site?.Name`)
+  instead of throwing so unknown components simply do not match.
+- `Parent(o)`: try `FinderRegistry.Parent(o)` first, then the existing switch.
+- `Matches()` must tolerate a `null` name from `Name()` (no match, no exception).
 
-###   Step 3: Plan per-family package-based tests and verification
-The roadmap gives every family adapter a matching non-packable test project with package-based Krypton dependencies and focused local fixture forms.
+### Step P.3 – `Tester<T,TThis>.GetFinder()` → `protected virtual` (base)
+Allows a family tester to substitute a pre-filtered finder when needed (e.g. floating docking windows).
 
-- Specify test-project references to the sibling adapter project and the corresponding Krypton family NuGet package; do not link tests to Krypton source projects or its shared test project.
-- Model local fixture forms/hosts on Krypton’s existing test forms and `Krypton.Test.WinForms/ControlHost.cs`; use `KryptonControlTester` and `KryptonButtonTester` for finder and special activation patterns such as `PerformClick()`.
-- Define per-family build/package checks and Windows Forms behavior tests for lookup by form/name/index, inherited shared interactions, and family-specific tester behavior.
-- Add package-consumer checks for optional dependencies and cross-check the roadmap against the existing adapter/test project conventions, base tester/controller classes, Krypton examples, and family project references; do not modify implementation or run code tests for this documentation-only task.
+### Step P.4 – Base tests + release
+- Tests in `source/NUnitForms.Test`: registered enumerator children are found; name resolver precedence over `Site.Name`;
+  parent resolver precedence; unsited component does not throw and yields `NoSuchControlException`.
+- Publish a new `NUnit.WinForms` package; bump all five adapters from `4.2612.29`.
+
+### What is blocked on P.*
+| Blocked | Not blocked |
+|---|---|
+| All category **C** steps (components), Navigator hidden-page lookup (N.0), Workspace tree (W.0), Docking tree (D.0), Toolkit `ButtonSpec` / `KryptonContextMenu` walkers (T.0b) | All Toolkit category **A**, **B**, **D** steps – they use `Control.Controls` / modal-form lookup already supported by the base |
+
+---
+
+## 4. Project wiring steps
+
+| Step | Action |
+|---|---|
+| X.1 | Add `PackageReference Krypton.Toolkit` to `-Toolkit`; `Krypton.Ribbon` to `-Ribbon`; `Krypton.Navigator` to `-Navigator`; `Krypton.Workspace` to `-Workspace`; `Krypton.Docking` to `-Docking` (version `110.26.11.334` or newer). |
+| X.2 | Add `ProjectReference`s: `-Ribbon`, `-Navigator`, `-Workspace`, `-Docking` → `-Toolkit`; `-Workspace` → `-Navigator`; `-Docking` → `-Workspace` + `-Navigator`. |
+| X.3 | Create `NUnit.WinForms.Krypton-<Family>.Tests` for each family by copying `source/NUnitForms.Test/NUnit.WinForms.Test.csproj` (same TFMs, `IsPackable=false`, `TestTfmsInParallel=false`, same test SDK/adapter/coverlet versions); reference the sibling adapter project(s) and the family Krypton package. |
+| X.4 | Add the five test projects to the `/NUnit.WinForms.Krypton/` folder in `NUnitForms.slnx`. |
+| X.5 | Update `Package_ReadMe.md` / `Release_Notes.md` with the family list and the base-package minimum version once P.4 ships. |
+
+---
+
+## 5. Categories and per-step template
+
+### Categories
+- **A** – Krypton-derived `Control` (base is `VisualSimpleBase`, `VisualControlBase`, `VisualPanel`, `VisualControlContainment`, `VisualForm`, …).
+  Work: `Krypton<X>Tester : KryptonControlTester<X, Krypton<X>Tester>` + fixture form + test.
+- **B** – BCL-derived (`Label`, `DataGridView`, `ToolStrip`, `UserControl`, …).
+  Work: fixture form + test that proves the **existing base tester** finds and drives it (assignability in `Finder<T>`).
+  Add a thin typed tester only if a Krypton-specific operation is needed.
+- **C** – `Component` item (not in `Control.Controls`).
+  Work: `Krypton<X>Tester : KryptonComponentTester<X, Krypton<X>Tester>` + walker registration + test. **Requires P.***.
+- **D** – Modal dialog / static API.
+  Work: handler-based test using `ModalFormTester` / `ExpectModal` against the Krypton `Visual*Form` control names;
+  a tester class only where a reusable accessor (e.g. `KryptonMessageBoxTester.ClickOk()`) is useful.
+
+### Template (applies to every step in §6–§10)
+1. **Adapter file** `Testers/<KryptonType>Tester.cs` (A/C) deriving from the stated base; overrides listed in the step.
+2. **Fixture** `TestForms/<KryptonType>TestForm.cs` + `.Designer.cs` in the family `.Tests` project; control named `<camelCaseType>1`.
+3. **Test** `<KryptonType>Test.cs` (`NUnitFormTest` fixture) with at least:
+   - find by name; find by name + form; duplicate names → `tester[1]` index and `AmbiguousNameException` for unindexed;
+   - `Text` (where the type has text);
+   - primary operation reaches the control's public event/state (not merely the event delegate);
+   - hidden → `ControlNotVisibleException`; disabled → `ControlNotEnabledException` (A only);
+   - one `KeyboardController` / `MouseController` interaction where the base example has one.
+4. Pointer-drag tests are `[Category("InteractiveDesktop")]`.
+
+### Excluded (no steps)
+Designer classes (`*Designer`, `*ActionList`), palette/theme/renderer classes (`Palette*`, `Renderer*`, `KryptonCustomPaletteBase`),
+`View*`/`Visual*` internals, `*Collection` / `*Values` / `*Storage` types, `KryptonDataGridView*Cell/Column/EditingControl`
+(folded into T.42), `KryptonIntegratedToolbar*Command` variants (folded into T.50).
+
+---
+
+## 6. Toolkit steps (`KS\Krypton Components\Core\Krypton.Toolkit\`)
+
+### Foundation
+| Step | Deliverable |
+|---|---|
+| T.0a | `Testers/KryptonControlTester.cs` – `KryptonControlTester<TControl,TThis> : ControlTester<TControl,TThis>` (port of `KS\Unit Tests\Shared\Krypton.Test.WinForms\KryptonControlTester.cs`); `Testers/KryptonComponentTester.cs` – `KryptonComponentTester<TComponent,TThis> : Tester<TComponent,TThis>` with `virtual string Text`, `virtual void Click()` (`FireEvent("Click")`), `Enabled`, `Visible` guards. |
+| T.0b | `Finders/KryptonToolkitFinderSupport.cs` – `[ModuleInitializer] Register()` (static ctor fallback on `net472/net48`) registering walkers: `ButtonSpecs` on any Krypton control/form; `KryptonContextMenu.Items` recursing `KryptonContextMenuItems`/`KryptonContextMenuItemBase`; `KryptonGroup/KryptonGroupBox/KryptonHeaderGroup.Panel`; `KryptonSplitContainer.Panel1/Panel2`; `Control.KryptonContextMenu` property. Names: `ButtonSpec.UniqueName`; context-menu items `Site?.Name ?? Tag as string ?? Text`. Parents: owning control captured during the walk. **Blocked on P.***. |
+| T.0c | `NUnit.WinForms.Krypton-Toolkit.Tests` project + `KryptonFormTestFixture` (a `NUnitFormTest` subclass that hosts a `KryptonForm`, modelled on `KS\Unit Tests\Shared\Krypton.Test.WinForms\ControlHost.cs` / `UiThread.cs`). |
+
+### Per-control steps (`Controls Toolkit\`)
+| Step | Type | Krypton base | Cat | Tester base / overrides / key test |
+|---|---|---|---|---|
+| T.1 | `KryptonButton` | `KryptonDropButton` | A | `Click()` → `PerformClick()` (port `KryptonButtonTester`); test `Click` event fires, `DialogResult` honoured |
+| T.2 | `KryptonCheckButton` | `KryptonButton` | A | `Check()/UnCheck()` via `Checked`; `CheckedChanged` fires |
+| T.3 | `KryptonDropButton` | `VisualSimpleBase` | A | `Click()` → `PerformClick()`; `DropDown` event / `KryptonContextMenu` shown |
+| T.4 | `KryptonSplitButton` | `KryptonDropButton` | A | `ClickButtonArea()` vs `ClickDropArea()` (mouse at `SplitRectangle`) |
+| T.5 | `KryptonColorButton` | `VisualSimpleBase` | A | `SelectedColor` get/set; `SelectedColorChanged` |
+| T.6 | `KryptonAlternateCommandLinkButton`, `KryptonPoweredByButton` | `KryptonButton` | A | reuse `KryptonButtonTester`; assignability test only |
+| T.7 | `KryptonCheckBox` | `VisualSimpleBase` | A | `Check()/UnCheck()/CheckState`; `ThreeState` |
+| T.8 | `KryptonRadioButton` | `VisualSimpleBase` | A | `Check()`; group exclusivity across two buttons |
+| T.9 | `KryptonToggleSwitch` | `Control` | A | `Toggle()`; `Checked`; `CheckedChanged` |
+| T.10 | `KryptonCheckSet` | `Component` | C | `CheckedButton`/`CheckedIndex`; selecting one un-checks others |
+| T.11 | `KryptonLabel` / `KryptonWrapLabel` | `VisualSimpleBase` / `Label` | A / B | `Text`; wrap label uses base `LabelTester` |
+| T.12 | `KryptonLinkLabel` / `KryptonLinkWrapLabel` | `KryptonLabel` / `LinkLabel` | A / B | `Click()` → `LinkClicked`; wrap via base `LinkLabelTester` |
+| T.13 | `KryptonHeader` | `VisualSimpleBase` | A | `Values.Heading/Description`; header `ButtonSpecs` (with T.49) |
+| T.14 | `KryptonTextBox` | `VisualControlBase` | A | `Enter(string)` types into inner `TextBox`; `TextChanged`; `ReadOnly` |
+| T.15 | `KryptonMaskedTextBox` | `VisualControlBase` | A | `Enter`; `Mask`; `MaskCompleted` |
+| T.16 | `KryptonRichTextBox` | `VisualControlBase` | A | `Enter`; `Rtf`; `SelectionStart/Length` |
+| T.17 | `KryptonComboBox` / `KryptonThemeComboBox` | `VisualControlBase` | A | `Select(int)`, `Select(string)`, `Enter`; `SelectedIndexChanged` |
+| T.18 | `KryptonListBox` / `KryptonThemeListBox` | `VisualControlBase` | A | `Select(int|string)`, `ClearSelected`; multi-select |
+| T.19 | `KryptonCheckedListBox` | `VisualControlBase` | A | `CheckItem(int)`, `UnCheckItem(int)`; `ItemCheck` |
+| T.20 | `KryptonListView` / `KryptonThemeListView` | `VisualControlBase` | A | `Select(int)`; `SelectedIndexChanged`; `View` modes |
+| T.21 | `KryptonTreeView` | `VisualControlBase` | A | `SelectNode("a/b/c")`, `Expand/Collapse`; `AfterSelect` |
+| T.22 | `KryptonNumericUpDown` | `VisualControlBase` | A | `EnterValue(decimal)`, `Up()/Down()`; `ValueChanged` |
+| T.23 | `KryptonDomainUpDown` | `VisualControlBase` | A | `Select(string)`, `Up()/Down()` |
+| T.24 | `KryptonDateTimePicker` | `VisualControlBase` | A | `SetValue(DateTime)`, `Checked`; `ValueChanged` |
+| T.25 | `KryptonDateRangePicker` | `VisualControlBase` | A | start/end set; range-changed event |
+| T.26 | `KryptonMonthCalendar` | `VisualSimpleBase` | A | `SelectDate(DateTime)`; `DateChanged` |
+| T.27 | `KryptonTrackBar` | `VisualSimpleBase` | A | `SetValue(int)`; `ValueChanged`; keyboard arrows |
+| T.28 | `KryptonProgressBar` | `Control` | A | `Value`, `Style`; `PerformStep` |
+| T.29 | `KryptonScrollBar` / `KryptonHScrollBar` / `KryptonVScrollBar` | `Control` | A | `Scroll(int)`; `Scroll` event |
+| T.30 | `KryptonRating` | `VisualSimpleBase` | A | `Rate(int)`; `ValueChanged` |
+| T.31 | `KryptonCalcInput` | `VisualControlBase` | A | `Enter(string)`; evaluated `Value` |
+| T.32 | `KryptonTagInput` | `VisualPanel` | A | `AddTag(string)`, `RemoveTag(string)`; tag collection |
+| T.33 | `KryptonBreadCrumb` | `VisualSimpleBase` | A | `SelectItem(string)`; `SelectedItemChanged` |
+| T.34 | `KryptonPropertyGrid` | `VisualControlBase` | A | `SelectedObject`; `PropertyValueChanged` via inner grid |
+| T.35 | `KryptonPrintPreviewControl` | `VisualControlBase` | A | `StartPage`, `Zoom`; `Document` set |
+| T.36 | `KryptonMenuBar` | `VisualSimpleBase` | A + C | items through T.48 walker; `Click()` on an item |
+| T.37 | `KryptonSeparator` / `KryptonBorderEdge` | `VisualControl(Base)` | A | `SplitterMoved` via `MouseController` drag (`InteractiveDesktop`) |
+| T.38 | `KryptonPanel` / `KryptonAcrylicPanel` / `KryptonGroupPanel` / `KryptonSplitterPanel` | `VisualPanel` | A | container; child `KryptonButton` found through panel |
+| T.39 | `KryptonGroup` / `KryptonGroupBox` / `KryptonHeaderGroup` | `VisualControlContainment` | A | child found through `.Panel` (T.0b); header `ButtonSpecs`; `Collapsed` (HeaderGroup) |
+| T.40 | `KryptonSplitContainer` | `VisualControlContainment` | A | children via `Panel1/Panel2` (T.0b); `SplitterDistance`; `Panel1Collapsed` |
+| T.41 | `KryptonForm` / `KryptonCaptionForm` | `VisualForm` | A | `KryptonFormTester : FormTester`-style: `Close()`, `ButtonSpecs`, `CloseBox`; found via `FormFinder` |
+| T.42 | `KryptonDataGridView` (+ Krypton cells / columns / editing controls) | `DataGridView` | B | base `DataGridViewTester`; fixture copied from `WinFormsIntegrationTests`; edit a `KryptonDataGridViewTextBoxColumn` cell; hosted Krypton editing control found as A |
+| T.43 | `KryptonFlowLayoutPanel` / `KryptonTableLayoutPanel` | `FlowLayoutPanel` / `TableLayoutPanel` | B | base tester; children found |
+| T.44 | `KryptonPictureBox` / `KryptonWebBrowser` | `PictureBox` / `WebBrowser` | B | base testers; `Image` / `DocumentText` |
+| T.45 | `KryptonMenuStrip` / `KryptonStatusStrip` / `KryptonToolStrip` / `KryptonToolStripContainer` / `KryptonToolStripMenuItem` | `ToolStrip` family | B | base `ToolStripMenuItemTester` etc.; menu walk already supported |
+| T.46 | `KryptonToolStripComboBox` / `KryptonToolStripThemeComboBox` / `KryptonProgressBarToolStripItem` | `ToolStripControlHost` | B | `ToolStripItemTester`; hosted control via A tester |
+| T.47 | `KryptonBindingNavigator` / `KryptonButtonPanel` / `KryptonToolkitPoweredByControl` | `UserControl` | B | `UserControlTester`; inner buttons found |
+| T.48 | `KryptonContextMenu` + `KryptonContextMenuItem(s)`, `…CheckBox`, `…RadioButton`, `…CheckButton`, `…ColorColumns`, `…ImageSelect`, `…LinkLabel`, `…MonthCalendar`, `…Heading`, `…Separator` | `Component` | C | walker (T.0b); `KryptonContextMenuItemTester.Click()` → `PerformClick()`; checkbox/radio `Checked`; `Show()` then find |
+| T.49 | `ButtonSpecAny` / `ButtonSpecHeaderGroup` / `ButtonSpecNavigator` | `Component` | C | `ButtonSpecTester.Click()` → `PerformClick()`; name = `UniqueName`; `Checked`, `Enabled` |
+| T.50 | `KryptonCommand` (+ `KryptonButtonSpecTypedCommand`, `KryptonHelpCommand`, `KryptonIntegratedToolbar*Command`) | `Component` | C | `PerformExecute()`; `Execute` event; bound button reflects `Enabled` |
+| T.51 | `KryptonManager`, `KryptonToolTip`, `KryptonErrorProvider`, `KryptonHelpProvider`, `KryptonTimer`, `KryptonNotifyIcon`, `KryptonFormTitleBar`, `KryptonIntegratedToolBarManager`, `KryptonToastNotificationManager`, `KryptonInputBoxManager` | `Component` | C | base `ComponentTester` via `Site.Name` (sited by designer); one smoke test each (e.g. `GlobalPaletteMode` change repaints, `SetError` shows) |
+| T.52 | `KryptonMessageBox` | static → `VisualMessageBoxForm` | D | `KryptonMessageBoxTester` (buttons by name, `Text`); `ExpectModal` handler clicks OK/Cancel; result returned |
+| T.53 | `KryptonInputBox` | static → `VisualInputBoxForm` | D | handler enters text + OK; returned string |
+| T.54 | `KryptonExceptionDialog` / `KryptonInformationBox` / `KryptonThemeBrowser` / `KryptonSplashScreen` / `KryptonMultilineStringEditor` / `KryptonStringCollectionEditor` | static → `Visual*Form` | D | modal handler tests; one per dialog |
+| T.55 | `KryptonOpenFileDialog` / `KryptonSaveFileDialog` / `KryptonFolderBrowserDialog` | `ShellDialogWrapper` | D | native shell; reuse `FileDialogTester` pattern (cancel / enter filename) |
+| T.56 | `KryptonColorDialog` / `KryptonFontDialog` / `KryptonPrintDialog` / `KryptonPrintPreviewDialog` | BCL `CommonDialog` / `Component` | D | modal handler tests (cancel path at minimum) |
+
+---
+
+## 7. Ribbon steps (`KS\Krypton Components\Core\Krypton.Ribbon\`)
+
+Source folders: `Controls Ribbon\`, `Group Contents\`, `Controls Backstage\`.
+Fixture guidance: `KS\Unit Tests\Integration\Krypton.WinForms.Integration.Tests\WinFormsIntegrationTests.cs`
+(`Ribbon_TabSelectionAndGroupVisibility`).
+
+| Step | Type | Krypton base | Cat | Tester base / overrides / key test |
+|---|---|---|---|---|
+| R.0 | `KryptonRibbonFinderSupport` + `NUnit.WinForms.Krypton-Ribbon.Tests` | – | – | walker: `RibbonTabs` → `Groups` → `Items` (containers recurse), `QATButtons`, `RibbonContexts`, `BackstageView` pages; names `Site?.Name ?? TextLine1 ?? Text ?? KeyTip`. **Blocked on P.*** |
+| R.1 | `KryptonRibbon` | `VisualSimple` | A | `SelectTab(string|int)`, `SelectedTab`, `Minimized`; `SelectedTabChanged` |
+| R.2 | `KryptonRibbonToolbar` | `VisualSimpleBase` | A | items via walker; click a button |
+| R.3 | `KryptonGallery` | `VisualSimpleBase` | A | `SelectedIndex`; `SelectedIndexChanged` |
+| R.4 | `KryptonRibbonTab` | `Component` | C | `Select()`; `Visible`; `ContextName` |
+| R.5 | `KryptonRibbonGroup` | `Component` | C | `Visible`, `Collapsed`, `DialogBoxLauncher` click |
+| R.6 | `KryptonRibbonGroupTriple` / `Lines` / `Cluster` / `Stack` / `Separator` / `Gallery` | `KryptonRibbonGroupContainer` | C | children found through container; `Visible` |
+| R.7 | `KryptonRibbonGroupButton` / `KryptonRibbonGroupClusterButton` | `KryptonRibbonGroupItem` | C | `Click()` → `PerformClick()`; `ButtonType` Check toggles `Checked`; `DropDown` |
+| R.8 | `KryptonRibbonGroupCheckBox` / `KryptonRibbonGroupRadioButton` | `KryptonRibbonGroupItem` | C | `Check()/UnCheck()`; `CheckedChanged` |
+| R.9 | `KryptonRibbonGroupColorButton` / `KryptonRibbonGroupClusterColorButton` | `KryptonRibbonGroupItem` | C | `SelectedColor`; `SelectedColorChanged` |
+| R.10 | `KryptonRibbonGroupComboBox` + `KryptonFontRibbonComboBox` / `KryptonFontStyleRibbonComboBox` / `KryptonRibbonGroupThemeComboBox` | `KryptonRibbonGroupItem` | C | hosted `KryptonComboBox` via T.17; `Select`, `Text` |
+| R.11 | `KryptonRibbonGroupTextBox` / `MaskedTextBox` / `RichTextBox` | `KryptonRibbonGroupItem` | C | hosted controls via T.14–T.16; `Enter` |
+| R.12 | `KryptonRibbonGroupNumericUpDown` / `DomainUpDown` / `DateTimePicker` / `TrackBar` | `KryptonRibbonGroupItem` | C | hosted controls via T.22–T.24, T.27 |
+| R.13 | `KryptonRibbonGroupLabel` / `KryptonRibbonGroupCustomControl` | `KryptonRibbonGroupItem` | C | `TextLine1/2`; custom control found as child |
+| R.14 | `KryptonRibbonQATButton` | `Component` | C | `Click()` → `PerformClick()`; `Visible` |
+| R.15 | `KryptonRibbonContext` / `KryptonRibbonRecentDoc` | `Component` | C | `SelectedContext` activates tab; recent doc `Click` |
+| R.16 | `KryptonBackstageView` / `KryptonBackstagePage` (A) + `KryptonBackstageCommand` (C) | `KryptonPanel` / `Component` | A + C | `ShowBackstage()`, select page by name; command `PerformExecute` |
+
+---
+
+## 8. Navigator steps (`KS\Krypton Components\Core\Krypton.Navigator\`)
+
+Source folders: `Controls Navigator\`, `Page\`. Fixture guidance: `WinFormsIntegrationTests.Navigator_SwitchInsertAndRemovePages`.
+
+| Step | Type | Krypton base | Cat | Tester base / overrides / key test |
+|---|---|---|---|---|
+| N.0 | `KryptonNavigatorFinderSupport` + `NUnit.WinForms.Krypton-Navigator.Tests` | – | – | walker: `Pages` (hidden pages are **not** in `Controls`), page `ButtonSpecs`; names `Name ?? UniqueName`. **Blocked on P.*** |
+| N.1 | `KryptonNavigator` | `VisualSimple` | A | `SelectPage(string|int)`, `SelectedPage`, `Pages.Count`, `Insert/Remove`; `SelectedPageChanged`, `CloseAction` |
+| N.2 | `KryptonPage` | `VisualPanel` | A | find by `Name`/`UniqueName` even when hidden; child controls found; page `ButtonSpecs` (T.49); `Flags` |
+| N.3 | Navigator mode matrix | – | test only | one parameterised fixture over `NavigatorMode` (`BarTabGroup`, `BarRibbonTabGroup`, `OutlookFull`, `StackCheckButtonGroup`, `HeaderGroupTab`, `Panel`); `SelectPage` works in every mode |
+
+Adapter rule: `-Navigator` references `-Toolkit`; `-Workspace` references `-Navigator` (`KryptonWorkspaceCell : KryptonNavigator`).
+
+---
+
+## 9. Workspace steps (`KS\Krypton Components\Core\Krypton.Workspace\Controls Workspace\`)
+
+Fixture guidance: `WinFormsIntegrationTests.Workspace_Restore_KeepsTheCells`.
+
+| Step | Type | Krypton base | Cat | Tester base / overrides / key test |
+|---|---|---|---|---|
+| W.0 | `KryptonWorkspaceFinderSupport` + `NUnit.WinForms.Krypton-Workspace.Tests` | – | – | walker: `Root` sequence → `Children` (cells / sequences); names `UniqueName`. **Blocked on P.*** |
+| W.1 | `KryptonWorkspace` | `VisualContainerControl` | A | `ActiveCell`, `ActivePage`, `FirstCell()/NextCell()`, `SaveLayoutToArray/LoadLayoutFromArray` round-trip; `ActiveCellChanged` |
+| W.2 | `KryptonWorkspaceCell` | `KryptonNavigator` | A | reuse `KryptonNavigatorTester` (N.1) + `Maximize()/Restore()`; found by `UniqueName` |
+| W.3 | `KryptonWorkspaceSequence` | `Component` | C | `Orientation`, `Children.Count`, add/remove cell |
+
+---
+
+## 10. Docking steps (`KS\Krypton Components\Core\Krypton.Docking\`)
+
+Source folders: `Control Docking\`, `Elements Impl\`. Fixture guidance: `WinFormsIntegrationTests.Docking_SaveAndLoad_KeepsTheWorkspaceName`.
+
+| Step | Type | Krypton base | Cat | Tester base / overrides / key test |
+|---|---|---|---|---|
+| D.0 | `KryptonDockingFinderSupport` + `NUnit.WinForms.Krypton-Docking.Tests` | – | – | walker: `KryptonDockingManager` element tree (`IDockingElement.Name`, children), floating windows surfaced as forms; `GetFinder()` override for floating-window scope. **Blocked on P.*** |
+| D.1 | `KryptonDockingManager` | `Component` | C | `ManageControl/ManageWorkspace/ManageFloating`, `AddDockspace`, `FindPageElement`, `ShowPage/HidePage/ClosePage`; `PageCloseRequest` |
+| D.2 | `KryptonDockableWorkspace` | `KryptonWorkspace` | A | reuse W.1 tester; assignability |
+| D.3 | `KryptonDockableNavigator` | `KryptonNavigator` | A | reuse N.1 tester; assignability |
+| D.4 | `KryptonDockspace` / `KryptonFloatspace` / `KryptonSpace` | `KryptonWorkspace` | A | cells found; `CellCount` |
+| D.5 | `KryptonFloatingWindow` | `KryptonForm` | A | found via `FormFinder`; `Close()`; page returns to manager |
+| D.6 | `KryptonAutoHiddenGroup` / `KryptonAutoHiddenPanel` / `KryptonAutoHiddenSlidePanel` | `VisualSimpleBase` / `KryptonPanel` | A | `SlideIn(page)/SlideOut()`; `AutoHiddenShowing` |
+| D.7 | `KryptonDockspaceSeparator` | `KryptonSeparator` | A | drag via `MouseController` (`InteractiveDesktop`); `SplitterMoved` |
+| D.8 | `KryptonStorePage` / `KryptonAutoHiddenProxyPage` | `KryptonPage` | A | store/restore round-trip; proxy resolves to real page |
+| D.9 | Persistence round-trip | – | test only | `SaveConfigToArray` / `LoadConfigFromArray`; workspace name and page set preserved |
+
+---
+
+## 11. Validation matrix
+
+| Check | Toolkit | Ribbon | Navigator | Workspace | Docking |
+|---|---|---|---|---|---|
+| Adapter builds on all 5 TFMs | ☐ | ☐ | ☐ | ☐ | ☐ |
+| `dotnet pack` output depends only on own family + `-Toolkit` (+ `-Navigator`/`-Workspace` where chained) + upstream Krypton packages | ☐ | ☐ | ☐ | ☐ | ☐ |
+| `.Tests` green on a hidden desktop, `TestTfmsInParallel=false` | ☐ | ☐ | ☐ | ☐ | ☐ |
+| Every step in §6–§10 has its minimum test cases | ☐ | ☐ | ☐ | ☐ | ☐ |
+| `InteractiveDesktop` tests excluded from default CI run | ☐ | ☐ | ☐ | ☐ | ☐ |
+
+### Edge-case checklist (applies to every family)
+- Duplicate names across forms → `tester[1]` index works; unindexed → `AmbiguousNameException`.
+- Unsited Krypton component → name resolver returns `null`; no exception; `NoSuchControlException` on lookup.
+- Hidden `KryptonPage` (not in `Controls`) → still found via N.0 walker.
+- Disabled / invisible Krypton control → `ControlNotEnabledException` / `ControlNotVisibleException` from the base `Click()` path.
+- No dependency on an interactive desktop in default runs; pointer-drag tests tagged `[Category("InteractiveDesktop")]`.
+
+---
+
+## 12. Recommended execution order
+
+1. **P.1–P.4** (base extension point + release) – in parallel with 2.
+2. **X.1–X.4**, **T.0a**, **T.0c**, then Toolkit **A/B/D** steps (T.1–T.9, T.11–T.47, T.52–T.56).
+3. After the new `NUnit.WinForms` ships: **T.0b**, Toolkit **C** steps (T.10, T.48–T.51), then **R.0–R.16**, **N.0–N.3**.
+4. **W.0–W.3**, then **D.0–D.9**.
+5. **X.5** and the §11 matrix sign-off per family.
