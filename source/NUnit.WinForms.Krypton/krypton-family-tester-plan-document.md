@@ -28,15 +28,16 @@ Krypton NuGet ids: `Krypton.Toolkit`, `Krypton.Ribbon`, `Krypton.Navigator`, `Kr
 | P.1 `FinderRegistry` extension point | Created in `source/NUnitForms/Finders/FinderRegistry.cs` with thread-safe copy-on-write registration, idempotence, and unregistration helpers |
 | P.2 `Finder.cs` registry integration | Added registered child traversal, name/parent resolver precedence, and null-safe matching for unnamed objects |
 | P.3 `Tester<T,TThis>.GetFinder()` override point | Changed `GetFinder()` to `protected virtual`, enabling family testers to supply pre-filtered finders |
+| P.4 Base tests + release | Added FinderRegistry/override coverage; packed `NUnit.WinForms.5.2701.2.nupkg` and bumped all five adapters to that minimum base version |
 
-Each adapter currently references only `NUnit` 5.0.0 and `NUnit.WinForms` 4.2612.29.
+Each adapter references `NUnit` 5.0.0 and `NUnit.WinForms` 5.2701.2.
 
 ### Not yet done
 - No `.cs` source files in any adapter.
 - No Krypton family `PackageReference`s.
 - No inter-adapter `ProjectReference`s (Ribbon/Navigator/Workspace/Docking → Toolkit, Workspace → Navigator, Docking → Workspace + Navigator).
 - No `NUnit.WinForms.Krypton-<Family>.Tests` projects.
-- P.4 (base tests and release) is not yet complete (see §3).
+- P.4 base package release is prepared locally; external NuGet/GitHub package publication requires repository release credentials.
 
 ---
 
@@ -57,10 +58,10 @@ source/NUnit.WinForms.Krypton/
     KryptonFormTestFixture.cs
     TestForms/<Control>TestForm.cs (+ .Designer.cs)
     <Control>Test.cs
-  NUnit.WinForms.Krypton-Ribbon/      (+ NUnit.WinForms.Krypton-Ribbon.Tests)
-  NUnit.WinForms.Krypton-Navigator/   (+ NUnit.WinForms.Krypton-Navigator.Tests)
-  NUnit.WinForms.Krypton-Workspace/   (+ NUnit.WinForms.Krypton-Workspace.Tests)
-  NUnit.WinForms.Krypton-Docking/     (+ NUnit.WinForms.Krypton-Docking.Tests)
+  NUnit.WinForms.Krypton-Ribbon/      (+ Testing/NUnit.WinForms.Krypton-Ribbon.Tests)
+  NUnit.WinForms.Krypton-Navigator/   (+ Testing/NUnit.WinForms.Krypton-Navigator.Tests)
+  NUnit.WinForms.Krypton-Workspace/   (+ Testing/NUnit.WinForms.Krypton-Workspace.Tests)
+  NUnit.WinForms.Krypton-Docking/     (+ Testing/NUnit.WinForms.Krypton-Docking.Tests)
 ```
 
 ### Dependency graph

@@ -97,6 +97,6 @@
 
 	<ItemGroup>
 		<PackageReference Include="NUnit" Version="5.0.0" />
-		<PackageReference Include="NUnit.WinForms" Version="4.2612.29" />
+		<PackageReference Include="NUnit.WinForms" Version="5.2701.2" />
 	</ItemGroup>
 </Project>

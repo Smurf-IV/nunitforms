@@ -13,6 +13,7 @@
     - Regression coverage exercises `ShowAsync` and `ShowDialogAsync`; modeless tests require a live WinForms message loop and `WindowsFormsSynchronizationContext`.
 - ✅ Add some "Missed Coverage" gaps tests.
 - ✅ .NET 9 has added `ToolStripItem.SelectedChanged`, which can be used to detect when a menu item is highlighted.
+- ✅ Added `FinderRegistry` extension points for registered child enumeration and name/parent resolution, plus a protected virtual `Tester<T,TThis>.GetFinder()` override point for family adapters.
 
 
 ----
