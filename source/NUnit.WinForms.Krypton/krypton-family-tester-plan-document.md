@@ -201,14 +201,17 @@ Designer classes (`*Designer`, `*ActionList`), palette/theme/renderer classes (`
 | T.0c | `NUnit.WinForms.Krypton-Toolkit.Tests` project + `KryptonFormTestFixture` (a `NUnitFormTest` subclass that hosts a `KryptonForm`, modelled on `KS\Unit Tests\Shared\Krypton.Test.WinForms\ControlHost.cs` / `UiThread.cs`). |
 
 ### Per-control steps (`Controls Toolkit\`)
+
+The table is in base-to-derived implementation order. T.1–T.6 are renumbered for that inheritance order; the remaining step IDs are retained for cross-reference stability.
+
 | Step | Type | Krypton base | Cat | Tester base / overrides / key test |
 |---|---|---|---|---|
-| T.1 | `KryptonButton` | `KryptonDropButton` | A | `Click()` → `PerformClick()` (port `KryptonButtonTester`); test `Click` event fires, `DialogResult` honoured |
-| T.2 | `KryptonCheckButton` | `KryptonButton` | A | `Check()/UnCheck()` via `Checked`; `CheckedChanged` fires |
-| T.3 | `KryptonDropButton` | `VisualSimpleBase` | A | `Click()` → `PerformClick()`; `DropDown` event / `KryptonContextMenu` shown |
-| T.4 | `KryptonSplitButton` | `KryptonDropButton` | A | `ClickButtonArea()` vs `ClickDropArea()` (mouse at `SplitRectangle`) |
-| T.5 | `KryptonColorButton` | `VisualSimpleBase` | A | `SelectedColor` get/set; `SelectedColorChanged` |
-| T.6 | `KryptonAlternateCommandLinkButton`, `KryptonPoweredByButton` | `KryptonButton` | A | reuse `KryptonButtonTester`; assignability test only |
+| T.1 ✅ | `KryptonDropButton` | `VisualSimpleBase` | A | `Click()` → `PerformClick()`; `DropDown` event / `KryptonContextMenu` shown |
+| T.2 | `KryptonButton` | `KryptonDropButton` | A | `Click()` → `PerformClick()` (port `KryptonButtonTester`); test `Click` event fires, `DialogResult` honoured |
+| T.3 | `KryptonCheckButton` | `KryptonButton` | A | `Check()/UnCheck()` via `Checked`; `CheckedChanged` fires |
+| T.4 | `KryptonAlternateCommandLinkButton`, `KryptonPoweredByButton` | `KryptonButton` | A | reuse `KryptonButtonTester`; assignability test only |
+| T.5 | `KryptonSplitButton` | `KryptonDropButton` | A | `ClickButtonArea()` vs `ClickDropArea()` (mouse at `SplitRectangle`) |
+| T.6 | `KryptonColorButton` | `VisualSimpleBase` | A | `SelectedColor` get/set; `SelectedColorChanged` |
 | T.7 | `KryptonCheckBox` | `VisualSimpleBase` | A | `Check()/UnCheck()/CheckState`; `ThreeState` |
 | T.8 | `KryptonRadioButton` | `VisualSimpleBase` | A | `Check()`; group exclusivity across two buttons |
 | T.9 | `KryptonToggleSwitch` | `Control` | A | `Toggle()`; `Checked`; `CheckedChanged` |

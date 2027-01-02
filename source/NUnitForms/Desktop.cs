@@ -39,6 +39,16 @@ using NUnit.WinForms.Util;
 
 [assembly: InternalsVisibleTo("NUnit.WinForms.Test")]
 [assembly: InternalsVisibleTo("NUnitForms.Recorder")]
+[assembly: InternalsVisibleTo("NUnit.WinForms.Krypton-Toolkit")]
+[assembly: InternalsVisibleTo("NUnit.WinForms.Krypton-Ribbon")]
+[assembly: InternalsVisibleTo("NUnit.WinForms.Krypton-Navigator")]
+[assembly: InternalsVisibleTo("NUnit.WinForms.Krypton-Workspace")]
+[assembly: InternalsVisibleTo("NUnit.WinForms.Krypton-Docking")]
+[assembly: InternalsVisibleTo("NUnit.WinForms.Krypton-Toolkit.Tests")]
+[assembly: InternalsVisibleTo("NUnit.WinForms.Krypton-Ribbon.Tests")]
+[assembly: InternalsVisibleTo("NUnit.WinForms.Krypton-Navigator.Tests")]
+[assembly: InternalsVisibleTo("NUnit.WinForms.Krypton-Workspace.Tests")]
+[assembly: InternalsVisibleTo("NUnit.WinForms.Krypton-Docking.Tests")]
 
 namespace NUnit.WinForms;
 

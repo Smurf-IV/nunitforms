@@ -74,7 +74,7 @@
 	  <ProjectReference Include="..\..\NUnit.WinForms.Krypton-Workspace\NUnit.WinForms.Krypton-Workspace.csproj" />
 	  <ProjectReference Include="..\..\NUnit.WinForms.Krypton-Navigator\NUnit.WinForms.Krypton-Navigator.csproj" />
 	  <ProjectReference Include="..\..\NUnit.WinForms.Krypton-Toolkit\NUnit.WinForms.Krypton-Toolkit.csproj" />
-	  <PackageReference Include="Krypton.Docking" Version="110.26.12.336" />
+	  <PackageReference Include="Krypton.Docking" Version="110.26.11.334" />
 	</ItemGroup>
 
 </Project>

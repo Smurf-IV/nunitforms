@@ -96,7 +96,7 @@
 	</Target>
 
 	<ItemGroup>
-		<PackageReference Include="Krypton.Docking" Version="110.26.12.336" />
+		<PackageReference Include="Krypton.Docking" Version="110.26.11.334" />
 		<PackageReference Include="NUnit" Version="5.0.0" />
 		<PackageReference Include="NUnit.WinForms" Version="5.2701.2" />
 	</ItemGroup>
