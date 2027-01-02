@@ -208,7 +208,7 @@ The table is in base-to-derived implementation order. T.1–T.6 are renumbered f
 |---|---|---|---|---|
 | T.1 ✅ | `KryptonDropButton` | `VisualSimpleBase` | A | `Click()` → `PerformClick()`; `DropDown` event / `KryptonContextMenu` shown |
 | T.2 ✅ | `KryptonButton` | `KryptonDropButton` | A | `Click()` → `PerformClick()` (port `KryptonButtonTester`); test `Click` event fires, `DialogResult` honoured |
-| T.3 | `KryptonCheckButton` | `KryptonButton` | A | `Check()/UnCheck()` via `Checked`; `CheckedChanged` fires |
+| T.3 ✅ | `KryptonCheckButton` | `KryptonButton` | A | `Check()/UnCheck()` via `Checked`; `CheckedChanged` fires |
 | T.4 | `KryptonAlternateCommandLinkButton`, `KryptonPoweredByButton` | `KryptonButton` | A | reuse `KryptonButtonTester`; assignability test only |
 | T.5 | `KryptonSplitButton` | `KryptonDropButton` | A | `ClickButtonArea()` vs `ClickDropArea()` (mouse at `SplitRectangle`) |
 | T.6 | `KryptonColorButton` | `VisualSimpleBase` | A | `SelectedColor` get/set; `SelectedColorChanged` |
