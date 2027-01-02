@@ -164,7 +164,11 @@ public class Tester<T, TThis> : ReflectionTester, IEnumerable<TThis>
         Name = tester.Name;
     }
 
-    private Finder<T> GetFinder()
+    /// <summary>
+    /// Creates the finder used to locate and enumerate the underlying objects.
+    /// Derived tester families can override this to provide a pre-filtered finder.
+    /// </summary>
+    protected virtual Finder<T> GetFinder()
     {
         if (_form != null)
         {

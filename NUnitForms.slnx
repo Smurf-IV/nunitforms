@@ -9,6 +9,13 @@
     <Project Path="source/NUnit.WinForms.Krypton/NUnit.WinForms.Krypton-Toolkit/NUnit.WinForms.Krypton-Toolkit.csproj" Id="75b9c2d0-0d6c-4bd7-9a51-af49525b937c" />
     <Project Path="source/NUnit.WinForms.Krypton/NUnit.WinForms.Krypton-Workspace/NUnit.WinForms.Krypton-Workspace.csproj" />
   </Folder>
+  <Folder Name="/NUnit.WinForms.Krypton/Testing/">
+    <Project Path="source/NUnit.WinForms.Krypton/Testing/NUnit.WinForms.Krypton-Docking.Tests/NUnit.WinForms.Krypton-Docking.Tests.csproj" />
+    <Project Path="source/NUnit.WinForms.Krypton/Testing/NUnit.WinForms.Krypton-Navigator.Tests/NUnit.WinForms.Krypton-Navigator.Tests.csproj" />
+    <Project Path="source/NUnit.WinForms.Krypton/Testing/NUnit.WinForms.Krypton-Ribbon.Tests/NUnit.WinForms.Krypton-Ribbon.Tests.csproj" />
+    <Project Path="source/NUnit.WinForms.Krypton/Testing/NUnit.WinForms.Krypton-Toolkit.Tests/NUnit.WinForms.Krypton-Toolkit.Tests.csproj" />
+    <Project Path="source/NUnit.WinForms.Krypton/Testing/NUnit.WinForms.Krypton-Workspace.Tests/NUnit.WinForms.Krypton-Workspace.Tests.csproj" />
+  </Folder>
   <Folder Name="/Z_SolutionItems/">
     <File Path=".gitignore" />
     <File Path="source/.editorconfig" />

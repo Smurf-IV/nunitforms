@@ -27,6 +27,7 @@ Krypton NuGet ids: `Krypton.Toolkit`, `Krypton.Ribbon`, `Krypton.Navigator`, `Kr
 | Separate `DeveloperPlan.md` | Dropped – this file is the plan |
 | P.1 `FinderRegistry` extension point | Created in `source/NUnitForms/Finders/FinderRegistry.cs` with thread-safe copy-on-write registration, idempotence, and unregistration helpers |
 | P.2 `Finder.cs` registry integration | Added registered child traversal, name/parent resolver precedence, and null-safe matching for unnamed objects |
+| P.3 `Tester<T,TThis>.GetFinder()` override point | Changed `GetFinder()` to `protected virtual`, enabling family testers to supply pre-filtered finders |
 
 Each adapter currently references only `NUnit` 5.0.0 and `NUnit.WinForms` 4.2612.29.
 
@@ -35,7 +36,7 @@ Each adapter currently references only `NUnit` 5.0.0 and `NUnit.WinForms` 4.2612
 - No Krypton family `PackageReference`s.
 - No inter-adapter `ProjectReference`s (Ribbon/Navigator/Workspace/Docking → Toolkit, Workspace → Navigator, Docking → Workspace + Navigator).
 - No `NUnit.WinForms.Krypton-<Family>.Tests` projects.
-- P.3 is not yet integrated into `Tester<T,TThis>.GetFinder()` (see §3).
+- P.4 (base tests and release) is not yet complete (see §3).
 
 ---
 
