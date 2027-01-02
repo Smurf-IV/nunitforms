@@ -101,11 +101,17 @@ public class ThreadedUiTest : NUnitFormTest
                 Thread.Sleep(10);
             }
 
-            Assert.That(workerFailed.WaitOne(0), Is.False, workerException?.ToString());
-            Assert.That(worker, Is.Not.Null);
-            Assert.That(worker!.IsAlive, Is.True, "The worker should still be running while the UI is responsive.");
-            Assert.That(statusLabel.Text, Is.EqualTo("Working"));
-            Assert.That(cancelButton.Enabled, Is.True);
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(workerFailed.WaitOne(0), Is.False, workerException?.ToString());
+                Assert.That(worker, Is.Not.Null);
+            }
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(worker!.IsAlive, Is.True, "The worker should still be running while the UI is responsive.");
+                Assert.That(statusLabel.Text, Is.EqualTo("Working"));
+                Assert.That(cancelButton.Enabled, Is.True);
+            }
 
             new TextBoxTester("firstNumber", form).Properties.Text = "3";
             new TextBoxTester("secondNumber", form).Properties.Text = "7";

@@ -84,8 +84,11 @@ public class AppFormTest
         app.Show();
         Application.DoEvents();
 
-        Assert.That(app.LoadDialogShown, Is.True);
-        Assert.That(app.LoadDialogFilter, Does.Contain("*.dll"));
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(app.LoadDialogShown, Is.True);
+            Assert.That(app.LoadDialogFilter, Does.Contain("*.dll"));
+        }
         Assert.That(app.LoadDialogFilter, Does.Contain("*.exe"));
     }
 
@@ -120,8 +123,11 @@ public class AppFormTest
 
         Assert.DoesNotThrow(() => selector.SelectedIndex = 0);
 
-        Assert.That(app.OpenedForm, Is.TypeOf<MultiConstructorForm>());
-        Assert.That(((MultiConstructorForm)app.OpenedForm!).UsedParameterlessConstructor, Is.True);
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(app.OpenedForm, Is.TypeOf<MultiConstructorForm>());
+            Assert.That(((MultiConstructorForm)app.OpenedForm!).UsedParameterlessConstructor, Is.True);
+        }
     }
 
     private sealed class PromptingAppForm : AppForm

@@ -34,6 +34,7 @@ public class KryptonButtonTest : KryptonFormTestFixture
         var tester = new KryptonButtonTester("kryptonButton1", form);
 
         Assert.That(form.StatusLabel.Text, Is.EqualTo("0"));
+
         tester.Click();
         Assert.That(form.StatusLabel.Text, Is.EqualTo("1"));
     }
@@ -67,10 +68,13 @@ public class KryptonButtonTest : KryptonFormTestFixture
 
         var tester = new KryptonButtonTester("duplicateButton", form);
 
-        Assert.That(tester.Count, Is.EqualTo(2));
-        Assert.That(tester[0].Properties, Is.SameAs(form.PrimaryButton));
-        Assert.That(tester[1].Properties, Is.SameAs(second));
-        Assert.Throws<AmbiguousNameException>(() => _ = tester.Properties);
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(tester.Count, Is.EqualTo(2));
+            Assert.That(tester[0].Properties, Is.SameAs(form.PrimaryButton));
+            Assert.That(tester[1].Properties, Is.SameAs(second));
+            Assert.Throws<AmbiguousNameException>(() => _ = tester.Properties);
+        }
     }
 
     [Test]

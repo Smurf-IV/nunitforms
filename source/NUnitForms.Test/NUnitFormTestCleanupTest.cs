@@ -85,9 +85,12 @@ public class NUnitFormTestLifecycleTest : NUnitFormTest
     [Test]
     public void MultipleAttributedSetupMethodsRunAlongsideNUnitFormTestSetup()
     {
-        Assert.That(firstSetupRan, Is.True);
-        Assert.That(secondSetupRan, Is.True);
-        Assert.That(Keyboard, Is.Not.Null);
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(firstSetupRan, Is.True);
+            Assert.That(secondSetupRan, Is.True);
+            Assert.That(Keyboard, Is.Not.Null);
+        }
     }
 
     [TearDown]
@@ -99,7 +102,10 @@ public class NUnitFormTestLifecycleTest : NUnitFormTest
     [OneTimeTearDown]
     public void MultipleAttributedTeardownMethodsRan()
     {
-        Assert.That(firstTearDownRan, Is.True);
-        Assert.That(secondTearDownRan, Is.True);
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(firstTearDownRan, Is.True);
+            Assert.That(secondTearDownRan, Is.True);
+        }
     }
 }

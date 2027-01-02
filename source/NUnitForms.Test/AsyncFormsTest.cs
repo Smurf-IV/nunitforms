@@ -128,15 +128,22 @@ public class AsyncFormsTest : NUnitFormTest
         }
         timeout.Stop();
 
-        Assert.That(showException, Is.Null);
-        Assert.That(testerException, Is.Null);
-        Assert.That(showTask, Is.Not.Null, "The button should invoke ShowAsync.");
-        Assert.That(timedOut, Is.False, "ShowAsync should complete after the form is closed.");
-        Assert.That(wasVisible, Is.True, $"The form was not shown; task status: {showTask?.Status}.");
-        Assert.That(wasDetected, Is.True);
-        Assert.That(formClosed, Is.True);
-        Assert.That(showTask?.IsCompleted, Is.True);
-        Assert.That(form.IsDisposed, Is.True);
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(showException, Is.Null);
+            Assert.That(testerException, Is.Null);
+            Assert.That(showTask, Is.Not.Null, "The button should invoke ShowAsync.");
+            Assert.That(timedOut, Is.False, "ShowAsync should complete after the form is closed.");
+            Assert.That(wasVisible, Is.True, $"The form was not shown; task status: {showTask?.Status}.");
+            Assert.That(wasDetected, Is.True);
+            Assert.That(formClosed, Is.True);
+        }
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(showTask?.IsCompleted, Is.True);
+            Assert.That(form.IsDisposed, Is.True);
+        }
     }
 
     [Test]
@@ -169,9 +176,12 @@ public class AsyncFormsTest : NUnitFormTest
             timeout.Stop();
         }
 
-        Assert.That(handlerInvoked, Is.True);
-        Assert.That(timedOut, Is.False, "The modal handler should close the async dialog.");
-        Assert.That(result, Is.EqualTo(DialogResult.OK));
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(handlerInvoked, Is.True);
+            Assert.That(timedOut, Is.False, "The modal handler should close the async dialog.");
+            Assert.That(result, Is.EqualTo(DialogResult.OK));
+        }
     }
 }
 #endif

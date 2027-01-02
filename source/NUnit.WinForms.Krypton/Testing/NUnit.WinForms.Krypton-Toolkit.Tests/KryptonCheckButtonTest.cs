@@ -33,12 +33,18 @@ public class KryptonCheckButtonTest : KryptonFormTestFixture
         var tester = new KryptonCheckButtonTester("kryptonCheckButton1", form);
 
         tester.Check();
-        Assert.That(tester.Checked, Is.True);
-        Assert.That(form.StatusLabel.Text, Is.EqualTo("checked"));
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(tester.Checked, Is.True);
+            Assert.That(form.StatusLabel.Text, Is.EqualTo("checked"));
+        }
 
         tester.UnCheck();
-        Assert.That(tester.Checked, Is.False);
-        Assert.That(form.StatusLabel.Text, Is.EqualTo("unchecked"));
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(tester.Checked, Is.False);
+            Assert.That(form.StatusLabel.Text, Is.EqualTo("unchecked"));
+        }
     }
 
     [Test]
@@ -50,12 +56,18 @@ public class KryptonCheckButtonTest : KryptonFormTestFixture
         var tester = new KryptonCheckButtonTester("kryptonCheckButton1", form);
 
         tester.Click();
-        Assert.That(tester.Checked, Is.True);
-        Assert.That(form.StatusLabel.Text, Is.EqualTo("checked"));
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(tester.Checked, Is.True);
+            Assert.That(form.StatusLabel.Text, Is.EqualTo("checked"));
+        }
 
         tester.Click();
-        Assert.That(tester.Checked, Is.False);
-        Assert.That(form.StatusLabel.Text, Is.EqualTo("unchecked"));
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(tester.Checked, Is.False);
+            Assert.That(form.StatusLabel.Text, Is.EqualTo("unchecked"));
+        }
     }
 
     [Test]
@@ -74,10 +86,13 @@ public class KryptonCheckButtonTest : KryptonFormTestFixture
 
         var tester = new KryptonCheckButtonTester("duplicateButton", form);
 
-        Assert.That(tester.Count, Is.EqualTo(2));
-        Assert.That(tester[0].Properties, Is.SameAs(form.PrimaryButton));
-        Assert.That(tester[1].Properties, Is.SameAs(second));
-        Assert.Throws<AmbiguousNameException>(() => _ = tester.Properties);
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(tester.Count, Is.EqualTo(2));
+            Assert.That(tester[0].Properties, Is.SameAs(form.PrimaryButton));
+            Assert.That(tester[1].Properties, Is.SameAs(second));
+            Assert.Throws<AmbiguousNameException>(() => _ = tester.Properties);
+        }
     }
 
     [Test]

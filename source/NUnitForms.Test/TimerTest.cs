@@ -64,8 +64,11 @@ public class TimerTest : NUnitFormTest
 
         PumpUntil(() => form.TickCount > 0);
 
-        Assert.That(form.TickCount, Is.GreaterThan(0));
-        Assert.That(form.TickLabel.Text, Is.EqualTo($"Tick {form.TickCount}"));
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(form.TickCount, Is.GreaterThan(0));
+            Assert.That(form.TickLabel.Text, Is.EqualTo($"Tick {form.TickCount}"));
+        }
     }
 
     [Test]
@@ -83,9 +86,12 @@ public class TimerTest : NUnitFormTest
             Thread.Sleep(1);
         }
 
-        Assert.That(form.TimerEnabled, Is.False);
-        Assert.That(tickCountWhenStopped, Is.EqualTo(1));
-        Assert.That(form.TickCount, Is.EqualTo(tickCountWhenStopped));
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(form.TimerEnabled, Is.False);
+            Assert.That(tickCountWhenStopped, Is.EqualTo(1));
+            Assert.That(form.TickCount, Is.EqualTo(tickCountWhenStopped));
+        }
     }
 
     private static void PumpUntil(Func<bool> condition)

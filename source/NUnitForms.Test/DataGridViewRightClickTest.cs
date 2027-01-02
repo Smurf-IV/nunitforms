@@ -68,8 +68,11 @@ public class DataGridViewRightClickTest : NUnitFormTest
         Mouse.Click(cellCenter, MouseButtons.Right);
         Application.DoEvents();
 
-        Assert.That(form.RightClickMenu.Visible, Is.True);
-        Assert.That(grid.Properties.SelectedRows[0].Index, Is.EqualTo(1));
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(form.RightClickMenu.Visible, Is.True);
+            Assert.That(grid.Properties.SelectedRows[0].Index, Is.EqualTo(1));
+        }
 
         new ToolStripMenuItemTester("UseSelectedRow", form).Click();
 
