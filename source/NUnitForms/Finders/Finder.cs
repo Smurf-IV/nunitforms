@@ -253,6 +253,12 @@ public class Finder<T>
 #else
         // Menu class is not available in .NET (Core/5+); menu traversal handled via ToolStrip items above.
 #endif
+
+        foreach (object child in FinderRegistry.Children(obj))
+        {
+            results.AddRange(Find(name, child, obj));
+        }
+
         return results;
     }
 
@@ -264,7 +270,8 @@ public class Finder<T>
             : name?.Split('.') ?? [];
         for (int i = names.Length - 1; i >= 0; i--)
         {
-            if (names[i] != Name(c))
+            string? objectName = Name(c);
+            if (objectName == null || names[i] != objectName)
             {
                 return false;
             }
@@ -284,6 +291,15 @@ public class Finder<T>
     /// <returns>The parent of the object, or null if no parent exists.</returns>
     public object? Parent(object? o)
     {
+        if (o != null)
+        {
+            object? registeredParent = FinderRegistry.Parent(o);
+            if (registeredParent != null)
+            {
+                return registeredParent;
+            }
+        }
+
         return o switch
         {
             Control control => control.Parent,
@@ -300,8 +316,17 @@ public class Finder<T>
     /// </summary>
     /// <param name="o">The object whose name is to be retrieved.</param>
     /// <returns>The name of the object.</returns>
-    public string Name(object? o)
+    public string? Name(object? o)
     {
+        if (o != null)
+        {
+            string? registeredName = FinderRegistry.Name(o);
+            if (registeredName != null)
+            {
+                return registeredName;
+            }
+        }
+
         return o switch
         {
             ToolStripControlHost host => host.Name,
@@ -312,7 +337,7 @@ public class Finder<T>
             MainMenu => @"MainMenu",
             ContextMenu => @"ContextMenu",
 #endif
-            Component component => component.Site.Name,
+            Component component => component.Site?.Name,
             _ => ThrowHelper.KeyNotFoundException<string>("Object name not defined")
         };
     }
