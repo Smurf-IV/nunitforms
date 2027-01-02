@@ -15,6 +15,7 @@
 
 ## What
 
-- Add control handlers for other third party controls (like Krypton, etc.).
+- Project wiring for the Krypton Toolkit, Ribbon, Navigator, Workspace, and Docking families.
+- Minimum base package: `NUnit.WinForms` 5.2701.2.
 
 -----

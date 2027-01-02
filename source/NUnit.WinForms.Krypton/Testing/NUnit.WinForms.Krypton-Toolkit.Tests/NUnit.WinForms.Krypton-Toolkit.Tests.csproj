@@ -71,6 +71,7 @@
 
 	<ItemGroup>
 	  <ProjectReference Include="..\..\NUnit.WinForms.Krypton-Toolkit\NUnit.WinForms.Krypton-Toolkit.csproj" />
+	  <PackageReference Include="Krypton.Toolkit" Version="110.26.12.336" />
 	</ItemGroup>
 
 </Project>

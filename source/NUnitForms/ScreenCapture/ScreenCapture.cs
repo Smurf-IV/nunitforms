@@ -252,7 +252,7 @@ public class ScreenCapture : IDisposable
     {
         Capture(window, onlyClient);
         Save(filename, format);
-        return _images[0];
+        return _images?[0];
     }
 
     /// <summary>
@@ -272,7 +272,7 @@ public class ScreenCapture : IDisposable
     {
         Capture(handle);
         Save(filename, format);
-        return _images[0];
+        return _images?[0];
     }
 
     /// <summary>
@@ -287,7 +287,7 @@ public class ScreenCapture : IDisposable
     {
         CaptureControl(window);
         Save(filename, format);
-        return _images[0];
+        return _images?[0];
     }
 
     /// <summary>
@@ -384,7 +384,7 @@ public class ScreenCapture : IDisposable
         //	Move the window to capture to the top of the Z order.
         Win32.BringWindowToTop(handle);
 
-        CaptureHandleDelegateHandler dlg = CaptureHandle;
+        CaptureHandleDelegateHandler dlg = CaptureHandle!;
 
         //	Do an asynchronous call of the capturing method, this is necessary to allow the captured
         //	window to come up in front of the Z-order of the displayed screens.
@@ -434,7 +434,7 @@ public class ScreenCapture : IDisposable
     ///     it will be replaced by an extension derived from the desired file format.</param>
     /// <param name="format">The format of the file.</param>
     /// <returns>An array of images captured.</returns>
-    public virtual Bitmap?[] Capture(CaptureType typeOfCapture, string filename,
+    public virtual Bitmap?[]? Capture(CaptureType typeOfCapture, string filename,
         ImageFormatHandler.ImageFormatTypes format)
     {
         Capture(typeOfCapture);

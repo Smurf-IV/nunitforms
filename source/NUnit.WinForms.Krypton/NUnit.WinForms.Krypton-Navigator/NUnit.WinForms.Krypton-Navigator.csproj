@@ -40,8 +40,8 @@
 
 	<ItemGroup>
 		<PackageReference Condition="'$(TargetFramework)' == 'net472'" Include="Microsoft.SourceLink.GitHub" Version="11.0.101" PrivateAssets="all" />
-		<PackageReference Condition="'$(TargetFramework)' == 'net48'" Include="Microsoft.SourceLink.GitHub" Version="10.0.402" PrivateAssets="all" />
-		<PackageReference Condition="'$(TargetFramework)' == 'net8.0-windows'" Include="Microsoft.SourceLink.GitHub" Version="10.0.402" PrivateAssets="all" />
+		<PackageReference Condition="'$(TargetFramework)' == 'net48'" Include="Microsoft.SourceLink.GitHub" Version="10.0.405" PrivateAssets="all" />
+		<PackageReference Condition="'$(TargetFramework)' == 'net8.0-windows'" Include="Microsoft.SourceLink.GitHub" Version="10.0.405" PrivateAssets="all" />
 		<PackageReference Condition="'$(TargetFramework)' == 'net10.0-windows'" Include="Microsoft.SourceLink.GitHub" Version="11.0.101" PrivateAssets="all" />
 		<PackageReference Condition="'$(TargetFramework)' == 'net11.0-windows'" Include="Microsoft.SourceLink.GitHub" Version="11.0.101">
 			<!-- Used for source code linking in NuGet packages.
@@ -96,8 +96,11 @@
 	</Target>
 
 	<ItemGroup>
+		<PackageReference Include="Krypton.Navigator" Version="110.26.12.336" />
 		<PackageReference Include="NUnit" Version="5.0.0" />
-		<PackageReference Include="NUnit.WinForms" Version="4.26.12.29" />
-		<!--<PackageReference Include="NUnit.WinForms" Version="5.2701.2" />-->
+		<PackageReference Include="NUnit.WinForms" Version="5.2701.2" />
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\NUnit.WinForms.Krypton-Toolkit\NUnit.WinForms.Krypton-Toolkit.csproj" />
 	</ItemGroup>
 </Project>

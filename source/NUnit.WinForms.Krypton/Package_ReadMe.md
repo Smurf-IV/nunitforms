@@ -14,6 +14,7 @@
 
 ## What
 
-- Add control handlers for other third party controls (like Krypton, etc.).
+- Add control handlers for Krypton Toolkit, Ribbon, Navigator, Workspace, and Docking controls.
+- The adapters require `NUnit.WinForms` 5.2701.2 or newer.
 
 -----

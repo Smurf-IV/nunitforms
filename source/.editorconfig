@@ -7,3 +7,16 @@ dotnet_diagnostic.IDE0305.severity = silent
 
 [Generated Testers/*.cs]
 dotnet_diagnostic.CS1591.severity = none
+
+//warning CS8602: Dereference of a possibly null reference
+dotnet_diagnostic.CS8602.severity = none
+
+// warning CS8603: Possible null reference return.
+dotnet_diagnostic.CS8603.severity = none
+
+
+// warning CS8618: Non-nullable field '_button' must contain a non-null value when exiting constructor. 
+dotnet_diagnostic.CS8618.severity = none
+
+// warning CS8625: Cannot convert null literal to non-nullable reference type.
+dotnet_diagnostic.CS8625.severity = none

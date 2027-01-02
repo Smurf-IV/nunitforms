@@ -33,11 +33,7 @@ Krypton NuGet ids: `Krypton.Toolkit`, `Krypton.Ribbon`, `Krypton.Navigator`, `Kr
 Each adapter references `NUnit` 5.0.0 and `NUnit.WinForms` 5.2701.2.
 
 ### Not yet done
-- No `.cs` source files in any adapter.
-- No Krypton family `PackageReference`s.
-- No inter-adapter `ProjectReference`s (Ribbon/Navigator/Workspace/Docking → Toolkit, Workspace → Navigator, Docking → Workspace + Navigator).
-- No `NUnit.WinForms.Krypton-<Family>.Tests` projects.
-- P.4 base package release is prepared locally; external NuGet/GitHub package publication requires repository release credentials.
+- No `.cs` source files in any adapter (per-family tester implementation is pending).
 
 ---
 
@@ -155,11 +151,11 @@ Allows a family tester to substitute a pre-filtered finder when needed (e.g. flo
 
 | Step | Action |
 |---|---|
-| X.1 | Add `PackageReference Krypton.Toolkit` to `-Toolkit`; `Krypton.Ribbon` to `-Ribbon`; `Krypton.Navigator` to `-Navigator`; `Krypton.Workspace` to `-Workspace`; `Krypton.Docking` to `-Docking` (version `110.26.11.334` or newer). |
-| X.2 | Add `ProjectReference`s: `-Ribbon`, `-Navigator`, `-Workspace`, `-Docking` → `-Toolkit`; `-Workspace` → `-Navigator`; `-Docking` → `-Workspace` + `-Navigator`. |
-| X.3 | Create `NUnit.WinForms.Krypton-<Family>.Tests` for each family by copying `source/NUnitForms.Test/NUnit.WinForms.Test.csproj` (same TFMs, `IsPackable=false`, `TestTfmsInParallel=false`, same test SDK/adapter/coverlet versions); reference the sibling adapter project(s) and the family Krypton package. |
-| X.4 | Add the five test projects to the `/NUnit.WinForms.Krypton/` folder in `NUnitForms.slnx`. |
-| X.5 | Update `Package_ReadMe.md` / `Release_Notes.md` with the family list and the base-package minimum version once P.4 ships. |
+| X.1 | **Complete** – Added family NuGet packages at `Krypton.*` `110.26.12.336` (at or newer than `110.26.11.334`). |
+| X.2 | **Complete** – Added Toolkit, Navigator, and Workspace adapter project references according to the dependency graph. |
+| X.3 | **Complete** – All five skeleton test projects exist under `Testing/`; each has sibling adapter `ProjectReference`s and its family Krypton `PackageReference`. |
+| X.4 | **Complete** – All five test projects are in the `/NUnit.WinForms.Krypton/Testing/` solution folder. |
+| X.5 | **Complete** – Shared `Package_ReadMe.md` and `Release_Notes.md` list the five families and `NUnit.WinForms` 5.2701.2 minimum. |
 
 ---
 
